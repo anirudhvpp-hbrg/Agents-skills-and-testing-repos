@@ -1,7 +1,7 @@
 # Dropbox inventory: agents, skills, rules, guardrails, session history
 
 Searched 2026-10-28 via the Dropbox connector (read-only). Account root namespace 2260546720.
-Coverage: top-level listing, `MITRA Memory/` (listing + Index docs + rules), `Skills and Repo/` (listing), `LLMS History/` (listing). **Not read:** session transcript bodies, zip contents, `state/*.db`, any secret store. Counts below are quoted from `MITRA Memory/Index/00-MASTER-INDEX.md` (generated 2026-10-12), not re-counted by me.
+Coverage: top-level listing, `MITRA Memory/` (listing + Index docs + rules), `Skills and Repo/` (listing), `LLMS History/` (listing). **Not read:** Hermes/Codex/OMP transcript bodies (listed and indexed only), zip contents, `state/*.db`, any secret store, and the two Claude sessions that refuse reads from here. Counts below are quoted from `MITRA Memory/Index/00-MASTER-INDEX.md` (generated 2026-10-12), not re-counted by me.
 
 ## 1. What the system is
 **MITRA**: a personal agent harness plus persistent memory, run on OMP (`~/.omp/agent`) with Hermes/Codex/ChatGPT/Grok/Antigravity history archived alongside. Dropbox is the durable store; local state is capped at 500 MB.
@@ -42,12 +42,44 @@ Dropbox archives of other LLM sessions:
 - `MITRA Memory/OMP Sessions/`, `Hermes Sessions` under `MITRA-backup-20260930/` (large `FULL-RECONSTRUCTION.md` files, 0.5 to 0.7 MB each).
 - Live sessions are not synced: `~/.omp/agent/sessions/<cwd-slug>/` on the workstation.
 
-## 4. "LORR"
-No Dropbox hit for "LORR". Likely candidates:
-- **LoRA**: `MITRA/mitra-core-model/MITRA-Core-Model-Architecture-Report.md`, `mitra-finetune/00_METHOD.md`, and an OMP session "Design MITRA-core LoRA behaviour adapter" (a behaviour adapter fine-tune of MITRA's rules into model weights).
-- **LIRUD** (not LoRA): `LIRUD-PwC-Adobe-ATS-Agentic-Testing-Platform-20261013.md`, a learning-requirements document for an *Agentic Testing Platform* engagement. Directly relevant to AEGIS (use cases: self-correcting defect-vs-spec triage loop, multi-locale autonomous verification, NL operator console).
-- **RULES.md** (58 KB) in `mitra-rulebook/` and copied into several apps (`mitrareq`, `mitraft`): a candidate "rulebook" if LORR meant a rules registry.
-Please confirm which one you meant.
+## 4. "LORR": read, and what it most likely is
+No Dropbox file or folder is named LORR. Closest matches, all now read:
+
+**LoRA adapters** (`MITRA/mitra-core-model/MITRA-Core-Model-Architecture-Report.md`, `mitra-finetune/00_METHOD.md`): the design for turning MITRA's rules into model weights.
+- Placement rule: *"A behaviour is promoted into weights only after it has proven stable in runtime form. The runtime form stays the source of truth; the adapter is a compiled cache of it."*
+- Weights learn *how to act, verify, learn, repair*; stores hold *what was learned*; an independent gate decides what may change. Facts are excluded from weights (LoRA fact-learning cost 71% of NaturalQuestions F1 in the cited study).
+- Five expert adapters E1 to E5 (execution, cognition, economy, pattern, divergent) on Ornith-1.5-9B, trained after a 15-stage pipeline (S0 to S14) with a hash-chained log. Stage gates include a sealed hidden eval suite, a judge from a *different model family* ("never let a model grade its own output"), tool-verified data, a replay set to prevent regressions, and **operator-only promote/rollback**.
+- Metrics gates include: thinking-only stop rate < 5%, tool-call errors <= 4%, claims contradicted by tool output = 0, operator correction rate < 10%.
+- Status: a method and design. I saw no evidence in what I read that an adapter was trained or promoted.
+
+**Rulebook** (`1. My Applicaitons/.../mitra-rulebook/MITRA_LOCAL_APP_STANDARD.md`, also shipped as `RULES.md` inside mitrareq, mitraft and model-lab): v1.3 standard with rule IDs per area (SHP, CTX, INS, UPD, VER, SEC, ENG, MOD, SIM, UI, WIN, TST, LOG, DEL, MKT) and MUST/SHOULD/MAY levels. Its **TST** rules map almost one-to-one onto AEGIS:
+- TST-03 mutation-check the tests; TST-04 tests assert their own preconditions (no `or True`); TST-05 test the installed artifact, not the source tree; TST-06 monotonic/property tests; TST-09 decide whether the test or the code is wrong, log real bugs.
+- UI gates G01 to G08 are themselves mutation-tested ("break the page and the right gate must fail").
+
+**LIRUD** is a different document: `LIRUD-PwC-Adobe-ATS-Agentic-Testing-Platform-20261013.md`, a 22-section requirements record for an *agentic testing platform* training engagement, using `[FACT]/[INFERENCE]/[UNSTATED]/[CONTRADICTION]` evidence tags (close to AEGIS's labels).
+
+If you meant something else by LORR (a product, a ledger, a rules registry), tell me and I will go there.
+
+## 4b. Which previous sessions are read in which conversation
+OBSERVED from the Claude Code session list, the one session whose transcript I could read, and the Dropbox index docs.
+
+| Where | What it reads or holds | Evidence |
+|---|---|---|
+| "Mitra Harness gateway disconnections" (session ...wkpte9wkJn) | Read the "Self-directed learner" session and **93 Hermes sessions (705 messages)**; large archives, other ChatGPT notes and most of the architecture doc left unread; flagged plaintext secrets in a Dropbox archive | Only its status summary; **transcript read refused**: the session accepts requests only from your trusted devices |
+| "Appdata space cleanup" (two sessions) | Local-state cleanup of `MITRA-local-state` (500 MB ceiling); one waits on your approval to pack subfolders | Summary only; transcript read refused (same restriction) on the live one |
+| "MITRA v4.0 cross-platform harness" (4 sessions, 14 to 16 Oct) | Last one read: round-4/5 test hardening of mitra4; mutation catch rate 71.5% vs 85% target; 7 agents' round-5 tests saved in `MITRA-v4-development/round5-wip/` but not merged | Tail of transcript, read |
+| "Agents.md and memory.md for OmyPy OMP" | Builds AGENTS.md / MEMORY.md for OMP | Title only |
+| "Clade code fleet and Monarch shadows", "Monarch fact-checker capabilities", "Agent count", "MCP Microsoft solution structure analysis" | Multi-agent and MCP analyses; one needs a download moved to `AI_Architecture_OS\1. Conversation History\` | Titles and summaries only |
+| Dropbox `MITRA Memory/sessions/` | 147 OMP sessions with per-session markdown, `manifest.jsonl` (sha256), `provenance.jsonl`, `SESSIONS-INDEX.md`. Live sessions are never synced (`~/.omp/agent/sessions/<cwd-slug>/`) | README and index read |
+| Dropbox `LLMS History/Hermes Sessions/` | `FULL-RECONSTRUCTION.md` per session (0.1 to 2.5 MB), `.raw.jsonl`, `.captured` markers | Listing read (paginated, >40 entries) |
+| Dropbox `LLMS History/Codex Sessions/` | One ~2.5 KB markdown per session, dated 27 Aug to 25 Sep: repeated "morning brief", "review recent email and calendar activity", PwC solutioning and agentic-AI drafts | Listing read (paginated) |
+| Also present, not opened | ChatGPT, grok, antigravity, Anirudh Antigravity, MonarchHermes, Monarch Harness, Memory OS, Ani Monarch, m365-mcp, mcp-twinmind | Listing only |
+| `state/history.db` | 32 OMP session titles incl. "Design MITRA-core LoRA behaviour adapter" and "Fine-tune model: storage access and data needs" | `Index/09` |
+
+Two memory layers also *consume* sessions: `instincts/observations.jsonl` (empty, 0 bytes, as of 2026-10-05) and the fine-tune pipeline stage S4, which parses session JSONL into labelled episodes (episodes ending at exactly 32,768 tokens are tagged as a serving artifact, not a model failure).
+
+## 4c. DBagent incident reports (read)
+`0. DBagent/incident-20261020T040401` and `...T153819`: a sync-hygiene agent reporting on the Dropbox root. Critical: 480 to 488 live SQLite `-wal/-shm` files inside the sync root; 483k files (target < 300k); 124 `.git` directories; 22 conflicted copies (incl. `mnemopi` db); 36 `.jsonl` files over 100 MB; ~2,200 to 2,600 `node_modules/.venv/build` dirs. Its operations are report-only for databases and git ("do not move a WAL under a running reader"), and it does act on `prune_pycache`, `prune_temp` and `quarantine_conflict` with a ledger (`PRUNING-LEDGER.csv`, `ledger.jsonl`). This is a working example of a guardrailed agent: report-only on risky classes, logged action on safe ones.
 
 ## 5. Issues found (OBSERVED in index docs, not re-verified)
 - **Copy drift**: `AGENTS.md` has 3 copies with 3 contents; `vishwakarma` differs between authoring and loaded trees (`Index/06`).
