@@ -142,3 +142,16 @@ Coverage now: **30 large Hermes reconstructions analysed by script (16.9 MB, 3,8
 - **Raw `.jsonl` dumps:** verified on a pair (`20260820_035700_5da5bf09`): the raw file holds the same 3 messages as the reconstruction as DB rows (id, role, content, tool fields, timestamps). Treated as duplicates for the other 92; not individually read.
 - **Still unreadable from this session:** `Mitra Harness gateway disconnections` and `Appdata space cleanup` (owner-trusted-device restriction), `Agent count` (no readable events).
 - **"LORR":** no definition exists in the readable data; awaiting the owner's definition.
+
+## 12. LORR = "learn" (Learn Residues)
+
+Literal "LORR" has 0 hits in Dropbox. The user clarified: "Lorr is learn". The matching system is the `/learn` **Learn Residues** ledger (`Skills and Repo/2. Learn Residues/{ledgers,assets}` plus shelf/index notes).
+
+Ledger shape (7 sections): inputs; heuristics (durable | provisional, confidence, evidence, invalidation, transfer); before/after deltas; actions; what changed and why; what to load next time; do-not-promote. One idempotency key per run, so a re-run does not double-record.
+
+**Adopted in AEGIS** (see `aegis/AEGIS.md` §13):
+- `aegis/learn/LEDGER-TEMPLATE.md` mirrors the 7 sections.
+- `aegis/tools/learn_ledger.py` validates a ledger and gates promotion. Only durable, non-low-confidence heuristics with executed evidence (not PROPOSED-only), an invalidation condition, and no do-not-promote entry can be promoted. Secrets are redacted (K7).
+- `aegis/tests/test_learn_ledger.py` seeds 8 defects and checks all are caught.
+
+Remaining gaps: two Claude sessions locked to trusted devices, "Agent count" unreadable, ~70 identical Codex stubs and 92 raw jsonl duplicates not individually read. The 10 behavioral eval scenarios have not been run against a live model.

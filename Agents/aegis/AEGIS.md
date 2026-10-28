@@ -190,7 +190,7 @@ AEGIS-TEST-REPORT/
 
 ## 13. LEARNING
 
-After an investigation, distill reusable failure patterns, causal mechanisms, test heuristics, and known-ineffective tests, with provenance. Prior passing results are never assumed to hold for a changed system.
+After an investigation, write a learn ledger (`aegis/learn/LEDGER-TEMPLATE.md`, validated by `aegis/tools/learn_ledger.py`): inputs, heuristics (each with label durable|provisional, confidence, executed evidence, an invalidation condition, transfer), before/after deltas, actions, what changed and why, what to load next time, and a do-not-promote list. Rules: a heuristic backed only by PROPOSED tests is invalid (K2); provisional, low-confidence, and do-not-promote items are never promoted into rules; one idempotency key per run, so a run is not appended twice; secrets are redacted (K7). Prior passing results are never assumed to hold for a changed system.
 
 ---
 
