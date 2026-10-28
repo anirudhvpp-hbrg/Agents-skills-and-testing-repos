@@ -86,3 +86,17 @@ Two memory layers also *consume* sessions: `instincts/observations.jsonl` (empty
 - **Plaintext secrets** reported in a Dropbox archive by a prior session, and `state/*.db` holds credentials (per Index README). Not read here. Recommend scan with value-less reporting and rotation.
 - **Duplication**: MEMORY.md exists in 8+ locations; 6 sync-conflict artifacts; 7,933 empty dirs in bulk trees.
 - **Phase 0**: constitution/policies exist but `memoryd`, ingestion, retrieval and evaluation are not built; nothing in the new tree runs.
+
+## 6. Transcript-level reading (second pass)
+**Sample sizes (not exhaustive):** 2 of ~40 Codex session notes (read in full), 2 Hermes session stubs (read in full), 1 OMP-era Claude session (`Agents.md and memory.md for OmyPy OMP`, first events), 1 MITRA v4 session (final events), 1 Dropbox meeting transcript (searched by keyword, not read end to end). The remaining Hermes `FULL-RECONSTRUCTION.md` files (0.1 to 2.5 MB each) and `.raw.jsonl` dumps were listed but not read.
+
+**What the transcripts show**
+- **Codex session notes** are auto-generated "crystallized" summaries: front-matter tags, domain, file manifest, and the same boilerplate "cognitive engineering law" (workbench vs showroom, conclusion-first, metric grounding). Many are near-identical ~2.5 KB stubs (e.g. recurring "morning brief" and "review recent email and calendar activity"), so they carry little content; the substantive ones embed full deliverables and scripts (e.g. the Deal Tools Valuation/TS mentor briefing, 97 KB).
+- **Hermes session stubs** record session id, model (`gemma4:31b-cloud`, `claude-sonnet-4-6`), message/tool counts, tokens and cost; detail lives in the paired reconstruction and raw jsonl.
+- **"Agents.md and memory.md for OmyPy OMP"** (Claude Code, 7 Sep): inspected the globally installed `@oh-my-pi/*` packages and wrote `AGENTS.md` and `MEMORY.md` for them. This is where the OMP/mnemopi description originates.
+- **Sessions reading earlier sessions:** the gateway session (93 Hermes sessions, 705 messages) is the only one reported to have bulk-read archived sessions; the fine-tune method S4 is the designed consumer of OMP session JSONL.
+
+**Blocked, not worked around:** `Mitra Harness gateway disconnections` and `Appdata space cleanup` (live one) return `elevated_session_untrusted_device`: those sessions accept requests only from your trusted devices. That is an access control, so I did not try to bypass it. `Agent count` returned no readable events. To get their content, open them in the Claude app on a trusted device.
+
+## 7. "LORR": conclusion
+Searched: filename search (title only, folders included) returned 0 results; content searches for LORR and related phrases returned only unrelated fuzzy matches; the one retrieval-related meeting transcript (Compass solutioning repository, 14 Jul) was keyword-searched and contains no LORR. **No artifact named LORR exists in this Dropbox.** The best-fit reading is the LoRA adapter design (section 4), in which rules are first proven as runtime text and only then compiled into adapter weights. Practical use for AEGIS: keep AEGIS as a runtime rule file (the source of truth), and treat any adapter as a compiled cache of it, gated by a sealed eval set, a different-family judge, and operator-only promotion.
