@@ -1,0 +1,5 @@
+name: mitra-hermes
+version: 1.0.0
+description: "Mitra Hermes — identity, persistent memory, terraform, core limits and evolution. Bonds on load."
+author: Anirudh
+kind: standalone

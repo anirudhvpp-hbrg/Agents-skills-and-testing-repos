@@ -1,0 +1,5 @@
+name: antigravity-google-provider
+kind: model-provider
+version: 1.0.0
+description: Google Antigravity (Cloud Code Assist) — Gemini and Claude models on a Google OAuth grant, no API key
+author: Mitra Hermes

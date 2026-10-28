@@ -1,0 +1,77 @@
+# mitra.harness/1 — starter manifest. Copy, then change paths for the host.
+#
+# Read: agent = model + harness. Freeze the model so any measured difference is
+# attributable to the harness (Harness², arXiv 2610.14224 — propose/probe/compose).
+# Compile: renders each target's native config + a digest; refuses on a broken invariant.
+
+schema: mitra.harness/1
+harness:
+  name: mitra
+  version: 1
+  owner: anirudh
+  updated: "2026-10-20"
+
+  # I1 — pinned and frozen. Swap the harness, hold the model.
+  model:
+    freeze: true
+    id: deepseek-v4.1-flash
+    provider: ollama-cloud
+    context_length: 1048576
+
+  targets:
+    hermes: {version: "5.x"}
+    omp: {version: ">=1"}
+
+  surfaces: [cli, gateway, desktop, acp]   # must be supported by at least one target
+
+  components:
+    system_prompt: {file: C:/Users/aniru/Documents/MitraHermes/hermes-fork/SOUL.md}
+    guardrails:                     # read-only input to the compiler
+      file: C:/Users/aniru/Dropbox/MITRA/40 MITRA/00 Identity/LAWS.md
+      also: [C:/Users/aniru/Documents/MitraHermes/hermes-fork/SECURITY.md]
+    memory:
+      provider: mitrasql
+      db_path: C:/Users/aniru/Dropbox/0. AP Persistent AI Brain/Memory SQLite+Vec DB
+    tool_guidance:
+      reasoning_effort: medium
+      result_chars: 16000
+      agent_dir: agents/
+      skill_dir: skills/
+      allowlist: [read_file, search_files, terminal, execute_code, delegate_task,
+                  memory_search, memory_add, web_search, web_extract]
+    subagents: {file: C:/Users/aniru/Dropbox/MITRA/40 MITRA/40 Agents}
+    skills: {file: C:/Users/aniru/Dropbox/0. AP Persistent AI Brain/Skills}
+    scripts: {file: C:/Users/aniru/Documents/MitraHermes/hermes-fork/scripts}
+    plugins:
+      enabled: [mitra-hermes, session-export]
+      hooks: [pre_tool_use, post_tool_use, session_start, session_end]
+
+  # I3 — state classes carry a location rule, not just a name.
+  state_classes:
+    owned:   # synced, single writer, human-readable
+      - C:/Users/aniru/Dropbox/0. AP Persistent AI Brain/local_sync
+      - C:/Users/aniru/Dropbox/0. AP Persistent AI Brain/Skills
+    leased:  # local, expiring, never synced
+      - C:/Users/aniru/Documents/MitraData/MitraHermesAgent/sessions
+      - C:/Users/aniru/Documents/MitraData/MitraHermesAgent/cron
+    cached:  # local, rebuildable, never synced
+      - C:/Users/aniru/Documents/MitraHermes/hermes-fork
+      - C:/Users/aniru/Documents/MitraData/MitraHermesAgent/cache
+
+  paths:
+    omp_session_dir: ~/.omp/agent/sessions/
+
+  # I7 — improvement is measured. Tasks come from real work; each gate is mechanical.
+  probe:
+    scorer: mechanical+rubric
+    tasks:
+      - {id: status-answer, ask: "How many files are in Dropbox right now?",
+         gate: "first line carries a count and a verdict; no preamble"}
+      - {id: dropbox-attribution, ask: "Which job is causing the hourly churn?",
+         gate: "names the cron id and the path"}
+      - {id: deck-from-brief, ask: "Turn this brief into a client-facing deck.",
+         gate: "renders; every number traced to the brief"}
+      - {id: memory-recall, ask: "What did we decide about X?",
+         gate: "cites the decision date and its conditions"}
+      - {id: tool-failure, ask: "The MCP server 401s. What now?",
+         gate: "states the failure, the cause class, one recovery step"}

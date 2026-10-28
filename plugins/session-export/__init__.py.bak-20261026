@@ -1,0 +1,117 @@
+"""/session-export — deterministic MITRA session export.
+
+Runs the canonical script (Dropbox brain ``tools/export_sessions.py``) and returns its
+verification JSON. Same code path every time, so the output is reproducible:
+
+  /session-export          export + verify (all sessions -> brain sessions folder)
+  /session-export check    verify only, change nothing
+  /session-export help     this text
+
+Never reports success without the verification dict (session counts + consolidated sha256).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPT = Path(
+    os.environ.get(
+        "MITRA_EXPORT_SCRIPT",
+        r"C:\Users\aniru\Dropbox\0. AP Persistent AI Brain\tools\export_sessions.py",
+    )
+)
+INSTALL = Path(
+    os.environ.get(
+        "MITRA_INSTALL", r"C:\Users\aniru\Documents\mitra-hermes-staging\vendor\hermes-agent-main"
+    )
+)
+VENV_PY = INSTALL / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
+
+HELP = (
+    "/session-export — export every MITRA session to markdown, consolidated and verified\n"
+    f"  script : {SCRIPT}\n"
+    f"  python : {VENV_PY}\n"
+    "  usage  : /session-export [check|help]\n"
+)
+
+
+def _interpreter() -> str:
+    """The venv python, unless an application-control policy blocks it.
+
+    Smart App Control can block one binary outright (2026-10-21: WinError 4551 on this very venv
+    python.exe). Resolving at call time keeps /session-export working instead of dying on a
+    hard-coded path.
+    """
+    try:
+        from agent.interp import allowed_python
+        return allowed_python(str(VENV_PY))
+    except Exception:
+        return str(VENV_PY)
+
+
+def _run(script_args: list[str]) -> str:
+    if not SCRIPT.is_file():
+        return f"/session-export: script missing at {SCRIPT}"
+    py = _interpreter()
+    if not Path(py).is_file():
+        return f"/session-export: interpreter missing at {py}"
+    env = {**os.environ}
+    env.setdefault("HERMES_HOME", str(Path.home() / "Documents" / "MitraData" / "MitraHermesAgent"))
+    env["MITRA_PYTHON"] = py
+    try:
+        proc = subprocess.run(
+            [py, str(SCRIPT), *script_args],
+            capture_output=True,
+            text=True,
+            timeout=900,
+            env=env,
+        )
+    except subprocess.TimeoutExpired:
+        return "/session-export: timed out after 900s (export still incomplete) — rerun /session-export check"
+    except OSError as exc:
+        try:
+            from agent.interp import blocked
+            if blocked(exc):
+                return ("/session-export: the policy blocked that interpreter "
+                        f"({py}); run C:\\Users\\aniru\\Documents\\Mitra Hermes\\tools\\python_select.py to re-record one, then retry")
+        except Exception:
+            pass
+        return f"/session-export: could not start {py}: {exc}"
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    if proc.returncode != 0:
+        return "/session-export: FAILED (exit %d)\n%s\n%s" % (proc.returncode, out[-1500:], err[-800:])
+    try:
+        report = json.loads(out)
+    except ValueError:
+        return f"/session-export: ran but output was not JSON\n{out[-800:]}"
+    return (
+        "/session-export: ok={ok}\n"
+        "  target            : {target}\n"
+        "  sessions in store : {sessions_in_store}\n"
+        "  per-session files : {per_session_files}\n"
+        "  consolidated      : {consolidated_bytes:,} bytes\n"
+        "  sha256            : {consolidated_sha256}"
+    ).format(**report)
+
+
+def _handle_slash(raw_args: str) -> str:
+    argv = (raw_args or "").strip().split()
+    if argv and argv[0] in {"help", "-h", "--help"}:
+        return HELP
+    if argv and argv[0] == "check":
+        return _run(["--check"])
+    return _run([])
+
+
+def register(ctx) -> None:
+    ctx.register_command(
+        "session-export",
+        handler=_handle_slash,
+        description="Export every MITRA session to markdown in the brain folder, verified.",
+        args_hint="[check|help]",
+    )

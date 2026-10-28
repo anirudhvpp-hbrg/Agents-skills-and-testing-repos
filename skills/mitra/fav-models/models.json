@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "updated": "2026-10-26",
+  "default": "gemini-3.8-flash",
+  "models": [
+    {
+      "slug": "beam",
+      "name": "Beam",
+      "provider": "ollama-cloud",
+      "model": "beam",
+      "base_url": "https://ollama.com/v1",
+      "note": "Ollama Cloud beam",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": "antigravity",
+      "model": "gemini-3.8-flash-high",
+      "base_url": null,
+      "note": "Google Antigravity subscription route, no API key",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "grok-4.7",
+      "name": "Grok 4.7",
+      "provider": "xai-oauth",
+      "model": "grok-4.7",
+      "base_url": null,
+      "note": "xAI OAuth",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "opus-5.5",
+      "name": "Anthropic Claude Opus 5.5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "base_url": null,
+      "note": "strongest, slowest, most expensive",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "sonnet-5.5",
+      "name": "Anthropic Sonnet 5.5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "base_url": null,
+      "note": "daily driver on the Anthropic route",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash Cloud",
+      "provider": "ollama-cloud",
+      "model": "deepseek-v4.1-flash",
+      "base_url": "https://ollama.com/v1",
+      "note": "cheap long-context workhorse",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "gpt-oss-120b",
+      "name": "GPT OSS 120B Cloud",
+      "provider": "ollama-cloud",
+      "model": "gpt-oss:120b",
+      "base_url": "https://ollama.com/v1",
+      "note": "open weights, 120B",
+      "verified": "2026-10-26"
+    },
+    {
+      "slug": "gemma4-31b",
+      "name": "Gemma 4 31B Cloud",
+      "provider": "ollama-cloud",
+      "model": "gemma4:31b",
+      "base_url": "https://ollama.com/v1",
+      "note": "entered as 'Gemini 31B' on 2026-10-26; Ollama's 31B is Gemma 4, no Gemini 31B exists",
+      "verified": "2026-10-26"
+    }
+  ]
+}

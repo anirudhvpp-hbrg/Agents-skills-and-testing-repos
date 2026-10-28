@@ -1,0 +1,6 @@
+name: session-export
+version: 1.0.0
+description: "/session-export — export every MITRA session to markdown in the Dropbox brain, consolidated and verified."
+author: "MITRA"
+provides_commands:
+  - session-export

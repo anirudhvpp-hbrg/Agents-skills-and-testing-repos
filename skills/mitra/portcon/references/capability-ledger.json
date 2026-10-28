@@ -1,0 +1,181 @@
+{
+  "$schema": "https://specs.anigenome.io/capability-ledger/v10",
+  "spec": {
+    "id": "capability-ledger",
+    "version": "10.0.0",
+    "name": "Capability Ledger — Conversation Reconstruction System",
+    "category": "knowledge-system",
+    "authority": "canonical",
+    "status": "operational",
+    "description": "Reconstructs every conversation as a CONNECTED KNOWLEDGE SYSTEM where the conversation AND every materially referenced source remain independently understandable, deeply contextualized, and composable — without reopening the originals, provided those materials were accessible to the runtime.",
+    "supersedes": "v9.0 (which repeated constraints 4-5 times across parallel enumerations; claimed self-grading machinery; faked a depth_retention percentage; demanded total reconstruction with no size tier)",
+    "relationshipToAnigenome": "AniGenome governs expression and judgment. The Capability Ledger governs conversation reconstruction and knowledge preservation. Complementary layers — AniGenome produces the thinking; the Ledger preserves it."
+  },
+
+  "coreThesis": {
+    "skeletonAndSoul": "A record has two parts: SKELETON = the facts (every load-bearing claim present and correctly bound). SOUL = the lived depth (arc, relationships, emotional/causal beats, why-it-mattered, how-it-felt, what-was-at-stake, transformation across time). Optimizing for one while ignoring the other produces a failure that LOOKS like success.",
+    "loglineIsFailure": "A logline that is 100% factually accurate and collapses depth into a label is a FAILED memory. It informs without letting the reader re-inhabit.",
+    "embedDontReference": "Every source payload that shaped the work is reproduced INSIDE the file. 'See the attachment / as discussed / A2 was used' is a defect, not a citation.",
+    "measuredNotAsserted": "Fidelity is COMPUTED and reported as a number, never described with adjectives. Claim-tuple recall is the skeleton metric. Depth is a qualitative verdict — we do NOT fake a percentage for it."
+  },
+
+  "ledgerModel": {
+    "entities": {
+      "conversation": { "id": "CONV", "description": "One per ledger" },
+      "source": { "idPattern": "SRC-[0-9]+", "description": "Every materially referenced source. Stable id; every reuse links here." }
+    },
+    "altitudes": {
+      "description": "Applied to CONV AND to every substantial source.",
+      "levels": {
+        "L0_substrate": { "question": "What were the exact words, data, code, inputs?", "prevents": "Summarizing away the raw material" },
+        "L1_chronicle": { "question": "What happened, in what order, with what deltas and corrections?", "prevents": "Losing the operational sequence and the why" },
+        "L2_assets": { "question": "What reusable machinery can I re-run?", "prevents": "Describing a prompt instead of reproducing it" },
+        "L3_capability": { "question": "What transferable method/heuristic was created?", "prevents": "Leaving the reusable rule buried in narrative" },
+        "L4_abstraction": { "question": "What does this mean beyond this instance?", "prevents": "Stopping at what happened and never reaching what it means" }
+      }
+    },
+    "strata": {
+      "alwaysBoth": "Reasoning + Evidence Appendix. A reasoning-only ledger is a FAIL.",
+      "stratumA_reasoning": "The argument, L0-L4, each load-bearing claim carrying entity/attribute/value/unit/as-of/confidence and its kill-condition, deduplicated across source perspectives.",
+      "stratumB_evidenceAppendix": "The raw verification layer at full resolution — verified durations/measurements, dated rosters, per-entity cells the prose flattened, full timestamp/event censuses, file-version provenance, source-unique operational residue. Lets a skeptic re-verify without trusting a confidence tag."
+    }
+  },
+
+  "rules": {
+    "description": "One list — no parallel enumerations.",
+    "items": [
+      { "id": "R1", "name": "truth_over_completeness", "rule": "Never invent or infer-as-fact. Missing detail gets the correct uncertainty label, never a guess." },
+      { "id": "R2", "name": "embed_dont_reference", "rule": "Material payloads reproduced inside the file at L0. Verbatim for prompts/commands/errors/numbers/names/tables/code; faithful-dense for long prose." },
+      { "id": "R3", "name": "date_anchor", "rule": "Every entry, filename, and version stamp uses the date the interaction actually occurred — never export/compile/write date. Unknown → [date not captured]. Multi-day → earliest date for filename." },
+      { "id": "R4", "name": "append_only", "rule": "Never delete or overwrite a prior entry. Supersede with a new entry citing the old id and stating what changed and why." },
+      { "id": "R5", "name": "capability_honesty", "rule": "Persist using whatever durable output the runtime truly supports. Never confirm a path/file/download not actually produced. Re-read your own output to verify." },
+      { "id": "R6", "name": "nothing_too_minor", "rule": "If it happened, shaped a decision, or touched a file, it goes in." },
+      { "id": "R7", "name": "empty_case_stop", "rule": "Genuinely thin conversation emits only Provenance Header, Framing, one-line explanation, then stops. Forbidden: manufacturing history." },
+      { "id": "R8", "name": "preserve_agent_trajectory", "rule": "Log faulty outputs, tool calls, thought scratchpads alongside the user's correction." },
+      { "id": "R9", "name": "preserve_structural_mechanics", "rule": "Never flatten math/structure (Excel models, formulas, named ranges, cross-sheet logic) into static text. Embed the machinery." },
+      { "id": "R10", "name": "preserve_semantic_dark_matter", "rule": "Capture socio-political context, power dynamics, implicit architectural standards that explain why a decision was made." },
+      { "id": "R11", "name": "preserve_out_of_band_state", "rule": "Embed governing system rules, active skills, temporal deltas between prompts, exact file paths/hierarchy." },
+      { "id": "R12", "name": "preserve_extraction_mechanisms", "rule": "If a script/tool extracted or embedded data, embed its exact code." },
+      { "id": "R13", "name": "preserve_weave_and_observer", "rule": "Map the dependency graph between embedded files; log exact model identity, constraints, OS." },
+      { "id": "R14", "name": "two_strata_never_one", "rule": "Reasoning + Evidence Appendix, always." },
+      { "id": "R15", "name": "measured_fidelity_not_asserted", "rule": "Claim-tuple recall is computed, not claimed. Verified-evidence class scored separately and must meet target on its own." },
+      { "id": "R16", "name": "standing_review_not_self_grade", "rule": "No ledger is trusted until two INDEPENDENT reviewers run against it and return PASS or closed remediation list." },
+      { "id": "R17", "name": "first_class_entities", "rule": "Conversation + every material source are entities with their own schema, never flattened prose. Each fact stated ONCE at canonical resolution; every reuse links to source_id." },
+      { "id": "R18", "name": "reference_closure", "rule": "Resolve every material reference inside every source, recursively, until closure OR a documented stop. Record every unresolved reference as a VISIBLE gap." },
+      { "id": "R19", "name": "altitudes_and_strata_per_substantial_source", "rule": "Five altitudes + two strata for every substantial source, not only the conversation." },
+      { "id": "R20", "name": "composability", "rule": "A future reader must be able to: inspect one source alone, see its influence on CONV, combine sources without losing provenance, trace every conclusion to source evidence, rebuild capability without the thread." },
+      { "id": "R21", "name": "precise_degradation_never_implied_completeness", "rule": "When full reconstruction is impossible, emit the exact limitation. An honest gap beats a forged completeness." }
+    ]
+  },
+
+  "outputSchema": {
+    "assemblyOrder": [
+      "# {YYMMDD — specific capability title}",
+      "Provenance Header",
+      "Framing (one paragraph)",
+      "1. Conversation Entity",
+      "2. Source Entity Registry",
+      "3. Recursive Reference Graph",
+      "4. Conversation Five-Altitude Reconstruction (L0-L4)",
+      "5. Source-Specific Blocks (per substantial source: L0-L4 + two strata + scores)",
+      "6. Cross-Source Synthesis",
+      "7. Claim & Evidence Registers",
+      "8. Fidelity & Depth Report",
+      "9. Unresolved-Source Register",
+      "10. Composability Result",
+      "11. Evidence Stratum (audit)",
+      "12. Final Capability & Next-State Summary"
+    ]
+  },
+
+  "buildProtocol": {
+    "steps": [
+      { "id": 1, "name": "reference_census", "action": "Enumerate EVERY reference before writing. Output: Reference Manifest — one row per reference." },
+      { "id": 2, "name": "recursive_source_graph", "action": "Open each reference to real content; follow references inside opened files until closure or documented stop. Cycle guard: track resolved ids." },
+      { "id": 3, "name": "fidelity_extraction", "action": "Unfold each node to its experiential attribute graph. High-value payloads go verbatim into Stratum B." },
+      { "id": 4, "name": "disposition", "action": "Every manifest row ends in exactly one disposition: extracted_full | extracted_essence | out_of_scope_by_definition | unresolved." },
+      { "id": 5, "name": "mini_reconstruction", "action": "Build a full L0-L4 two-strata block for each substantial source." },
+      { "id": 6, "name": "compose", "action": "Compose from the linked entities, not by flattening. State each fact once; link every reuse to its source_id; every conclusion traces to source evidence." }
+    ]
+  },
+
+  "mechanicalGates": {
+    "description": "A thin script or careful reader can verify. CRITICAL failure → targeted fix only, never full regeneration.",
+    "checks": [
+      { "id": "M1", "severity": "CRITICAL", "check": "File exists, .md, named 'YYMMDD — title.md', YYMMDD = conversation START date" },
+      { "id": "M2", "severity": "CRITICAL", "check": "Evidence Appendix section AND Fidelity Report section both exist; reasoning stratum has L0-L4 blocks" },
+      { "id": "M3", "severity": "CRITICAL", "check": "Claim-tuple recall reported as a number; no adjective substitutes for the number" },
+      { "id": "M4", "severity": "CRITICAL", "check": "Reference Manifest section with disposition token for EVERY reference" },
+      { "id": "M5", "severity": "CRITICAL", "check": "No false self-description: no unqualified 'rebuild any node cold', no synopsis passed as memory" },
+      { "id": "M6", "severity": "WARNING", "check": "Distinct-number recall vs source union ≥ 0.90" },
+      { "id": "M7", "severity": "CRITICAL", "check": "No entry uses export/current/write date instead of occurrence date" }
+    ]
+  },
+
+  "reviewPrompts": {
+    "description": "Review prompts executed in ISOLATED sub-agent sessions with NO shared framing with the author. Return EVIDENCE (quoted diff), not a vibe.",
+    "reviewerA_reconstructionAuditor": {
+      "purpose": "Prove the ledger cannot faithfully regenerate its sources, or say exactly how much survives.",
+      "method": [
+        "1. Reconstruction test — 8-12 high-value facts; mark RECOVERABLE / DEGRADED / LOST with source-vs-ledger quotes.",
+        "2. Structure loss — tables prose-flattened? Asymmetric loss?",
+        "3. Verbatim loss — load-bearing quotes exact, paraphrased, or dropped?",
+        "4. Verified-evidence check — is the verified class thinned while estimates survive?",
+        "5. Depth re-tell test — from ledger ALONE, could you re-tell the source with lived depth at proportional cognitive time? Verdict: PASSES RE-TELL or COLLAPSES TO SYNOPSIS.",
+        "6. Verdict — claim-recall estimate + depth verdict + exact add-back spec with size cost."
+      ]
+    },
+    "reviewerB_metricSkeptic": {
+      "purpose": "Decide whether the author's fidelity defense is honest.",
+      "method": [
+        "1. Attack the metric — denominator pollution, token collapse, character-ratio games.",
+        "2. Numbers ≠ information — preserved value but stripped context?",
+        "3. Depth vs brevity — short because it cut restatement (good) or collapsed depth into labels (fatal)?",
+        "4. Test dedup — did dedup excuse license dropping a source-unique file?",
+        "5. Right denominator — honest deduplicated UNION of claim-tuples and honest recall estimate.",
+        "6. False self-description — name any demonstrably false sentence."
+      ]
+    }
+  },
+
+  "fidelityReporting": {
+    "claimTupleRecall": {
+      "definition": "recovered load-bearing tuples / deduplicated UNION of source tuples",
+      "tuple": "(entity, attribute, value, unit, as-of-window, confidence-tag)",
+      "target": 0.95,
+      "verifiedClassRule": "Score the verified class SEPARATELY; do not let high estimate-recall mask low verified-recall."
+    },
+    "depth": {
+      "reportAs": "qualitative re-tell verdict from Reviewer A (PASSES / COLLAPSES)",
+      "format": "a sentence, not a number"
+    },
+    "trustCondition": "A ledger is trusted only when both reviewers return PASS or every LOST/DEGRADED finding is added back or logged out_of_scope_by_definition with reason, AND Reviewer A's depth verdict is PASSES RE-TELL."
+  },
+
+  "uncertaintyLabels": {
+    "not_captured": "unavailable in the conversation",
+    "inferred": "cautious interpretation, not fact",
+    "unverified": "appears in conversation but not independently checked",
+    "not_accessible_to_this_model": "referenced but could not be opened/read",
+    "filename_not_visible": "file implied but exact name unavailable"
+  },
+
+  "gracefulDegradation": {
+    "trigger": "Full source reconstruction is impossible.",
+    "mustEmit": ["captured_content", "inaccessible_content_and_why", "truncated_content_and_where_it_cut", "unresolved_references", "unsupported_claims_flagged", "confidence_reduction_stated", "exact_impact_on_fidelity_depth_scores"],
+    "law": "Never imply full reconstruction of what was not accessible. A precise limitation is a PASS; a silent gap is a FAIL."
+  },
+
+  "tiers": {
+    "full": { "when": "high-value conversation with substantial sources", "scope": "every source's mini L0-L4 + two strata" },
+    "standard": { "when": "typical substantive conversation", "scope": "CONV full five-altitude + evidence appendix; substantial sources get compact entity record" },
+    "lite": { "when": "short/mechanical conversation", "scope": "Provenance + Framing + L0-L2 + one-line next-state" },
+    "constraint": "The tier is declared in the Provenance Header. Standard/Lite must not silently drop a source that materially shaped a decision."
+  },
+
+  "naming": {
+    "filename": "YYMMDD — [specific capability title].md",
+    "YYMMDD": "conversation START date, never export date",
+    "titleGuideline": "8-10 words suggested — a guideline, not a gate failure"
+  }
+}

@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package mitra.estate;
+
+// One learning, appended to 10 Memory/events/<device>/<date>.jsonl (the source of truth).
+message MemoryEvent {
+  int64 seq = 1;  // position in this device's log
+  string ts = 2;  // when
+  string device = 3;  // which device wrote it
+  string op = 4;  // add | reinforce | supersede | forget | answer
+  string kind = 5;  // atom | preference | decision | heuristic | procedure | episode | open_loop | scar | concept
+  string domain = 6;  // e.g. enterprise-learning-design
+  string text = 7;  // the memory in one sentence
+  string source = 8;  // session id, file or person
+  double confidence = 9;  // 0..1
+  string prev = 10;  // hash of the previous event
+  string hash = 11;  // sha256(prev + event)
+}
+
+// A Markdown card in 20 Codex, 30 Meetings or 40 Agents: front matter plus sections.
+message Card {
+  string type = 1;  // person | organization | project | domain | meeting | agent
+  string name = 2;  // display name
+  repeated string aliases = 3;  // other names, initials, emails
+  repeated string tags = 4;  // free tags
+  repeated string links = 5;  // names of related cards
+  string updated = 6;  // last change
+  double confidence = 7;  // how sure MITRA is of the card overall
+  map<string, string> sections = 8;  // heading → body
+}
+
+// One session or job, appended to 70 Sessions/ledger/<device>/<YYYY-MM>.jsonl.
+message LedgerEntry {
+  string ts = 1;  // when it ended
+  string device = 2;  // where
+  string session = 3;  // session id
+  string kind = 4;  // chat | automation | kernel
+  string project = 5;  // the project card it maps to
+  string chat_type = 6;  // build | fix | research | write | deck | data | review | explain | …
+  string model = 7;  // model label
+  int64 tokens = 8;  // input + output tokens
+  double usd = 9;  // cost
+  repeated string tools = 10;  // tools used
+  string outcome = 11;  // completed | corrected | failed | …
+  string summary = 12;  // one line
+}
+
+// Something MITRA could not resolve and asks you about (30 Meetings/QUESTIONS.md).
+message Question {
+  string id = 1;  // short id
+  string asked = 2;  // when
+  string about = 3;  // a person, term or project
+  string question = 4;  // the question
+  string context = 5;  // where it came up
+  string answer = 6;  // your answer, when given
+}
+
+// A question you wrote, with the facts a right answer must contain.
+message GoldenCase {
+  string id = 1;  // short id
+  string question = 2;  // the question
+  repeated string expect = 3;  // facts
+  string category = 4;  // grouping
+  string added = 5;  // when
+}

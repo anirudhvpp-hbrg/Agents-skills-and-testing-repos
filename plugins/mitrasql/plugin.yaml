@@ -1,0 +1,4 @@
+name: mitrasql
+version: 2.0.0
+description: "Mitra persistent memory — classified, sharded SQLite with FTS5 + vectors and a knowledge graph."
+author: Anirudh

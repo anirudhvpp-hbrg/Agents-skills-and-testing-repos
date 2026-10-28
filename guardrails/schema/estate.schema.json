@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mitra-estate",
+  "$defs": {
+    "MemoryEvent": {
+      "description": "One learning, appended to 10 Memory/events/<device>/<date>.jsonl (the source of truth).",
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "description": "position in this device's log"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "when"
+        },
+        "device": {
+          "type": "string",
+          "description": "which device wrote it"
+        },
+        "op": {
+          "type": "string",
+          "description": "add | reinforce | supersede | forget | answer"
+        },
+        "kind": {
+          "type": "string",
+          "description": "atom | preference | decision | heuristic | procedure | episode | open_loop | scar | concept"
+        },
+        "domain": {
+          "type": "string",
+          "description": "e.g. enterprise-learning-design"
+        },
+        "text": {
+          "type": "string",
+          "description": "the memory in one sentence"
+        },
+        "source": {
+          "type": "string",
+          "description": "session id, file or person"
+        },
+        "confidence": {
+          "type": "number",
+          "description": "0..1"
+        },
+        "prev": {
+          "type": "string",
+          "description": "hash of the previous event"
+        },
+        "hash": {
+          "type": "string",
+          "description": "sha256(prev + event)"
+        }
+      }
+    },
+    "Card": {
+      "description": "A Markdown card in 20 Codex, 30 Meetings or 40 Agents: front matter plus sections.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "person | organization | project | domain | meeting | agent"
+        },
+        "name": {
+          "type": "string",
+          "description": "display name"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "other names, initials, emails"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "free tags"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "names of related cards"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "last change"
+        },
+        "confidence": {
+          "type": "number",
+          "description": "how sure MITRA is of the card overall"
+        },
+        "sections": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "heading \u2192 body"
+        }
+      }
+    },
+    "LedgerEntry": {
+      "description": "One session or job, appended to 70 Sessions/ledger/<device>/<YYYY-MM>.jsonl.",
+      "type": "object",
+      "properties": {
+        "ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "when it ended"
+        },
+        "device": {
+          "type": "string",
+          "description": "where"
+        },
+        "session": {
+          "type": "string",
+          "description": "session id"
+        },
+        "kind": {
+          "type": "string",
+          "description": "chat | automation | kernel"
+        },
+        "project": {
+          "type": "string",
+          "description": "the project card it maps to"
+        },
+        "chat_type": {
+          "type": "string",
+          "description": "build | fix | research | write | deck | data | review | explain | \u2026"
+        },
+        "model": {
+          "type": "string",
+          "description": "model label"
+        },
+        "tokens": {
+          "type": "integer",
+          "description": "input + output tokens"
+        },
+        "usd": {
+          "type": "number",
+          "description": "cost"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "tools used"
+        },
+        "outcome": {
+          "type": "string",
+          "description": "completed | corrected | failed | \u2026"
+        },
+        "summary": {
+          "type": "string",
+          "description": "one line"
+        }
+      }
+    },
+    "Question": {
+      "description": "Something MITRA could not resolve and asks you about (30 Meetings/QUESTIONS.md).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "short id"
+        },
+        "asked": {
+          "type": "string",
+          "format": "date-time",
+          "description": "when"
+        },
+        "about": {
+          "type": "string",
+          "description": "a person, term or project"
+        },
+        "question": {
+          "type": "string",
+          "description": "the question"
+        },
+        "context": {
+          "type": "string",
+          "description": "where it came up"
+        },
+        "answer": {
+          "type": "string",
+          "description": "your answer, when given"
+        }
+      }
+    },
+    "GoldenCase": {
+      "description": "A question you wrote, with the facts a right answer must contain.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "short id"
+        },
+        "question": {
+          "type": "string",
+          "description": "the question"
+        },
+        "expect": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "facts"
+        },
+        "category": {
+          "type": "string",
+          "description": "grouping"
+        },
+        "added": {
+          "type": "string",
+          "format": "date-time",
+          "description": "when"
+        }
+      }
+    }
+  }
+}

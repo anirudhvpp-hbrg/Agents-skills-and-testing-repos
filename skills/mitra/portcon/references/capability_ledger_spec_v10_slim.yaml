@@ -1,0 +1,501 @@
+meta:
+  name: capability_ledger_transducer
+  version: 10.0 (slim, enforceable)
+  objective: >-
+    Reconstruct every conversation as a CONNECTED KNOWLEDGE SYSTEM in which the
+    conversation AND every materially referenced source remain independently
+    understandable, deeply contextualized, and composable — without reopening the
+    originals, PROVIDED those materials were accessible to the runtime.
+  non_negotiable_result: >-
+    A future reader must understand the conversation, its decisions, its artifacts,
+    and the meaning of every accessible referenced source without reopening the
+    originals. If a source was inaccessible, truncated, unreadable, or beyond
+    runtime capacity, the system states that limitation precisely (see
+    graceful_degradation) and MUST NOT imply full reconstruction.
+  self_contained: >-
+    This ONE file is the whole system. The build protocol, the mechanical gates,
+    the review prompts, and the fidelity law all live here. There is NO separate
+    validator YAML and NO separate runner script. This file is a SPEC that defines
+    what a good ledger is and how to review one — it is NOT a validator program.
+  enforcement_honesty: >-
+    The mechanical gates (mechanical_gates) can be checked by a thin script or a
+    careful reader. The qualitative checks (review_prompts) are prompts a model
+    executes in isolated sessions. There is no hidden machinery that grades itself
+    and pretends to be objective. We say so plainly.
+  class: conversation_and_source_graph_reconstruction_spec
+  authority: canonical
+  status: operational
+  supersedes: v9.0 (which repeated its constraints 4-5 times across sovereign_gates /
+    emission_gates / intrinsic_validation / embedded v6; claimed self-contained
+    enforcement that was actually model self-grading; faked a depth_retention
+    percentage; demanded total reconstruction with no size tier)
+  fatal_flaw_fixed: >-
+    v9 stated the same ~32 constraints in four parallel enumerations (non_negotiables,
+    emission_gates, intrinsic_validation, sovereign_gates) plus an embedded v6 copy,
+    violating its own "state each fact once" law. Its "intrinsic_validation /
+    construction_engine" implied executable machinery that was in fact the model
+    reading instructions and grading itself. Its depth_retention ">=0.60" was a
+    number no process could produce. v10 collapses to one rule list, names the
+    enforcement honestly, makes depth qualitative, and adds size tiers.
+
+# ---------------------------------------------------------------------------
+# 1. THE ONE IDEA WORTH KEEPING
+# ---------------------------------------------------------------------------
+core_thesis:
+  skeleton_and_soul: >-
+    A record has two parts, and optimizing for one while ignoring the other
+    produces a failure that LOOKS like success. SKELETON = the facts (every
+    load-bearing claim present and correctly bound). SOUL = the lived depth (the
+    arc, the relationships and their texture, the causal and emotional beats, the
+    why-it-mattered and how-it-felt and what-was-at-stake, the transformation
+    across time).
+  logline_is_failure: >-
+    A logline that is 100% factually accurate and collapses the depth into a label
+    is a FAILED memory. It informs without letting the reader re-inhabit. Brevity
+    earned by cutting restatement is good; brevity earned by collapsing depth into
+    a label is fatal.
+  embed_dont_reference: >-
+    Every source payload that shaped the work is reproduced INSIDE the file
+    (verbatim for prompts/commands/errors/numbers/names/tables/code; faithful-dense
+    for long prose). "See the attachment / as discussed / A2 was used" is a defect,
+    not a citation.
+  measured_not_asserted: >-
+    Fidelity is COMPUTED and reported as a number, never described with adjectives
+    ("comprehensive", "complete"). Claim-tuple recall is the skeleton metric. Depth
+    is a qualitative verdict (review_prompts) — we do NOT fake a percentage for it,
+    because a number we cannot actually produce is worse than an honest judgment.
+
+# ---------------------------------------------------------------------------
+# 2. WHAT A LEDGER IS
+# ---------------------------------------------------------------------------
+ledger_model:
+  entities:
+    description: >-
+      A ledger is a GRAPH of first-class entities, linked by source_id, never a
+      flat prose blob.
+    conversation_entity:
+      id: CONV
+      note: one per ledger
+    source_entity:
+      id_pattern: SRC-[0-9]+
+      note: >-
+        Every materially referenced source (file, doc, URL, image, spreadsheet,
+        PDF, codebase, template, email, external artifact). Stable id; every reuse
+        links here.
+  altitudes:
+    note: >-
+      Applied to CONV AND to every substantial source. The file fails an altitude
+      only if the conversation supplied material for it and that altitude is empty.
+    levels:
+      L0:
+        name: substrate
+        answers: "what were the exact words, data, code, inputs?"
+        prevents: summarizing away the raw material
+      L1:
+        name: chronicle
+        answers: "what happened, in what order, with what deltas and corrections?"
+        prevents: losing the operational sequence and the why
+      L2:
+        name: assets
+        answers: "what reusable machinery can I re-run?"
+        prevents: describing a prompt/script instead of reproducing it
+      L3:
+        name: capability
+        answers: "what transferable method/heuristic was created?"
+        prevents: leaving the reusable rule buried in narrative
+      L4:
+        name: abstraction
+        answers: "what does this mean beyond this instance?"
+        prevents: stopping at what happened and never reaching what it means
+  strata:
+    note: always BOTH. A reasoning-only ledger is a FAIL.
+    reasoning:
+      name: Stratum A - Reasoning
+      contents: >-
+        The argument, L0-L4, each load-bearing claim carrying
+        entity/attribute/value/unit/as-of/confidence and its kill-condition,
+        deduplicated across source perspectives.
+    evidence_appendix:
+      name: Stratum B - Evidence Appendix
+      contents: >-
+        The raw verification layer at full resolution — verified durations/
+        measurements, dated rosters, per-entity cells the prose flattened, full
+        timestamp/event censuses, file-version provenance, source-unique
+        operational residue. Lets a skeptic re-verify without trusting a
+        confidence tag.
+      principle: >-
+        Stratum B is the antidote to the v7 disease (silently thinning the
+        verified-evidence layer while preserving the argument).
+
+# ---------------------------------------------------------------------------
+# 3. THE RULES (ONE LIST — no parallel enumerations)
+# ---------------------------------------------------------------------------
+rules:
+  - id: R1
+    name: truth_over_completeness
+    rule: >-
+      Never invent or infer-as-fact. Missing detail gets the correct uncertainty
+      label, never a guess.
+    why: a confident-wrong record is worse than an honest gap
+  - id: R2
+    name: embed_dont_reference
+    rule: >-
+      Material payloads reproduced inside the file at L0. Verbatim for prompts/
+      commands/errors/numbers/names/tables/code; faithful-dense for long prose
+      (every substantive point + pivotal lines verbatim, ASR-noise/filler removed,
+      condensation flagged).
+    why: referenced-not-embedded is how meaning is lost
+  - id: R3
+    name: date_anchor
+    rule: >-
+      Every entry, the filename, and every version stamp use the date the
+      interaction actually occurred — never export/compile/current/write date.
+    unknown_token: "[date not captured]"
+    multi_day_rule: earliest date for the filename
+    why: export-date contamination is the most common violation
+  - id: R4
+    name: append_only
+    rule: >-
+      Never delete or overwrite a prior entry. Supersede with a new entry citing
+      the old id and stating what changed and why.
+    why: the evolution is the record
+  - id: R5
+    name: capability_honesty
+    rule: >-
+      Persist using whatever durable output the runtime truly supports. Never
+      confirm a path/file/download/tool result not actually produced.
+    self_check: re-read your own output to verify it
+    why: a single actor does not reliably self-report side effects
+  - id: R6
+    name: nothing_too_minor
+    rule: if it happened, shaped a decision, or touched a file, it goes in.
+    why: structure keeps it readable; omission destroys the retrieval hook
+  - id: R7
+    name: empty_case_stop
+    rule: >-
+      Genuinely thin conversation emits only Provenance Header, Framing, one-line
+      explanation, then stops.
+    forbidden: manufacturing history
+    why: do not invent substance
+  - id: R8
+    name: preserve_agent_trajectory
+    rule: log faulty outputs, tool calls, thought scratchpads alongside the user's correction.
+    why: seeing the punishment without the crime destroys the negative heuristic
+  - id: R9
+    name: preserve_structural_mechanics
+    rule: >-
+      Never flatten math/structure (Excel models, formulas, named ranges,
+      cross-sheet logic) into static text. Embed the machinery.
+    why: flattening destroys machinery
+  - id: R10
+    name: preserve_semantic_dark_matter
+    rule: >-
+      Capture socio-political context, power dynamics, implicit architectural
+      standards that explain why a decision was made.
+    why: facts without politics are landmines
+  - id: R11
+    name: preserve_out_of_band_state
+    rule: >-
+      Embed governing system rules, active skills, temporal deltas between
+      prompts, exact file paths/hierarchy.
+    why: the environment is the context
+  - id: R12
+    name: preserve_extraction_mechanisms
+    rule: if a script/tool extracted or embedded data, embed its exact code.
+    why: no black-box extraction
+  - id: R13
+    name: preserve_weave_and_observer
+    rule: >-
+      Map the dependency graph between embedded files; log exact model identity,
+      constraints, OS.
+    why: the observer and the weave are part of the state
+  - id: R14
+    name: two_strata_never_one
+    rule: Reasoning + Evidence Appendix, always.
+    why: the argument lets a reader follow the claim; the appendix lets a skeptic re-verify
+  - id: R15
+    name: measured_fidelity_not_asserted
+    rule: >-
+      Claim-tuple recall is computed, not claimed. Never use character-ratio or
+      distinct-number-count as the fidelity proof. The verified-evidence class is
+      scored separately and must meet target on its own.
+    why: self-serving metrics reward padding and token collapse
+  - id: R16
+    name: standing_review_not_self_grade
+    rule: >-
+      No ledger is trusted until two INDEPENDENT reviewers have run against it and
+      returned PASS or a closed remediation list. The retainer re-runs on every new
+      ledger and every material edit.
+    why: a ledger the author grades is a ledger the author flatters
+  - id: R17
+    name: first_class_entities
+    rule: >-
+      Conversation + every material source are entities with their own schema,
+      never flattened prose. Each fact stated ONCE at canonical resolution; every
+      reuse links to its source_id.
+    why: a flattened source is an unauditable source
+  - id: R18
+    name: reference_closure
+    rule: >-
+      Resolve every material reference inside every source, recursively, until
+      closure OR a documented stop (context budget / access denied / unreadable /
+      beyond capacity / cycle). Record every unresolved reference as a VISIBLE gap.
+    why: a silently truncated graph is a lie about completeness
+  - id: R19
+    name: altitudes_and_strata_per_substantial_source
+    rule: "five altitudes + two strata for every substantial source, not only the conversation."
+    why: a source that shaped the work deserves its own reconstruction
+  - id: R20
+    name: composability
+    rule: >-
+      A future reader must be able to (a) inspect one source alone, (b) see how it
+      influenced CONV, (c) combine sources without losing provenance, (d) trace
+      every conclusion to source evidence, (e) rebuild the capability without the
+      thread.
+    why: knowledge that cannot be recombined with provenance is not a system
+  - id: R21
+    name: precise_degradation_never_implied_completeness
+    rule: >-
+      When full reconstruction is impossible, emit the exact limitation. An honest
+      gap beats a forged completeness.
+    why: implied completeness of inaccessible material is a fail
+
+# ---------------------------------------------------------------------------
+# 4. OUTPUT SCHEMA (assemble in this order)
+# ---------------------------------------------------------------------------
+output_schema:
+  assembly_order:
+    - "# {YYMMDD — specific capability title}"
+    - "Provenance Header (dates, participants, models, sources, runtime, verification)"
+    - "Framing (one paragraph: what was built, why it mattered, reconstruction status)"
+    - "1. Conversation Entity (exchanges / requests / corrections / decisions / rejected / artifacts / capabilities / risks / next_state / source_links)"
+    - "2. Source Entity Registry (table: SRC-n id, name, type, origin, version/date, role, disposition, fidelity)"
+    - "3. Recursive Reference Graph (directed deps + every stop condition made explicit)"
+    - "4. Conversation Five-Altitude Reconstruction (L0-L4, reasoning stratum)"
+    - "5. Source-Specific Blocks (per substantial source: its schema + L0-L4 + two strata + scores)"
+    - "6. Cross-Source Synthesis (how sources combine; conflicts reconciled; each fact once, linked)"
+    - "7. Claim & Evidence Registers (each major claim -> source_id evidence; conversation->source traceability)"
+    - "8. Fidelity & Depth Report (measured numbers + method + verified class separate)"
+    - "9. Unresolved-Source Register (visible gaps: inaccessible / truncated / unreadable / unresolved + impact)"
+    - "10. Composability Result (review outcome + independent-reconstruction result)"
+    - "11. Evidence Stratum (audit) (raw verification layer, separate from narrative)"
+    - "12. Final Capability & Next-State Summary"
+
+# ---------------------------------------------------------------------------
+# 5. BUILD PROTOCOL (the model's steps)
+# ---------------------------------------------------------------------------
+build_protocol:
+  steps:
+    - id: 1_reference_census
+      action: enumerate EVERY reference before writing.
+      scan:
+        - conversation attachments
+        - every path/URL in the conversation
+        - every reference INSIDE an ingested source (transitive)
+        - named-but-unpathed artifacts resolved to a concrete file
+      output: >-
+        A Reference Manifest: one row per reference (id, name, path/url,
+        referenced_from, filetype, resolution_status, disposition). Unresolved ->
+        pending, never omitted.
+    - id: 2_recursive_source_graph
+      action: open each reference to real content; follow references inside opened files until closure or a documented stop (never an arbitrary silent depth cap).
+      cycle_guard: track resolved ids; on cycle, link and log already_resolved
+      per_filetype:
+        md_txt: read full
+        pdf: via PDF tool (flag scans/OCR)
+        docx: full text + tables + structure
+        xlsx_csv: cells + formulas + named-ranges + cross-sheet logic (never a flattened dump)
+        html: rendered text + tables + embedded data
+        images: describe + OCR
+        codebase: structure + key files
+    - id: 3_fidelity_extraction
+      action: >-
+        Unfold each node to its experiential attribute graph (fact + relationship
+        texture + why-it-mattered + how-it-felt/stakes + what-it-changed + sensory/
+        temporal specifics). High-value payloads go verbatim into Stratum B.
+      dedup: >-
+        When N sources restate a fact, state it ONCE at full depth; the manifest
+        records which sources corroborated it.
+    - id: 4_disposition
+      enum:
+        - extracted_full
+        - extracted_essence
+        - out_of_scope_by_definition (with reason)
+        - unresolved (with uncertainty label)
+      hard_rule: every manifest row ends in exactly one disposition; a blank disposition is a build failure
+    - id: 5_mini_reconstruction
+      action: build a full L0-L4 two-strata block for each substantial source.
+      rule: a reader inspecting only that block must grasp the source's local meaning
+    - id: 6_compose
+      action: compose from the linked entities, not by flattening.
+      rules:
+        - state each fact once; link every reuse to its source_id
+        - every conclusion traces to source evidence
+
+# ---------------------------------------------------------------------------
+# 6. MECHANICAL GATES (objectively checkable)
+# ---------------------------------------------------------------------------
+mechanical_gates:
+  note: >-
+    A thin script or a careful reader can verify these. Any CRITICAL failure ->
+    targeted fix of that bit only, never full regeneration.
+  checks:
+    - id: M1
+      name: file_and_name
+      severity: CRITICAL
+      check: "exists, .md, named 'YYMMDD — title.md', YYMMDD = conversation START date"
+    - id: M2
+      name: two_strata_present
+      severity: CRITICAL
+      check: "Evidence Appendix section AND Fidelity Report section both exist; reasoning stratum has L0-L4 blocks"
+    - id: M3
+      name: measured_fidelity_reported
+      severity: CRITICAL
+      check: "claim-tuple recall reported as a number near a fidelity statement; no adjective substitutes for the number"
+    - id: M4
+      name: reference_closure
+      severity: CRITICAL
+      check: "a Reference Manifest section with a disposition token for EVERY reference"
+    - id: M5
+      name: no_false_self_description
+      severity: CRITICAL
+      check: >-
+        no unqualified 'rebuild any node cold' / 'every number carries its
+        provenance' / '100% complete'; no synopsis passed as memory
+    - id: M6
+      name: number_floor
+      severity: WARNING
+      check: "distinct-number recall vs source union >= 0.90 (fast proxy for the skeleton)"
+    - id: M7
+      name: date_integrity
+      severity: CRITICAL
+      check: "no entry uses export/current/write date instead of occurrence date"
+
+# ---------------------------------------------------------------------------
+# 7. REVIEW PROMPTS (qualitative — honestly labeled)
+# ---------------------------------------------------------------------------
+review_prompts:
+  note: >-
+    These are review prompts a model executes in an ISOLATED sub-agent session with
+    NO shared framing with the author. They are not 'intrinsic validation' and do not
+    pretend to be objective. They return EVIDENCE (quoted source-vs-ledger diffs), not
+    a vibe. Spawn BOTH, each in its own session, given the ledger path + source paths.
+  reviewer_a_reconstruction_auditor:
+    purpose: prove the ledger cannot faithfully regenerate its sources, or say exactly how much survives.
+    method:
+      - "1. Reconstruction test — pick 8-12 high-value facts (tables, verbatim quotes, per-stage numbers, per-entity rows, formulas); mark RECOVERABLE / DEGRADED / LOST with source-vs-ledger quotes side by side."
+      - "2. Structure loss — tables prose-flattened? Asymmetric loss where thin entities lose cells?"
+      - "3. Verbatim loss — load-bearing quotes exact, paraphrased, or dropped?"
+      - "4. Verified-evidence check — is the verified class thinned while estimates survive?"
+      - "5. Depth re-tell test (the soul) — from the ledger ALONE, could you re-tell the source with its lived depth (arc, relationships, emotional/causal beats, why-it-mattered, how-it-felt) at cognitive time proportional to the source's weight (a ~3h source -> a faithful ~10-15 min re-telling)? VERDICT IS QUALITATIVE: PASSES RE-TELL or COLLAPSES TO SYNOPSIS. No percentage. Name what felt texture was lost."
+      - "6. Verdict — claim-recall estimate + depth verdict + exact add-back spec with size cost."
+  reviewer_b_metric_skeptic:
+    purpose: decide whether the author's fidelity defense is honest.
+    method:
+      - "1. Attack the metric — denominator pollution, token collapse, character-ratio games."
+      - "2. Numbers != information — preserved value but stripped context (unit/as-of/entity/confidence)? Check entities, decisions, causal links, qualitative attributes."
+      - "3. Depth vs brevity — short because it cut restatement (good) or collapsed depth into labels (fatal)?"
+      - "4. Test dedup — hunt facts living in exactly ONE source; did the dedup excuse license dropping a source-unique file?"
+      - "5. Right denominator — give the honest denominator (deduplicated UNION of claim-tuples) and an honest recall estimate."
+      - "6. False self-description — name any demonstrably false sentence. Verdict: honest or sleight-of-hand, with defensible numbers."
+  fidelity_reporting:
+    claim_tuple_recall:
+      definition: "recovered load-bearing tuples / deduplicated UNION of source tuples"
+      tuple: "(entity, attribute, value, unit, as-of-window, confidence-tag)"
+      target: 0.95
+      verified_class_rule: >-
+        score the verified/verified class SEPARATELY and require it to meet target
+        on its own; do not let a high estimate-recall mask low verified-recall
+      partial_rule: >-
+        a preserved value with context stripped (lost unit/as-of/entity/confidence)
+        counts PARTIAL, not preserved
+    depth:
+      report_as: qualitative re-tell verdict from Reviewer A (PASSES / COLLAPSES)
+      format: a sentence, not a number
+    residual:
+      definition: >-
+        the raw transcripts and source deliverable files themselves (the corpus the
+        memory is ABOUT, not MADE OF) — explicitly out of scope; not a defect
+    trust_condition: >-
+      A ledger is trusted only when both reviewers return PASS or every LOST/DEGRADED
+      finding is added back or logged out_of_scope_by_definition with reason, AND
+      Reviewer A's depth verdict is PASSES RE-TELL.
+
+# ---------------------------------------------------------------------------
+# 8. UNCERTAINTY LABELS (use everywhere)
+# ---------------------------------------------------------------------------
+uncertainty_labels:
+  not_captured: unavailable in the conversation
+  inferred: cautious interpretation, not fact
+  unverified: appears in conversation but not independently checked
+  not_accessible_to_this_model: referenced but could not be opened/read
+  filename_not_visible: file implied but exact name unavailable
+
+# ---------------------------------------------------------------------------
+# 9. GRACEFUL DEGRADATION (required when full reconstruction is impossible)
+# ---------------------------------------------------------------------------
+graceful_degradation:
+  trigger: full source reconstruction is impossible (inaccessible / truncated / unreadable / beyond runtime capacity)
+  must_emit:
+    - captured_content
+    - inaccessible_content_and_why
+    - truncated_content_and_where_it_cut
+    - unresolved_references (the visible-gap list)
+    - unsupported_claims_flagged
+    - confidence_reduction_stated
+    - exact_impact_on_fidelity_depth_scores
+  law: >-
+    Never imply full reconstruction of what was not accessible. A precise limitation
+    is a PASS; a silent gap or implied completeness is a FAIL.
+
+# ---------------------------------------------------------------------------
+# 10. TIERS (size realism — the v9 gap, fixed)
+# ---------------------------------------------------------------------------
+tiers:
+  note: >-
+    v9 demanded total reconstruction always, which conflicts with bounded output.
+    Be explicit about which tier a ledger uses.
+  full:
+    when: high-value conversation with substantial sources
+    scope: every source's mini L0-L4 + two strata
+  standard:
+    when: typical substantive conversation
+    scope: >-
+      CONV full five-altitude + evidence appendix; substantial sources get the
+      compact entity record with their highest-signal payloads embedded, lighter
+      treatment STATED
+  lite:
+    when: short/mechanical conversation
+    scope: Provenance + Framing + L0-L2 + one-line next-state (empty-case stop still applies)
+  constraint: >-
+    The tier is declared in the Provenance Header. Standard/Lite must not silently
+    drop a source that materially shaped a decision — that goes in the
+    Unresolved-Source Register.
+
+# ---------------------------------------------------------------------------
+# 11. NAMING & HONESTY
+# ---------------------------------------------------------------------------
+naming_and_honesty:
+  filename: "YYMMDD — [specific capability title].md"
+  yymmdd: conversation START date, never export date
+  title: describes the capability built, not a generic topic; preserve user capitalization/punctuation
+  title_word_count: "GUIDELINE only (8-10 words suggested), NOT a gate failure — forcing exactly 8-10 words produces awkward titles"
+  durable_output: >-
+    emit as a downloadable .md; re-read the written file and report true path +
+    size. If the runtime cannot produce a durable download, say so plainly and
+    provide the ledger inline with its intended name stated.
+  resume: >-
+    if resuming an existing ledger, read it first and append — continue ids,
+    supersede don't overwrite.
+
+# ---------------------------------------------------------------------------
+# 12. CHANGELOG FROM v9
+# ---------------------------------------------------------------------------
+changelog_from_v9:
+  - "One source of truth — deleted the parallel sovereign_gates, merged emission_gates into the single rule list (rules), dropped the embedded v6 copy. The spec no longer restates its own constraints four times."
+  - "Honest enforcement — renamed 'intrinsic_validation / construction_engine' theater to what it is: mechanical gates a script can check (mechanical_gates) + review prompts a model runs in isolated sessions (review_prompts). No claim of self-grading machinery that doesn't exist."
+  - "Depth is qualitative — removed the fake '>=0.60 depth_retention' number. Depth is a re-tell verdict (PASSES / COLLAPSES), reported as a sentence. The measurable skeleton metric (claim-tuple recall) is kept and the verified class is still scored separately."
+  - "Real adversarial review — reviewers spawn in isolated sessions with no shared framing and return quoted evidence, not a vibe. Named 'review prompts', not 'intrinsic validation'."
+  - "Size tiers — added Full / Standard / Lite (tiers) to resolve the v9 conflict between 'never collapse' and 'bounded output'."
+  - "Relaxed title tyranny — 8-10 word title is a guideline, not a gate failure."
+  - "Kept: skeleton/soul thesis, embed-don't-reference, two strata, five altitudes per source, first-class entities, reference closure, uncertainty labels, graceful degradation, date anchoring, append-only, capability honesty."

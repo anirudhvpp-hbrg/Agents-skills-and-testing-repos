@@ -1,0 +1,4 @@
+interface:
+  display_name: "Port Conversation"
+  short_description: "Export a source-rich conversation ledger"
+  default_prompt: "Export this conversation as a traceable Markdown capability ledger."

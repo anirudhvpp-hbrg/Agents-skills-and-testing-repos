@@ -1,0 +1,58 @@
+# MITRA estate records
+MemoryEvent:
+  doc: "One learning, appended to 10 Memory/events/<device>/<date>.jsonl (the source of truth)."
+  fields:
+    seq: {type: "int", doc: "position in this device's log"}
+    ts: {type: "time", doc: "when"}
+    device: {type: "str", doc: "which device wrote it"}
+    op: {type: "str", doc: "add | reinforce | supersede | forget | answer"}
+    kind: {type: "str", doc: "atom | preference | decision | heuristic | procedure | episode | open_loop | scar | concept"}
+    domain: {type: "str", doc: "e.g. enterprise-learning-design"}
+    text: {type: "str", doc: "the memory in one sentence"}
+    source: {type: "str", doc: "session id, file or person"}
+    confidence: {type: "float", doc: "0..1"}
+    prev: {type: "str", doc: "hash of the previous event"}
+    hash: {type: "str", doc: "sha256(prev + event)"}
+Card:
+  doc: "A Markdown card in 20 Codex, 30 Meetings or 40 Agents: front matter plus sections."
+  fields:
+    type: {type: "str", doc: "person | organization | project | domain | meeting | agent"}
+    name: {type: "str", doc: "display name"}
+    aliases: {type: "list[str]", doc: "other names, initials, emails"}
+    tags: {type: "list[str]", doc: "free tags"}
+    links: {type: "list[str]", doc: "names of related cards"}
+    updated: {type: "time", doc: "last change"}
+    confidence: {type: "float", doc: "how sure MITRA is of the card overall"}
+    sections: {type: "map", doc: "heading \u2192 body"}
+LedgerEntry:
+  doc: "One session or job, appended to 70 Sessions/ledger/<device>/<YYYY-MM>.jsonl."
+  fields:
+    ts: {type: "time", doc: "when it ended"}
+    device: {type: "str", doc: "where"}
+    session: {type: "str", doc: "session id"}
+    kind: {type: "str", doc: "chat | automation | kernel"}
+    project: {type: "str", doc: "the project card it maps to"}
+    chat_type: {type: "str", doc: "build | fix | research | write | deck | data | review | explain | \u2026"}
+    model: {type: "str", doc: "model label"}
+    tokens: {type: "int", doc: "input + output tokens"}
+    usd: {type: "float", doc: "cost"}
+    tools: {type: "list[str]", doc: "tools used"}
+    outcome: {type: "str", doc: "completed | corrected | failed | \u2026"}
+    summary: {type: "str", doc: "one line"}
+Question:
+  doc: "Something MITRA could not resolve and asks you about (30 Meetings/QUESTIONS.md)."
+  fields:
+    id: {type: "str", doc: "short id"}
+    asked: {type: "time", doc: "when"}
+    about: {type: "str", doc: "a person, term or project"}
+    question: {type: "str", doc: "the question"}
+    context: {type: "str", doc: "where it came up"}
+    answer: {type: "str", doc: "your answer, when given"}
+GoldenCase:
+  doc: "A question you wrote, with the facts a right answer must contain."
+  fields:
+    id: {type: "str", doc: "short id"}
+    question: {type: "str", doc: "the question"}
+    expect: {type: "list[str]", doc: "facts"}
+    category: {type: "str", doc: "grouping"}
+    added: {type: "time", doc: "when"}
