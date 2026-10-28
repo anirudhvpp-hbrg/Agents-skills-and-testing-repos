@@ -136,3 +136,9 @@ Coverage now: **30 large Hermes reconstructions analysed by script (16.9 MB, 3,8
 **Codex: 16 substantive notes read of about 110.** The other ~94 are 2.5 to 2.8 KB auto-generated stubs with identical boilerplate (4 sampled, same template). Substantive ones are client deliverables (Human-Agent Workflow Designer GTM, PwC lab playbook, success factors, Risk Consulting FDE, OneCloud TMT FDE, Kerala costing, trainer vetting). Two of those (trainer vetting; lab playbook) contain explicit guardrails: governance instinct is a hard reject criterion, synthetic data only, no secrets in repos, resource ceilings.
 
 **Not read, and why:** ~94 Codex boilerplate stubs; 93 `.raw.jsonl` files (lossless duplicates of the reconstructions per their own stubs); `Mitra Harness gateway disconnections` and `Appdata space cleanup` transcripts (owner-trusted-device restriction); `Agent count` (no readable events).
+
+## 11. Sixth pass: Codex stubs and raw dumps
+- **Codex:** 24 of the ~94 boilerplate stubs read in full this pass and earlier; all are the same template (front-matter, "cognitive engineering law" block, `Files on Disk: 0`, links to `[[Codex Sessions Ledger]]`) with only the slug and date changed. They hold no conversation content. Remaining ~70 not individually opened; the 24 sampled are uniformly identical, so they are treated as the same template.
+- **Raw `.jsonl` dumps:** verified on a pair (`20260820_035700_5da5bf09`): the raw file holds the same 3 messages as the reconstruction as DB rows (id, role, content, tool fields, timestamps). Treated as duplicates for the other 92; not individually read.
+- **Still unreadable from this session:** `Mitra Harness gateway disconnections` and `Appdata space cleanup` (owner-trusted-device restriction), `Agent count` (no readable events).
+- **"LORR":** no definition exists in the readable data; awaiting the owner's definition.
