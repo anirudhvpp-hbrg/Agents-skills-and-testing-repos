@@ -26,7 +26,7 @@ SEVS = ["P0", "P1", "P2", "P3", "P4"]
 VAGUE = re.compile(r"\b(appropriate|robust|sufficient|reasonable|adequate|as needed|etc\.)\b", re.I)
 
 
-def lint(text: str) -> list[tuple[str, str]]:
+def lint(text: str, registry_ids: set[str] | None = None) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     err = lambda m: out.append(("ERROR", m))
     warn = lambda m: out.append(("WARN", m))
@@ -83,6 +83,13 @@ def lint(text: str) -> list[tuple[str, str]]:
     if "override everything below" not in text:
         err("kernel precedence not stated")
 
+    if registry_ids is not None:
+        cited = set(re.findall(r"\bG\d{2}\b", text))
+        for gid in sorted(cited - registry_ids):
+            err(f"guardrail {gid} cited but not in registry")
+        if cited and not re.search(r"^## \d+\. HARNESS GUARDRAILS", text, re.M):
+            err("guardrails cited but no guardrails section")
+
     for m in VAGUE.finditer(text):
         line = text.count("\n", 0, m.start()) + 1
         warn(f"vague term {m.group(0)!r} at line {line}")
@@ -91,7 +98,14 @@ def lint(text: str) -> list[tuple[str, str]]:
 
 if __name__ == "__main__":
     src = open(sys.argv[1], encoding="utf-8").read()
-    res = lint(src)
+    import json
+    import os
+    reg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "library", "rules", "guardrails.json")
+    ids = None
+    if os.path.exists(reg):
+        with open(reg, encoding="utf-8") as f:
+            ids = {g["id"] for g in json.load(f)["guardrails"]}
+    res = lint(src, ids)
     for lvl, msg in res:
         print(f"{lvl}: {msg}")
     errs = [r for r in res if r[0] == "ERROR"]
