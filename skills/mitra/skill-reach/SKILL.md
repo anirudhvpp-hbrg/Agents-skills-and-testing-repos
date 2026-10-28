@@ -62,7 +62,7 @@ touching a description — prose cannot fix a duplicate.
 |---|---|---|
 | One document generated twice | `diff a/SKILL.md b/SKILL.md` — only the name, H1, description and link lines differ, and both end in a generator comment | Retire the lower-value card. No rewrite makes two identical files route apart |
 | A dead registry stub | Both files are the same shell with different `capability:` ids, and `grep -rl '<id>' C:/MITRA/tools` finds nothing for one of them | Retire the stub whose capability does not exist |
-| Two real procedures sharing vocabulary | Bodies differ in length and both carry method | Merge, or rewrite one description so it names its own trigger |
+| Two real procedures sharing vocabulary | Bodies differ in length and both carry method | Rewrite the trigger so each names its own object. Do not merge unless a diff shows one body contains the other |
 
 Two commands settle most pairs in under a minute:
 
@@ -80,12 +80,18 @@ description, a risk line and "Call the `X` capability" is a pointer generated fr
 registry, not a skill. They rarely collide (they say too little to compete) but they answer
 requests with instructions to call something the install may not carry. The estate ruling is that
 pointers may route, only content may know — so per family either write the method in or collapse
-the family into one router card. Do neither silently.
+the family into one router card. Do neither silently. Find shells by the generator comment, not by
+the overlap score: a specific one-line description scores low against its siblings, so waiting for
+0.45 misses the family. If a real skill already names the capability id, fold the shell into that
+skill. Do not staple orphan shells from different families into one card. Two shells whose names
+differ by one token but whose `capability:` ids differ are a rename, not a merge.
 
 ## What to do with the output
 
-1. **Overlap above about 0.45** — the pair genuinely competes. Either merge them into one
-   skill with a card, or rewrite one description so it names a different trigger.
+1. **Overlap above about 0.45** — the descriptions compete. Diff the bodies before choosing.
+   Merge only when the diff is a title and a swapped id, or one file contains the other.
+   Otherwise rewrite the trigger. Different CLIs, file formats, and pipeline stages stay
+   split even above 0.45.
 2. **Overlap 0.30–0.45** — watch. Shared vocabulary is often legitimate (two windows skills
    will share "windows"). Only act when a real query would land in the wrong place.
 3. **Overlap below 0.30** — leave alone.
@@ -126,6 +132,7 @@ A vendor skill body that references a relative path outside its own directory (`
 
 ## Pitfalls
 
+- **`reach overlap` is nearest-rival, one row per skill.** Deduplicate reciprocal pairs before counting — the row count is not the pair count. `reach cluster` partitions for routing scope; cluster membership is not a merge recommendation.
 - **`empty-skill-directory` info lines are noise here.** The estate nests skills as
   `category/skill/SKILL.md`, so every category folder is reported as containing no
   SKILL.md. 19 such info lines on a clean tree is expected, not a defect.
@@ -157,8 +164,8 @@ A vendor skill body that references a relative path outside its own directory (`
 157 skills (138 before the imports below), 0 lint errors, 0 warnings. `reach --version` = 0.1.0;
 `reach overlap` with no `--skills` path discovers from precedence, but pass the tree explicitly.
 Worst collisions, all pre-existing rather than created by the imports:
-`codex-codex` vs `codex-06-codex-methodology-and-verification` at 0.83 (a duplicate file),
+`codex-codex` vs `codex-06-codex-methodology-and-verification` at 0.83 (same generator, different rule extracts — merge the wrapper, keep both lists),
 `codex` vs `claude-code` 0.54, `dbagent` vs `dropbox-maintenance` 0.49,
 `mitra-internalize` vs `internalize-cognitive-protocol` 0.36,
-`evolution-propose` vs `evolve-propose` 0.32 (a dead stub). Refresh the numbers with
+`evolution-propose` vs `evolve-propose` 0.32 (different capability ids — rename, do not merge). Refresh the numbers with
 `reach overlap --top 20`; do not quote this table as current after the next install.

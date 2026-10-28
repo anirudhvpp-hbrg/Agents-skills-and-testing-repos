@@ -21,8 +21,7 @@ metadata:
 - turning any of the above into a change request
 
 Tool: `C:\MITRA\tools\evolve\evolve.py` (stdlib + math engine + Optuna + Hypothesis). Selftest
-`selftest_evolve.py`, 25/25 on Python 3.13.14 and 3.14.8 (v1.4, 2026-10-22). Capabilities: `evolve.measure`, `evolve.experiment`,
-`evolve.propose`, `evolve.guard`.
+`selftest_evolve.py`, 25/25 on Python 3.13.14 and 3.14.8 (v1.4, 2026-10-22). Capabilities: `evolve.measure` (hash-chained outcome ledger), `evolve.experiment` (compare two variants, seeded Optuna), `evolve.propose` (append to PROPOSALS.md, never applies), `evolve.guard` (Hypothesis tests). The four registry shells were folded here on 2026-10-28. `evolution.propose` is a different capability and is not this skill.
 
 ```bash
 PY=C:/MITRA/venv313/Scripts/python.exe; EV=C:/MITRA/tools/evolve/evolve.py

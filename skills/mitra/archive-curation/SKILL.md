@@ -51,6 +51,29 @@ to delete/            MANIFEST.md + the junk, moved never deleted
    relocates the Dropbox sync cost; list them in `MANIFEST.md` as "not moved, here is why" instead.
 7. **Write the notes from live counts** (query the shards), never from numbers copied out of earlier output.
 
+## Unpacking archive batches (export zips)
+
+Trigger: "extract these zips", "make sure none of the notes are skipped", "pull the key folders out".
+
+1. **Read the archives before writing anything.** Per zip: member count, the top two path levels with
+   counts, and an extension histogram. An export block normally carries one named folder plus a
+   `<folder> <32-hex-id>.md` page beside it — that page is itself a note, so extract it too, do not
+   "clean" it away. Say which folder each block came from; that is the "key folder" the owner named.
+2. **Extract with `scripts/extract_verified.py <dest> <archive-or-dir>...`.** It writes every member itself
+   under a `\\?\` prefix, then re-reads each written file and compares size + CRC32 against the zip
+   directory entry. `ZipFile.extract()` cannot: it assembles the target path internally, so one member
+   deeper than 260 characters raises `FileNotFoundError` mid-batch and leaves a half-populated tree that
+   looks finished.
+3. **Reconcile three from disk: files on disk = unique member paths across all archives = sum of the
+   per-archive member counts.** Zero shared relative paths means no silent overwrite; where two archives
+   share a path, extract them to separate destinations rather than letting the second replace the first.
+4. **Characterise the batch, do not just count it.** Zero-byte files; files under ~200 bytes (real stubs —
+   `# Untitled`, register placeholders — report them as stubs, never as truncation); and duplicate-content
+   groups by sha256, which is the evidence that nothing was lost when the same note rides in two blocks.
+   Leave dedupe to a separate instruction; do not do it inside the extraction.
+5. Report per-archive rows plus the total, and name the branch that needed the long-path prefix — that is
+   why Explorer or a plain `unzip` failed on it.
+
 ## Empty and shell directory trees
 
 When the question is "is this folder junk / empty / ghost?", the answer is a count, not an impression.
@@ -120,12 +143,18 @@ Prove it with a name+size index, and state which roots the index actually finish
 - `scripts/curate.py` — inventory-driven copy/move with domain rules and CSV log. Edit SKIP_DIRS,
   REPO_DIRS, BUCKET, DOMAIN_RULES and the `moves` list at the top; the logic is generic.
 - `scripts/convert_robust.py` — any2md one-file-per-subprocess converter with retries and a state file.
+- `scripts/extract_verified.py` — extract one or more zips into a destination, long-path safe, and verify
+  every member by size + CRC32; exits 1 on any failure and prints a JSON report to quote in the reply.
 
 ## Rules learned the hard way
 
 - any2md corrupts its heap and silently abandons the rest of a batch; isolate one file per call.
 - Domain regexes need word boundaries: `uge` matches "huge", `mit` matches "submit".
-- Windows path length bites in deep Dropbox trees; let `copy2` raise into the log rather than truncating names.
+- Windows path length bites in deep Dropbox trees and in export archives: neither let it raise nor truncate a
+  name. Build a `\\?\` prefix inside a saved `.py` (a shell `-c` eats the backslashes) and use it for
+  `open`, `makedirs`, `getsize` and `rmtree` alike. `ZipFile.extract()` and `shutil.unpack_archive()` are no
+  help here — they build the target path themselves and die at >260 characters, so write members one by one
+  with `z.open(member)` into the prefixed path.
 - A transcript set often exists in five `CORRECTED`/`DECODED`/`FIXED`/`FINAL` variants. Hash-dedupe the
   identical ones so search does not return the same paragraph five times.
 - Empty folders do not survive a `to_delete.py` run: the zip records files, so the directory skeleton is

@@ -224,6 +224,17 @@ as `C:/...` and `/mnt/c/...`.
     eats the backslashes and the marker stops being a marker. Git-bash/MSYS
     tools often handle these paths without the prefix, which is why the same
     path can be listed by a shell and still fail when Python opens it.
+    Archive extraction is the usual case: `ZipFile.extract()` and
+    `shutil.unpack_archive()` assemble the target path themselves, so a deep
+    member raises `FileNotFoundError` from their internal `open(target, 'wb')`.
+    Stream members yourself — `z.open(info)` into a hand-built prefixed path —
+    rather than wrapping the library call. The prefix also accepts backslashes
+    only: one `/` left in the path after `\\?\` (easy, when a routing table or
+    an f-string built the destination) makes every `makedirs`, `open` and
+    `replace` fail with `WinError 123: The filename, directory name, or volume
+    label syntax is incorrect`, which reads like a bad filename rather than a
+    separator problem. Normalise to `os.sep` at the single point that adds the
+    prefix.
 18. **A tool that lives only on the MSYS PATH is invisible to every native process.**
     `which pdftotext` answers `/mingw64/bin/pdftotext` and it runs happily inside a bash
     loop, but a native Python `subprocess.run(["pdftotext", ...])` raises

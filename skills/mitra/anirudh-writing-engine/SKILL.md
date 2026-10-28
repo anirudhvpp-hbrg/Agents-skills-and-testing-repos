@@ -1,7 +1,7 @@
 ---
 name: anirudh-writing-engine
 description: "Use when writing anything Anirudh sends or signs."
-version: 1.1.0
+version: 1.1.1
 author: Mitra
 license: MIT
 metadata:
@@ -47,7 +47,8 @@ Skip only for machine-read artefacts: config, code comments, log lines, JSON.
 6. **Forward termination.** The last sentence names who does what next, and by when. Never "hope this clarifies",
    never "look forward to collaborating".
 7. **No invented specifics.** No date, price, headcount, approval or stakeholder that the source does not carry. A
-   commitment is stated as a dependency ("on your confirmation"), not as a date he has not agreed.
+   commitment is stated as a dependency ("on your confirmation"), not as a date he has not agreed. A deadline assigned to
+   him in someone else's minutes is not a date he agreed; do not copy it into a client draft as his promise.
 
 ## Register by artefact
 
@@ -114,6 +115,8 @@ Ten questions; any "no" means rewrite, not patch.
 - **The verdict buried in a caveat.** "While the five asks are achievable, subject to confirmation, we believe it is
   possible that…" is not his voice. State it, then state the condition.
 - **Comprehensiveness as camouflage.** Padding a thin answer with structure. If there are two points, write two.
+- **The receipt note.** "Received, starting work, file follows" is not his client mail. He sends the file and says what
+  changed and what did not, or he forwards with no cover. If the file does not exist, do not write the mail that refers to it.
 
 ## Related
 

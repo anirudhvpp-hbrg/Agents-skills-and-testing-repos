@@ -24,7 +24,26 @@ Engine: `C:\MITRA\tools\mathengine\mathengine.py` (v1.4.0, 62 functions, selftes
 + Z3). Known-answer selftest: `selftest.py`, 84 core checks (21 pinned to numbers printed in the two books, 9 to
 solver closed forms or brute force) plus 25 package checks. Registered capabilities: `math.estimate`, `math.test`,
 `math.calibrate`, `math.information`, `math.rank`, `math.decide`, `math.drift`, `math.graph`, `math.optimize`,
-`math.symbolic`, `math.vectors` (registry: `Dropbox\MITRA Memory\system\capabilities\registry.json`).
+`math.symbolic`, `math.vectors`, `math.logic`, `math.solve` (registry: `Dropbox\MITRA Memory\system\capabilities\registry.json`).
+`math.logic` is `z3_consistent`. `math.solve` is `milp_select` and `convex_allocate`.
+
+Folded 2026-10-28 from the 13 registry shells. Call the engine. Do not look for a separate card.
+
+| Was | Call |
+|---|---|
+| math.calibrate | Brier, ECE, Platt, isotonic |
+| math.decide | UCB1, Thompson sampling, successive halving |
+| math.drift | EWMA, CUSUM, rolling z-score |
+| math.estimate | Beta posterior, Wilson interval, bootstrap CI |
+| math.graph | PageRank |
+| math.information | entropy, KL, Jensen-Shannon, mutual information, PSI |
+| math.logic | `z3_consistent` |
+| math.optimize | SciPy minimize, grid search |
+| math.rank | softmax, RRF, MMR, NMS, knapsack |
+| math.solve | `milp_select`, `convex_allocate` |
+| math.symbolic | symbolic equality, derivatives, units |
+| math.test | permutation test, two-proportion z-test |
+| math.vectors | float32 cosine top-k |
 
 ```bash
 PY=C:/MITRA/venv313/Scripts/python.exe      # or C:/MITRA/venv314/Scripts/python.exe; both carry the packages

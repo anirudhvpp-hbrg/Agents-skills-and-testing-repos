@@ -61,3 +61,8 @@ subject:"Q4 budget" newer_than:30d
 # Large attachments to clean up
 has:attachment larger:10M older_than:90d
 ```
+
+## Limits
+
+- `resultSizeEstimate` is not a count. If the same estimate returns for queries that cannot share a total, ignore it and page.
+- `to:` and `cc:` do not match BCC or a message whose To line is empty. Scan the folder window separately for broadcasts.

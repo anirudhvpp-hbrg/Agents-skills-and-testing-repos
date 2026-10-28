@@ -8,7 +8,7 @@ It is a snapshot, not the live source. Editing a file here does not change the r
 
 Local clone (not in Dropbox): `C:\Users\aniru\Documents\MitraHermes\Agents-skills-and-testing-repos`
 
-Counts in this snapshot: 9 agent cards, 177 skills, 6 plugins, 8 identity documents plus the estate schema.
+Counts in this snapshot: 9 agent cards, 158 skills, 6 plugins, 8 identity documents plus the estate schema.
 
 ## Layout
 
@@ -76,7 +76,7 @@ Not in this folder, on purpose:
 
 ## Skills
 
-177 `SKILL.md` files. A skill is a procedure that loads when the task matches. The category is the folder under `skills/`.
+158 SKILL.md files, after the 2026-10-28 merge. A skill is a procedure that loads when the task matches. The category is the folder under skills/.
 
 | Category | n | Skills |
 |---|---|---|
@@ -97,7 +97,7 @@ Not in this folder, on purpose:
 | maker | 1 | 3d-print-mesh-preflight |
 | mcp | 1 | hermes-mcp-servers |
 | media | 4 | gif-search, social-post-extraction, songsee, youtube-content |
-| mitra | 51 | anirudh-model, anirudh-writing-engine, archive-curation, benchmark-report-audit, brain-retrieval-tuning, capability-collection, codex-06-codex-methodology-and-verification, codex-codex, context-compile, corpus-ingest, estate-inventory-lookup, evaluation-run, evolution-propose, evolve-experiment, evolve-guard, evolve-loop, evolve-measure, evolve-propose, execution-run, fav-models, graph-state-at, harness-elevation, harness-senses, internalize-cognitive-protocol, math-calibrate, math-decide, math-drift, math-engine, math-estimate, math-graph, math-information, math-logic, math-optimize, math-rank, math-solve, math-symbolic, math-test, math-vectors, mathematical-reasoning, meeting-intelligence-archive, memory-retain, memory-retrieve, mitra-internalize, mitra-memory-store, mitra-session-export, open-items-triage, patterns-search, portcon, read-file-grep-write-file-summarise-budg, reverse-engineering-analyze, skill-reach |
+| mitra | 32 | anirudh-model, anirudh-writing-engine, archive-curation, benchmark-report-audit, brain-retrieval-tuning, capability-collection, codex-standards, context-compile, corpus-ingest, estate-inventory-lookup, evaluation-run, evolution-propose, evolve-loop, execution-run, fav-models, graph-state-at, harness-elevation, harness-senses, internalize-cognitive-protocol, math-engine, mathematical-reasoning, meeting-intelligence-archive, memory, mitra-internalize, mitra-memory-store, mitra-session-export, open-items-triage, patterns-search, portcon, read-file-grep-write-file-summarise-budg, reverse-engineering-analyze, skill-reach |
 | note-taking | 2 | eichan, obsidian |
 | productivity | 25 | adhd-support-skills, airtable, box, client-deck-review, client-deliverable-revision, commercial-proposals, data-explainer-html, document-to-action-items, docx, google-workspace, home-network-diagnosis, learner-cohort-formation, learning-lab-specification, maps, meeting-action-items, notion, pdf, powerpoint, product-price-monitor, teams-meeting-pipeline, tidybot, training-quality-analysis, upgrad-client-html, weekly-review-planning, xlsx |
 | research | 7 | agent-reach-capabilities, arxiv, competitor-news-monitor, grounded-citations, llm-wiki, planning-with-files, technology-selection-research |
@@ -107,7 +107,7 @@ Not in this folder, on purpose:
 | telegram-gateway | 1 | telegram-gateway |
 | web | 2 | blocked-page-recovery, obscura |
 
-`skills/mitra/` is the estate's own procedures (memory, math, writing, curation, the evolve loop). The other categories are installed capabilities the agent can load. Hidden `.hub` and `.locks` folders are index state from the skills tree, not skills.
+skills/mitra/ is the estate's own procedures. math-engine now holds the 13 math calls. evolve-loop holds the four evolve calls. memory is the retain/retrieve router. codex-standards holds both Codex extracts. The Codex CLI skill is still codex. Hidden .hub and .locks folders are index state, not skills.
 
 ## Left out
 
