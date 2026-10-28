@@ -143,9 +143,9 @@ Coverage now: **30 large Hermes reconstructions analysed by script (16.9 MB, 3,8
 - **Still unreadable from this session:** `Mitra Harness gateway disconnections` and `Appdata space cleanup` (owner-trusted-device restriction), `Agent count` (no readable events).
 - **"LORR":** no definition exists in the readable data; awaiting the owner's definition.
 
-## 12. LORR = "learn" (Learn Residues)
+## 12. LORR = the learn skill (Learn Residues)
 
-Literal "LORR" has 0 hits in Dropbox. The user clarified: "Lorr is learn". The matching system is the `/learn` **Learn Residues** ledger (`Skills and Repo/2. Learn Residues/{ledgers,assets}` plus shelf/index notes).
+Literal "LORR" has 0 hits in Dropbox. The user clarified that "LORR" was a typo for the **learn skill**. Two things match: the Claude `anthropic-skills:learn` skill (a tutoring mode: diagnose first, one step per turn, never hand over answers) and the Dropbox `/learn` workflow, whose output is the **Learn Residues** ledger (`Skills and Repo/2. Learn Residues/{ledgers,assets}` plus shelf/index notes). AEGIS adopts the ledger; the tutoring mode is not a testing tool and is not adopted.
 
 Ledger shape (7 sections): inputs; heuristics (durable | provisional, confidence, evidence, invalidation, transfer); before/after deltas; actions; what changed and why; what to load next time; do-not-promote. One idempotency key per run, so a re-run does not double-record.
 
