@@ -119,6 +119,8 @@ The full recipe, including the source-dump snippet and the type table, is in `re
   - Panel staffing and post-programme reviews by PwC people are to-confirm dependencies, with the arithmetic shown (e.g. 20 × 15 min = 300 panel-minutes).
   - Check that SVG labels and `<desc>` text use the same step words as the prose.
 
+- **Data dashboards in this house style (nomination or survey analysis):** same shell, with a `band` for the four headline numbers, `xform` rows for track moves, `ladder` for confidence, `obj-grid` for method steps and a `confirm` box that closes. Filter and bar CSS is page-local and the data cells escape literal `None`. Details in the `data-explainer-html` skill.
+
 ## Support files
 
 - `scripts/assemble_upgrad_html.py`: combines the style source and the body, then runs the class and banned-term checks.

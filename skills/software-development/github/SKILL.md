@@ -81,10 +81,7 @@ plain `git` when the CLI is absent or refuses:
 - The workflow's own reference file defines done for that task.
 - Cross-cutting: every claim about remote state (CI, merge, release,
   issue state) is backed by a fresh `gh` read, never memory.
-- Prove a push by content, not by the push banner: `git fetch origin`,
-  `git rev-parse origin/main`, then compare `sha256sum <local path>` with
-  `git cat-file -p origin/main:<path> | sha256sum`. Equal hashes prove the exact
-  bytes (asset, binary, generated file) are on the remote even when no UI is reachable.
+- Prove a push by the committed blob, not the push banner and not the working-tree file. After `git fetch origin`, `git rev-parse HEAD` must equal `git rev-parse origin/<branch>`, and `git rev-parse HEAD:<path>` must equal `git rev-parse origin/<branch>:<path>`. Do not hash the checkout against `git cat-file -p` when `core.autocrlf` is on: checkout rewrites LF to CRLF, so those hashes differ even when the remote blob is exact.
 
 
 Estate notes relocated from MEMORY.md on 2026-10-21 (verbatim, may be stale): references/estate-notes.md

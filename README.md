@@ -5,7 +5,7 @@ Private snapshot of the estate's agents, skills, plugins, and rules. Not the pro
 | Path | What | Source |
 |---|---|---|
 | agents/ | Agent cards | Dropbox/MITRA/40 MITRA/40 Agents |
-| skills/ | Installed skills (176 SKILL.md) | Dropbox/0. AP Persistent AI Brain/Skills |
+| skills/ | Installed skills (177 SKILL.md) | Dropbox/0. AP Persistent AI Brain/Skills |
 | plugins/ | Estate plugins only | see below |
 | guardrails/ | Identity laws and rules | Dropbox/MITRA/40 MITRA/00 Identity |
 
