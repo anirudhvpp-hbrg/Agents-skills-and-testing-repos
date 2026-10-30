@@ -1,6 +1,6 @@
 ---
 name: skill-security-review
-description: "Use before installing a skill or agent repo."
+description: "Use when about to install a skill or agent repo."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

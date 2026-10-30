@@ -1,6 +1,6 @@
 ---
 name: home-network-diagnosis
-description: Use for router, LAN presence or internet-speed questions.
+description: Use when asked about router, LAN presence or internet-speed questions.
 version: 1.1.0
 author: MITRA
 license: MIT

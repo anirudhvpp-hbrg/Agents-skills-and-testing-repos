@@ -1,6 +1,6 @@
 ---
 name: curriculum-feedback-triage
-description: Audit client TOCs and draft track-wise edit instructions.
+description: Use when auditing client TOCs and draft track-wise edit instructions.
 version: 0.1.0
 license: MIT
 author: Mitra Hermes

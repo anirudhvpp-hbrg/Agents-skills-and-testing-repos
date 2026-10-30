@@ -1,6 +1,6 @@
 ---
 name: comms-recipes
-description: Use for executive comms and reporting. Strict grounding.
+description: Use when writing executive comms or reports. Strict grounding.
 ---
 
 # Comms Recipes Framework

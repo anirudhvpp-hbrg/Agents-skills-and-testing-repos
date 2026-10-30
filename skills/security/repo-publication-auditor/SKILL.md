@@ -1,6 +1,6 @@
 ---
 name: repo-publication-auditor
-description: "Use before a repository becomes public, or before a private repo goes to a client. Audits what publication exposes: secrets in history, author emails on every commit, machine paths, README claims."
+description: "Use when a repository becomes public, or before a private repo goes to a client. Audits what publication exposes: secrets in history, author emails on every commit, machine paths, README claims."
 version: 1.0.0
 author: Mitra Hermes (adapted from davila7/claude-code-templates)
 license: MIT

@@ -1,6 +1,6 @@
 ---
 name: secref-security-reference
-description: Use for security questions or code scans; local OWASP.
+description: Use when handling security questions or code scans; local OWASP.
 version: 1.0.0
 author: MITRA
 license: MIT

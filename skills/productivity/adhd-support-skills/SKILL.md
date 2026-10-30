@@ -1,6 +1,6 @@
 ---
 name: adhd-support-skills
-description: "Use for ADHD output: action first, numbered steps."
+description: "Use when output is for ADHD readers: action first, numbered steps."
 version: 1.0.0
 author: ayghri, UditAkhourii, adapted for MITRA
 license: MIT
