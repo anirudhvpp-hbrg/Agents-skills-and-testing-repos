@@ -1,6 +1,6 @@
 ---
 name: benchmark-report-audit
-description: Audit saved score reports before trusting numbers.
+description: "Use when saved score reports must be audited before their numbers are trusted."
 version: 0.1.0
 author: Mitra Hermes
 license: MIT

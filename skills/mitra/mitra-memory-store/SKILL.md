@@ -1,6 +1,6 @@
 ---
 name: mitra-memory-store
-description: "Audit and migrate MITRA's memory store (SQLite brain)."
+description: "Use when auditing or migrating MITRA's memory store (SQLite brain)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

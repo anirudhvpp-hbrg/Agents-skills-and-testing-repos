@@ -1,6 +1,6 @@
 ---
 name: himalaya
-description: "Himalaya CLI: IMAP/SMTP email from terminal."
+description: "Use when reading or sending email from the terminal via the Himalaya IMAP/SMTP CLI."
 version: 1.1.0
 author: community
 license: MIT

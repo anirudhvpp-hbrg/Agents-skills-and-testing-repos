@@ -1,6 +1,6 @@
 ---
 name: mantis-reproduce
-description: "Reproduce a reported vulnerability in isolation."
+description: "Use when a reported vulnerability must be reproduced in isolation."
 ---
 
 # Reproducer (/mantis-reproduce)

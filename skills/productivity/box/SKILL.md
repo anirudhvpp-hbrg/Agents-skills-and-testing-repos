@@ -1,6 +1,6 @@
 ---
 name: box
-description: Box manages cloud files, sharing, search, and metadata.
+description: "Use when managing Box cloud files, sharing, search or metadata."
 version: 1.0.0
 author: Chris Kim (iskysun96), Hermes Agent
 license: MIT

@@ -1,6 +1,6 @@
 ---
 name: social-post-extraction
-description: "Extract a social post or carousel's slides and text."
+description: "Use when a social post or carousel's slides and text must be extracted."
 version: 1.1.0
 author: Mitra Hermes
 license: MIT

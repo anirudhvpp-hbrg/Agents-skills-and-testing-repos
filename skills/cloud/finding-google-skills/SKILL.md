@@ -3,7 +3,7 @@ name: finding-google-skills
 metadata:
   version: "1.1.0"
   category: MultiProductSolutions
-description: "Find the right Google Cloud skill for a task."
+description: "Use when a task needs the right Google Cloud skill found."
 ---
 
 # Google Skill Finder

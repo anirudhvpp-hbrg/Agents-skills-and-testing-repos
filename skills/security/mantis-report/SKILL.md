@@ -1,6 +1,6 @@
 ---
 name: mantis-report
-description: "Write a verified security advisory report."
+description: "Use when a verified security advisory report must be written."
 ---
 
 # Reporter (/mantis-report)

@@ -3,7 +3,7 @@ name: agent-platform-skill-registry
 metadata:
   version: "1.0.1"
   category: AiAndMachineLearning
-description: "Register agent skills in an Agent Platform catalogue."
+description: "Use when registering agent skills in an Agent Platform catalogue."
 ---
 
 # Skill Registry

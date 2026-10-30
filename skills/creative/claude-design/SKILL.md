@@ -1,6 +1,6 @@
 ---
 name: claude-design
-description: Design one-off HTML artifacts (landing, deck, prototype).
+description: "Use when designing a one-off HTML artifact: landing page, deck or prototype."
 version: 1.1.0
 author: BadTechBandit
 license: MIT

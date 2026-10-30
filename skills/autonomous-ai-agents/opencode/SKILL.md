@@ -1,6 +1,6 @@
 ---
 name: opencode
-description: "Delegate coding to OpenCode CLI (features, PR review)."
+description: "Use when delegating coding or PR review to the OpenCode CLI."
 version: 1.2.0
 author: Hermes Agent
 license: MIT

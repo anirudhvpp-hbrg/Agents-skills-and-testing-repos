@@ -1,6 +1,6 @@
 ---
 name: hermes-agent-skill-authoring
-description: "Author in-repo SKILL.md files: frontmatter and structure."
+description: "Use when authoring in-repo SKILL.md files: frontmatter and structure."
 version: 2.0.0
 author: Hermes Agent
 license: MIT

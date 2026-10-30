@@ -1,6 +1,6 @@
 ---
 name: context-compile
-description: "Compile a task-specific context packet"
+description: "Use when a task-specific context packet must be compiled (context.compile)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

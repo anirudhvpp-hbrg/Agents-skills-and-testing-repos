@@ -1,6 +1,6 @@
 ---
 name: read-file-grep-write-file-summarise-budg
-description: "Observed procedure: read_file → grep → write_file"
+description: "Use when a read_file, grep, write_file summarise pass must run within a budget (observed procedure)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

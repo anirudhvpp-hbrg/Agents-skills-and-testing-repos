@@ -1,6 +1,6 @@
 ---
 name: codex
-description: "Delegate coding to OpenAI Codex CLI (features, PRs)."
+description: "Use when delegating a coding task (feature, PR) to the OpenAI Codex CLI."
 version: 1.0.1
 author: Hermes Agent
 license: MIT

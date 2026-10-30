@@ -1,6 +1,6 @@
 ---
 name: songsee
-description: "Audio spectrograms/features (mel, chroma, MFCC) via CLI."
+description: "Use when audio spectrograms or features (mel, chroma, MFCC) are needed via CLI."
 version: 1.0.0
 author: community
 license: MIT

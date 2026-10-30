@@ -1,6 +1,6 @@
 ---
 name: airtable
-description: Airtable REST API via curl. Records CRUD, filters, upserts.
+description: "Use when reading or writing Airtable via REST and curl: record CRUD, filters, upserts."
 version: 1.1.0
 author: community
 license: MIT

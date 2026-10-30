@@ -1,9 +1,0 @@
-{
-  "last_report_path": "C:\\Users\\aniru\\Documents\\MitraData\\MitraHermesAgent\\logs\\curator\\20261025-214900",
-  "last_run_at": "2026-10-25T21:49:00.746393+00:00",
-  "last_run_duration_seconds": 4.472989,
-  "last_run_summary": "auto: no changes; llm: skipped (consolidation off)",
-  "last_run_summary_shown_at": "2026-10-18T21:43:59.148512+00:00",
-  "paused": false,
-  "run_count": 1
-}

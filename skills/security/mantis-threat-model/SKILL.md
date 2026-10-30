@@ -1,6 +1,6 @@
 ---
 name: mantis-threat-model
-description: "Threat-model a codebase before security review."
+description: "Use when a codebase needs a threat model before security review."
 ---
 
 # Threat Modeler (/mantis-threat-model)

@@ -1,6 +1,6 @@
 ---
 name: mantis-review
-description: "Validate security findings against real source."
+description: "Use when security findings must be validated against real source."
 ---
 
 # Reviewer (/mantis-review)

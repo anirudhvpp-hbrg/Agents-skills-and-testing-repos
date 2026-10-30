@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: Install, create or consolidate workspace skills.
+description: "Use when installing, creating or consolidating workspace skills."
 version: 1.1.0
 author: Mitra Hermes
 license: Complete terms in LICENSE.txt

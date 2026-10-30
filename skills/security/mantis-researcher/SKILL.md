@@ -1,6 +1,6 @@
 ---
 name: mantis-researcher
-description: "Research a vulnerability class from cited sources."
+description: "Use when a vulnerability class must be researched from cited sources."
 ---
 
 # Mantis Researcher (/mantis-researcher)

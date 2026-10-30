@@ -1,6 +1,6 @@
 ---
 name: execution-run
-description: "Execute code in the governed sandbox"
+description: "Use when code must be executed in the governed sandbox (execution.run)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

@@ -1,6 +1,6 @@
 ---
 name: notion
-description: "Notion API + ntn CLI: pages, databases, markdown, Workers."
+description: "Use when reading or writing Notion pages, databases, markdown or Workers via the API and ntn CLI."
 version: 2.0.0
 author: community
 license: MIT

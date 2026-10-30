@@ -1,6 +1,6 @@
 ---
 name: patterns-search
-description: "Search the extracted architectural pattern library"
+description: "Use when the extracted architectural pattern library must be searched (patterns.search)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

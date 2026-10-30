@@ -3,7 +3,7 @@ name: agent-platform-prompt-management
 metadata:
   version: "1.0.0"
   category: AiAndMachineLearning
-description: "Manage prompt templates and their revisions."
+description: "Use when managing prompt templates and their revisions."
 ---
 
 ## Usage Guide

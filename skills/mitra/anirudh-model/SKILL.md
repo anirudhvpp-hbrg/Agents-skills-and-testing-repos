@@ -241,7 +241,7 @@ A seeded model and a corpus-wide analysis are different claims. He will ask whic
    label and report the rest as unattributable. The Meeting Intelligence archive does have a pool of
    `resolved`/`partial` transcripts with lines labelled as him, but every one was mapped by pattern at low
    confidence. Use that pool through the recipe in skill meeting-intelligence-archive,
-   `references/person-voice-mining.md`, and say how confident the labels are.
+   `meeting-intelligence-archive` `references/person-voice-mining.md`, and say how confident the labels are.
    When he asks for his voice or method, what he wants is **how he thinks**: his framing moves, mental models,
    equations (each labelled STATED or DERIVED), frameworks, approach procedures and introspection. Write it in
    English. Leave out spoken tics and code-switching statistics. Read every line of long transcripts: "don't take

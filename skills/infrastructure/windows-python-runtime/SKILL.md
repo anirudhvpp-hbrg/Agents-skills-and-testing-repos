@@ -1,6 +1,6 @@
 ---
 name: windows-python-runtime
-description: Select the correct Python runtime on Windows and WSL.
+description: "Use when the correct Python runtime must be selected on Windows or WSL."
 version: 0.1.0
 author: CorsenAI
 license: MIT

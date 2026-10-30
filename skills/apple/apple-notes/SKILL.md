@@ -1,6 +1,6 @@
 ---
 name: apple-notes
-description: "Manage Apple Notes via memo CLI: create, search, edit."
+description: "Use when creating, searching or editing Apple Notes on macOS via the memo CLI."
 version: 1.0.1
 author: Hermes Agent
 license: MIT

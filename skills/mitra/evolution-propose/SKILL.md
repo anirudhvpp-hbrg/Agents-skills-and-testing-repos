@@ -1,6 +1,6 @@
 ---
 name: evolution-propose
-description: "Propose a measured change to MITRA's own behavior"
+description: "Use when a measured change to MITRA's own behavior must be proposed (evolution.propose)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

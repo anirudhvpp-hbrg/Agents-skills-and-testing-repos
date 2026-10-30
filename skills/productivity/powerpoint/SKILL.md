@@ -1,6 +1,6 @@
 ---
 name: powerpoint
-description: Create, read, edit .pptx decks with python-pptx.
+description: "Use when creating, reading or editing .pptx decks with python-pptx."
 version: 1.1.0
 author: Nous Research
 license: MIT

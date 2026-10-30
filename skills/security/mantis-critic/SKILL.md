@@ -1,6 +1,6 @@
 ---
 name: mantis-critic
-description: "Adversarially critique security findings for gaps."
+description: "Use when security findings need adversarial critique for gaps."
 ---
 
 # Critic (/mantis-critic)
