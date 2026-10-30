@@ -40,6 +40,9 @@ Count the load for each session: topics + patterns + frameworks + labs + challen
 - A per-team presentation format does not absorb individual projects: check the format against the maximum number of units allowed.
 - A four-hour block with no break does not survive thirty people; if a break is added, contact hours and the headline total change.
 - Completion thresholds ("6 of 8 sessions") that sit below the weeks the capstone depends on are a contradiction, not a policy.
+- A start date, extra elapsed weeks, and a previously promised close are one constraint, not three. Compute the capstone Saturday and the last untaught window before accepting any two of them. If the consolidation window falls after the promised close, the document is claiming both and delivering one.
+- Taught-week numbers and calendar-week numbers in the same file are a scheduling defect unless each pathway header carries both. A reader booking from a pathway tab will put "Week 5" on the wrong calendar week.
+- A cohort size updated on some tabs and left on others is a contradiction even when one pathway was told to stay unchanged. The freeze covers content, not the headcount the panel math uses.
 
 ## 7. Opening credibility
 

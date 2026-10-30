@@ -182,7 +182,9 @@ over — wrong result, and wrong form.
   OneDrive placeholder trees plus `node_modules` and blew the 180 s foreground ceiling twice in a row. Use
   `search_files (target='files')` against a named root, or bound a shell walk with `-maxdepth 2`.
 - **`$HERMES_HOME/skills` reports a Dropbox path as its `cwd`** when you `cd` into it — that is the junction,
-  not a broken link. Do not chase it.
+  not a broken link. Do not chase it. The target path holds spaces and a leading `0.`, so quote it every
+  time: `ls -1 "$(readlink -f "$HERMES_HOME/skills")"`. Unquoted, the shell splits it into `0.`,
+  `AP`, `Persistent` … and `ls` reports "cannot access", which reads like a missing directory.
 - **The current session sits at the top of any recent-sessions list.** Note its id and exclude it, or you will
   read your own turn back as the user's prior work.
 - **Dispatched is not delivered.** A delegated run that ended after a few minutes with a handful of messages

@@ -1,0 +1,2663 @@
+{
+ "meta": {
+  "title": "PwC iBT Decarbonization",
+  "subtitle": "Proposed AI capability program for PwC India's Built Environment Decarbonization practice",
+  "subject_type": "engagement",
+  "version": "1.3",
+  "last_updated": "2026-10-30",
+  "last_updated_text": "October 30, 2026",
+  "release_class": "Evidence-incomplete",
+  "filename": "PwC iBT Decarbonization.html",
+  "status_banner": "**Status: proposed.** The program has not been approved or contracted. Hours, scope and commercial terms remain subject to client confirmation. Current to October 30, 2026.",
+  "distribution_note": "**Internal.** Unabridged edition: contains internal commentary, unresolved disagreements and the evidence behind each statement. Review before sharing outside the team.",
+  "lead_figure": "f-timeline",
+  "lead": [
+   "The **iBT Decarbonization AI Capability Program** is a proposed corporate learning program in which upGrad Enterprise would teach applied artificial intelligence (AI) to the Built Environment Decarbonization practice of PwC India. It is designed as three parallel role-based tracks, Analyst, Lead and Principal, of 48, 42 and 24 hours, each preceded by a shared six-hour core and ending in a capstone defended before a panel.{{s:design-1029}} The current design was sent to the client for review on October 29, 2026; client approval has not been confirmed.{{s:mail-1029}}",
+   "The work began on August 3, 2026, as a joint requirements discussion with PwC's Climate and Sustainability Strategy practice.{{s:call-0803}} In September PwC separated the two practices into distinct tracks that needed separate proposals.{{s:mail-0907}} The Decarbonization design that followed narrowed a request that had spanned manufacturing, retail, telecommunications and buildings into a built-environment curriculum organized around data baselining, marginal abatement cost (MAC) analysis and AI-assisted building optimization.{{s:design-1029}} The open question is no longer what to teach but whether the client accepts the hours, the scope and the assessment panel, because commercial terms and headcount wait on that acceptance."
+  ],
+  "categories": [
+   "Corporate training programs",
+   "Decarbonization",
+   "PwC",
+   "Proposed programs (2026)"
+  ],
+  "distribution_note_normal": "**For the team and the client.** Confirm before sharing beyond PwC and upGrad."
+ },
+ "infobox": [
+  {
+   "section": "Overview",
+   "rows": [
+    [
+     "Type",
+     "Proposed role-based corporate learning program"
+    ],
+    [
+     "Client",
+     "PwC India, Built Environment Decarbonization practice (iBT)"
+    ],
+    [
+     "Provider",
+     "upGrad Enterprise"
+    ],
+    [
+     "Status",
+     "Proposed; not approved (October 2026)"
+    ],
+    [
+     "Discovery",
+     "August 3, 2026"
+    ],
+    [
+     "Current design",
+     "Sent October 29, 2026"
+    ]
+   ]
+  },
+  {
+   "section": "Program design",
+   "rows": [
+    [
+     "Tracks",
+     "Analyst 48 h, Lead 42 h, Principal 24 h"
+    ],
+    [
+     "Shared core",
+     "6 hours, four masterclasses"
+    ],
+    [
+     "Sessions",
+     "18, 17 and 11 per track"
+    ],
+    [
+     "Longest session",
+     "3 hours"
+    ],
+    [
+     "Assessment",
+     "Group capstone, individual panel rating"
+    ],
+    [
+     "Target population",
+     "About 35 to 43 people (planning range)"
+    ],
+    [
+     "Tools",
+     "ChatPwC, Microsoft Copilot, Python"
+    ],
+    [
+     "Sector basis",
+     "Built environment"
+    ],
+    [
+     "Related program",
+     "Climate and Sustainability Strategy"
+    ]
+   ]
+  }
+ ],
+ "glossary": {
+  "AI": "Artificial intelligence.",
+  "AWS": "Amazon Web Services, a cloud platform.",
+  "AVEVA": "An industrial software vendor.",
+  "BI": "Business intelligence; Power BI is a Microsoft reporting tool.",
+  "BMS": "Building management system: software and controls that run a building's equipment.",
+  "BRSR": "Business Responsibility and Sustainability Report, an Indian corporate disclosure.",
+  "CBAM": "Carbon Border Adjustment Mechanism, a European Union carbon charge on imports.",
+  "DPDP": "India's Digital Personal Data Protection Act.",
+  "ERP": "Enterprise resource planning software.",
+  "ESG": "Environmental, social and governance.",
+  "GHG": "Greenhouse gas.",
+  "HVAC": "Heating, ventilation and air conditioning.",
+  "IRR": "Internal rate of return.",
+  "IT": "Information technology.",
+  "NPV": "Net present value.",
+  "OT": "Operational technology: the control systems that run physical equipment.",
+  "ETL": "Extract, transform, load: moving data from sources into a usable shape.",
+  "MAC": "Marginal abatement cost: the cost of cutting one more tonne of emissions."
+ },
+ "sources": [
+  {
+   "id": "call-0803",
+   "description": "Requirements discussion, August 3, 2026: transcript extract (truncated between 15:18 and 15:25; speaker labels unusable)",
+   "type": "transcript",
+   "date": "2026-08-03",
+   "authority": "Primary for what was asked; speakers unattributed",
+   "completeness": "Extract; one span missing",
+   "independence": "Both parties present",
+   "relevance": "High",
+   "validity": "Superseded in part by later design",
+   "access": "extract"
+  },
+  {
+   "id": "design-0809",
+   "description": "Joint capability design (HTML), about August 9, 2026",
+   "type": "design",
+   "date": "2026-08-09",
+   "authority": "Supplier-authored proposal",
+   "completeness": "Read as text",
+   "independence": "Supplier",
+   "relevance": "High",
+   "validity": "Historical; replaced by the Decarbonization design",
+   "access": "read"
+  },
+  {
+   "id": "mail-0907",
+   "description": "Email from the PwC learning-and-development specialist to upGrad, September 7, 2026",
+   "type": "email",
+   "date": "2026-09-07",
+   "authority": "Primary; client statement",
+   "completeness": "Full message",
+   "independence": "Client",
+   "relevance": "High",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "doc-profile",
+   "description": "Built Environment Decarbonization team profile supplied by PwC (attached to the September 7 email)",
+   "type": "document",
+   "date": "2026-09-07",
+   "authority": "Primary; client description of its own team",
+   "completeness": "Full document",
+   "independence": "Client",
+   "relevance": "High",
+   "validity": "Current for team structure; numbers approximate",
+   "access": "read"
+  },
+  {
+   "id": "mail-0907-fwd",
+   "description": "Internal upGrad forward of the September 7 email and a reply on September 8",
+   "type": "email",
+   "date": "2026-09-07",
+   "authority": "Internal commentary",
+   "completeness": "Full message",
+   "independence": "Supplier internal",
+   "relevance": "Medium",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "mail-0916",
+   "description": "Email from PwC to upGrad, September 16, 2026",
+   "type": "email",
+   "date": "2026-09-16",
+   "authority": "Primary; client statement",
+   "completeness": "Full message",
+   "independence": "Client",
+   "relevance": "Medium",
+   "validity": "Superseded by the September 23 send",
+   "access": "read"
+  },
+  {
+   "id": "mail-0923-out",
+   "description": "Email from upGrad to PwC, September 23, 2026, with the Decarbonization design attached (181,126 bytes)",
+   "type": "email",
+   "date": "2026-09-23",
+   "authority": "Primary; supplier statement",
+   "completeness": "Full message and attachment",
+   "independence": "Supplier",
+   "relevance": "High",
+   "validity": "Superseded by the October 29 send",
+   "access": "read"
+  },
+  {
+   "id": "mail-0923-in",
+   "description": "Email from PwC to upGrad, September 23, 2026",
+   "type": "email",
+   "date": "2026-09-23",
+   "authority": "Primary; client statement",
+   "completeness": "Full message",
+   "independence": "Client",
+   "relevance": "Medium",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "mail-1007",
+   "description": "Email from PwC to upGrad, October 7, 2026",
+   "type": "email",
+   "date": "2026-10-07",
+   "authority": "Primary; client statement",
+   "completeness": "Full message",
+   "independence": "Client",
+   "relevance": "Medium",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "mail-1008",
+   "description": "Emails between upGrad staff and PwC, October 8, 2026, confirming the October 9 session",
+   "type": "email",
+   "date": "2026-10-08",
+   "authority": "Primary",
+   "completeness": "Full messages",
+   "independence": "Both parties",
+   "relevance": "Medium",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "mail-1012",
+   "description": "Email from PwC to upGrad, October 12, 2026",
+   "type": "email",
+   "date": "2026-10-12",
+   "authority": "Primary; client statement",
+   "completeness": "Full message",
+   "independence": "Client",
+   "relevance": "Medium",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "design-climate-v2",
+   "description": "Climate and Sustainability capability design, version 2 (HTML)",
+   "type": "design",
+   "date": "undated",
+   "authority": "Supplier-authored proposal",
+   "completeness": "Lead and change table only",
+   "independence": "Supplier",
+   "relevance": "Medium",
+   "validity": "Unknown",
+   "access": "partial"
+  },
+  {
+   "id": "log-revisions",
+   "description": "upGrad revision logs and version files, September 22, October 26 and October 27, 2026",
+   "type": "log",
+   "date": "2026-10-27",
+   "authority": "Supplier internal record",
+   "completeness": "Partial; the October 27 file is not on disk",
+   "independence": "Supplier internal",
+   "relevance": "High",
+   "validity": "Historical",
+   "access": "partial"
+  },
+  {
+   "id": "notes-1019",
+   "description": "Notes of the October 19, 2026 walkthrough",
+   "type": "notes",
+   "date": "2026-10-19",
+   "authority": "Secondary; notes, not minutes",
+   "completeness": "Full notes",
+   "independence": "Supplier",
+   "relevance": "High",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "log-1029",
+   "description": "upGrad internal change log for the October 29, 2026 build",
+   "type": "log",
+   "date": "2026-10-29",
+   "authority": "Supplier internal record",
+   "completeness": "Full log",
+   "independence": "Supplier internal",
+   "relevance": "High",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "mail-1029",
+   "description": "Email from upGrad to PwC, October 29, 2026, 12:38 PM IST, with the updated design attached (191,653 bytes)",
+   "type": "email",
+   "date": "2026-10-29",
+   "authority": "Primary; supplier statement",
+   "completeness": "Full message and attachment",
+   "independence": "Supplier",
+   "relevance": "High",
+   "validity": "Current",
+   "access": "read"
+  },
+  {
+   "id": "design-1029",
+   "description": "AI Capability Design for iBT Decarbonization (HTML), as sent October 29, 2026",
+   "type": "design",
+   "date": "2026-10-29",
+   "authority": "Supplier-authored proposal",
+   "completeness": "Read as extracted text, not rendered",
+   "independence": "Supplier",
+   "relevance": "High",
+   "validity": "Current",
+   "access": "read"
+  }
+ ],
+ "versions": [
+  {
+   "name": "Joint design",
+   "date": "2026-08-09",
+   "size": "265,874",
+   "on_disk": true,
+   "note": "36, 40 and 24 hours; two tracks (Decarbonization and Climate)"
+  },
+  {
+   "name": "Decarbonization design, version 3",
+   "date": "2026-09-23",
+   "size": "181,126",
+   "md5": "e73c37954551fa90bec5c225edb812d2",
+   "on_disk": true,
+   "note": "First 48, 42 and 24 hour design; sent September 23"
+  },
+  {
+   "name": "Revision of October 26",
+   "date": "2026-10-26",
+   "size": "186,040",
+   "md5": "d11e11d62e0436076cd203932b95eb3e",
+   "on_disk": true,
+   "note": "Internal revision log lists the hours as not confirmed"
+  },
+  {
+   "name": "Revision of October 27",
+   "date": "2026-10-27",
+   "size": "186,170",
+   "md5": "816f2a8d5bf332f31cb75bc8d34b4644",
+   "on_disk": false,
+   "note": "Changed only the panel wording; no longer on disk, so the change to October 29 was not compared"
+  },
+  {
+   "name": "Updated design of October 29",
+   "date": "2026-10-29",
+   "size": "191,653",
+   "md5": "e7f918ea65f43baa3a02f98df3e7f301",
+   "on_disk": true,
+   "current": true,
+   "note": "Sent to PwC as V3; matches the internal V4 build by size"
+  }
+ ],
+ "timeline": [
+  {
+   "iso": "2026-08-03",
+   "date_text": "August 3",
+   "text": "Joint discovery with the Decarbonization and Climate practices",
+   "sources": [
+    "call-0803"
+   ]
+  },
+  {
+   "iso": "2026-08-09",
+   "date_text": "August 9",
+   "text": "First design, joint for both practices: 36, 40 and 24 hours",
+   "sources": [
+    "design-0809"
+   ]
+  },
+  {
+   "iso": "2026-09-07",
+   "date_text": "September 7",
+   "text": "PwC separates Decarbonization and Climate into distinct tracks and supplies the team profile",
+   "sources": [
+    "mail-0907",
+    "doc-profile"
+   ]
+  },
+  {
+   "iso": "2026-09-07",
+   "date_text": "September 7 to 8",
+   "text": "Internally, upGrad flags the area as specialized and starts sourcing delivery resources",
+   "sources": [
+    "mail-0907-fwd"
+   ],
+   "full_only": true
+  },
+  {
+   "iso": "2026-09-23",
+   "date_text": "September 23",
+   "text": "Design restructured around roles (13 to 22 workflows); hours proposed at 48, 42 and 24 for client confirmation",
+   "sources": [
+    "mail-0923-out",
+    "mail-0923-in"
+   ]
+  },
+  {
+   "iso": "2026-10-19",
+   "date_text": "October 19",
+   "text": "Curriculum walkthrough produces the last round of changes; approval precedes commercial discussion",
+   "sources": [
+    "notes-1019"
+   ]
+  },
+  {
+   "iso": "2026-10-29",
+   "date_text": "October 29",
+   "text": "Updated design sent to PwC for feedback",
+   "sources": [
+    "mail-1029",
+    "design-1029"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The current design was sent to PwC on October 29, 2026, at 12:38 PM IST; the attachment is 191,653 bytes.",
+   "kind": "observed",
+   "sources": [
+    "mail-1029",
+    "design-1029"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C02",
+   "text": "upGrad recommended 48, 42 and 24 hours and asked PwC to confirm them against the earlier 36, 40 and 24.",
+   "kind": "stated",
+   "by": "upGrad",
+   "on": "2026-09-23",
+   "sources": [
+    "mail-0923-out"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C03",
+   "text": "PwC said Decarbonization and Climate are separate tracks and that one proposal for both would not work.",
+   "kind": "stated",
+   "by": "PwC learning-and-development specialist",
+   "on": "2026-09-07",
+   "sources": [
+    "mail-0907"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C04",
+   "text": "The planning range of 35 to 43 people is the sum of the grade estimates in the client's profile; it has not been checked against a roster.",
+   "kind": "computed",
+   "sources": [
+    "doc-profile"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C05",
+   "text": "Of 20 requirements recovered from the August 3 discussion, 9 are present in the current design, 7 are narrowed and 4 are absent.",
+   "kind": "inferred",
+   "basis": "Classification made by reading the transcript extract against the design; not a list agreed with the client.",
+   "sources": [
+    "call-0803",
+    "design-1029"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C06",
+   "text": "The file sent as V3 is the build the internal log calls V4.",
+   "kind": "inferred",
+   "basis": "Both are 191,653 bytes; the hash was not compared with the log's hash, which uses a different algorithm.",
+   "sources": [
+    "log-1029",
+    "design-1029",
+    "mail-1029"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C07",
+   "text": "No client message on the hours was found after September 23, through October 29.",
+   "kind": "observed",
+   "sources": [
+    "mail-0923-in",
+    "mail-1007",
+    "mail-1008",
+    "mail-1012"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C08",
+   "text": "Track hours add up from the module rows: Analyst 6+36+6=48, Lead 6+1.5+28.5+6=42, Principal 6+1.5+10.5+6=24.",
+   "kind": "computed",
+   "sources": [
+    "design-1029"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C09",
+   "text": "The October 29 build removed faculty mentor and expert commitments, deferred panel staffing to delivery planning, made industrial scope subject to client confirmation, removed any prior-Python requirement and separated capability shown in the program from live-engagement results.",
+   "kind": "observed",
+   "sources": [
+    "log-1029",
+    "design-1029"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C10",
+   "text": "The design says commercials and headcount follow the client's approval of the design.",
+   "kind": "observed",
+   "sources": [
+    "design-1029"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C11",
+   "text": "The August 3 discussion asked for data handling on messy data, three levels, Python and copilot use, digital twins, ERP and control towers, climate risk and carbon markets; speaker identity is unresolved.",
+   "kind": "observed",
+   "sources": [
+    "call-0803"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C12",
+   "text": "The first design was joint, with levels of 36, 40 and 24 hours.",
+   "kind": "observed",
+   "sources": [
+    "design-0809"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C13",
+   "text": "The Climate design (version 2) uses an 8-hour shared foundation, lanes by function, enrollment of about 180 or more, and loads of 32 and 18 hours.",
+   "kind": "observed",
+   "sources": [
+    "design-climate-v2"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C14",
+   "text": "Versions 2 and 3 of September 22 differ: 13 workflows versus 22, and a proctored gate versus role placement. No decision record explains it.",
+   "kind": "observed",
+   "sources": [
+    "log-revisions"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C15",
+   "text": "The October 19 walkthrough produced the last round of changes; approval was still to come before commercial discussion.",
+   "kind": "observed",
+   "sources": [
+    "notes-1019"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C16",
+   "text": "A curriculum walkthrough was set for October 9, 2:00 to 3:00 PM.",
+   "kind": "observed",
+   "sources": [
+    "mail-1008"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C17",
+   "text": "The separation of the practices changed the unit of design, which is why hours, level names and sector scope all changed after September 7.",
+   "kind": "inferred",
+   "basis": "Sequence of the joint design, the September 7 email and the later design; the client's reasoning beyond the quoted sentence is not recorded.",
+   "sources": [
+    "design-0809",
+    "mail-0907",
+    "design-1029"
+   ],
+   "status": "supported"
+  },
+  {
+   "id": "C18",
+   "text": "No approval instrument for the hours or scope was found in the reviewed material.",
+   "kind": "observed",
+   "sources": [
+    "log-revisions",
+    "mail-1012",
+    "design-1029"
+   ],
+   "status": "open"
+  }
+ ],
+ "decisions": [
+  {
+   "kind": "made",
+   "decision": "Treat Decarbonization and Climate as separate programs",
+   "by": "PwC",
+   "when": "early September",
+   "rationale": "PwC concluded that a single proposal would not serve both practices. The timing and reasoning of that conclusion have not been documented.{{s:mail-0907}}",
+   "sources": [
+    "mail-0907"
+   ],
+   "status": "Communicated by PwC"
+  },
+  {
+   "kind": "made",
+   "decision": "Raise hours from 36, 40 and 24 to 48, 42 and 24",
+   "by": "upGrad",
+   "when": "late September",
+   "rationale": "upGrad recommended the longer tracks to keep labs and the panel defense realistic and to keep the combined Decarbonization and Climate offering from becoming too long.{{s:mail-0923-out}}",
+   "sources": [
+    "mail-0923-out"
+   ],
+   "status": "Proposed; client confirmation pending"
+  },
+  {
+   "kind": "made",
+   "decision": "Narrow the sector to built environment",
+   "by": "upGrad design, following the client's profile",
+   "when": "September to October",
+   "rationale": "The client's profile describes the practice's work as buildings and campuses; the design adopts that as its baseline, and widening to industrial work needs explicit client confirmation.{{s:doc-profile,design-1029}}",
+   "sources": [
+    "doc-profile",
+    "design-1029"
+   ],
+   "status": "Pending client confirmation"
+  },
+  {
+   "kind": "made",
+   "decision": "Shorten Lead module M7 and Principal module M3 from 3 hours to 1.5",
+   "by": "upGrad design",
+   "when": "by the October 19 changes",
+   "rationale": "Made so the tracks could absorb the 1.5-hour infrastructure masterclass (F5) without changing their totals.{{s:design-1029}}",
+   "sources": [
+    "design-1029"
+   ],
+   "status": "In the October 29 design"
+  },
+  {
+   "kind": "made",
+   "decision": "Require no prior Python",
+   "by": "upGrad design",
+   "when": "October 29 build",
+   "rationale": "Prepared notebooks that every Analyst runs and validates replace a hands-on model that assumed Python fluency, with Python-proficient learners extending them; access depends on PwC IT. The reasoning behind the change has not been documented.{{s:log-1029,design-1029}}",
+   "sources": [
+    "log-1029",
+    "design-1029"
+   ],
+   "status": "In the October 29 design"
+  },
+  {
+   "kind": "made",
+   "decision": "Remove faculty mentor and expert commitments",
+   "by": "upGrad",
+   "when": "October 29 build",
+   "rationale": "The reason has not been documented, and whether the client expected such commitments is unconfirmed.{{s:log-1029}}",
+   "sources": [
+    "log-1029"
+   ],
+   "status": "In the October 29 design"
+  },
+  {
+   "kind": "made",
+   "decision": "Set panel staffing at delivery planning",
+   "by": "upGrad design",
+   "when": "October 29 build",
+   "rationale": "Panel composition, questioning time and scheduling depend on nominations, which the client confirms later.{{s:design-1029}}",
+   "sources": [
+    "design-1029"
+   ],
+   "status": "In the October 29 design"
+  },
+  {
+   "kind": "pending",
+   "decision": "Program duration and structure",
+   "by": "PwC",
+   "rationale": "Hours set the weeks of calendar time every participant must protect and every later cost.",
+   "position": "Proposed at 48, 42 and 24 hours, each including the 6-hour core",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Sector scope",
+   "by": "PwC",
+   "rationale": "Case material, prerequisites and duration all depend on it.",
+   "position": "Built environment is the baseline; industrial and process decarbonization needs explicit confirmation and a review of cases, modules, assessment and duration",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Implementation depth",
+   "by": "PwC",
+   "rationale": "It decides whether the program stops at a recommendation or teaches work inside client systems.",
+   "position": "Ends at a defended baseline, plan or recommendation; implementation in client systems is not taught",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Python access",
+   "by": "PwC IT",
+   "rationale": "Without notebook access the Analyst track's hands-on modules cannot run.",
+   "position": "Jupyter or Visual Studio Code through PwC IT, confirmed by a readiness check before the first exercise",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Headcount per track",
+   "by": "PwC",
+   "rationale": "Group sizes set panel load and individual questioning time.",
+   "position": "Grade-to-track mapping only; numbers at nomination",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Panel composition",
+   "by": "PwC",
+   "rationale": "The panel decides who clears the capstone.",
+   "position": "Senior PwC reviewers on every panel; a partner-level reviewer for Analyst and Lead where possible",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Enterprise case and material",
+   "by": "PwC",
+   "rationale": "The capstone is only as realistic as the case the client signs off.",
+   "position": "Synthetic cases; PwC signs off the enterprise case and shares material where it can",
+   "status": "Open"
+  },
+  {
+   "kind": "pending",
+   "decision": "Tools beyond the three named",
+   "by": "PwC business",
+   "rationale": "Tool choice affects what data may enter exercises.",
+   "position": "Only ChatPwC, Microsoft Copilot and Python unless the business confirms others",
+   "status": "Open"
+  }
+ ],
+ "discrepancies": [
+  {
+   "id": "DR1",
+   "issue": "Which file is the current design",
+   "evidence": "Earlier drafts named the October 27 file; the mailbox shows an October 29 send of a larger file",
+   "evidence_ids": [
+    "mail-1029",
+    "design-1029",
+    "log-revisions"
+   ],
+   "severity": "critical",
+   "disposition": "resolved",
+   "action": "Article uses the October 29 file; the October 27 revision is not on disk and was not compared",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR2",
+   "issue": "Who proposed separating the practices",
+   "evidence": "Earlier drafts credited the design; the September 7 email shows the client stating it",
+   "evidence_ids": [
+    "mail-0907"
+   ],
+   "severity": "high",
+   "disposition": "resolved",
+   "action": "Attributed to the client; the date of the underlying decision stays unknown",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR3",
+   "issue": "Alleged arithmetic error in the Lead track card",
+   "evidence": "The card says 36 hours after the core; the rows give 1.5 + 28.5 + 6 = 36",
+   "evidence_ids": [
+    "design-1029"
+   ],
+   "severity": "medium",
+   "disposition": "withdrawn",
+   "action": "Earlier finding withdrawn; the card and rows agree",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR4",
+   "issue": "Headcount compared across different denominators",
+   "evidence": "About 100 associates (August 3 aside) against 35 to 43 (September 7 profile)",
+   "evidence_ids": [
+    "call-0803",
+    "doc-profile"
+   ],
+   "severity": "low",
+   "disposition": "withdrawn",
+   "action": "Comparison withdrawn; the 35 to 43 range is sourced to the profile",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR5",
+   "issue": "Whether the 48, 42 and 24 hours are approved",
+   "evidence": "An earlier draft said they were approved across iBT; no instrument was found, the October 26 log lists them as not confirmed, and no client reply after September 23 was found",
+   "evidence_ids": [
+    "mail-0923-out",
+    "log-revisions",
+    "mail-1012"
+   ],
+   "severity": "high",
+   "disposition": "open",
+   "action": "Obtain written client confirmation, or learn of any reply sent by another channel",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR6",
+   "issue": "File sent as V3 versus internal V4",
+   "evidence": "Same size, 191,653 bytes; the log's hash is not comparable with the MD5 computed here",
+   "evidence_ids": [
+    "log-1029",
+    "mail-1029"
+   ],
+   "severity": "low",
+   "disposition": "open",
+   "action": "Compare hashes with the same algorithm",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR7",
+   "issue": "Revision of October 27 is not on disk",
+   "evidence": "Referenced in the revision logs only",
+   "evidence_ids": [
+    "log-revisions"
+   ],
+   "severity": "medium",
+   "disposition": "open",
+   "action": "Recover the file from its sender to diff it against October 29",
+   "blocks_publication": false
+  },
+  {
+   "id": "DR8",
+   "issue": "The email that carried the 36, 40 and 24 hour figures",
+   "evidence": "Referenced as an August 10 send; not located by search",
+   "evidence_ids": [
+    "mail-0923-out",
+    "design-0809"
+   ],
+   "severity": "medium",
+   "disposition": "open",
+   "action": "Search again by recipient and date, or ask the sender",
+   "blocks_publication": false
+  }
+ ],
+ "uncertainties": [
+  {
+   "id": "U1",
+   "item": "A client reply on the hours after September 23",
+   "impact": "Decides whether the hours can ever be called agreed",
+   "probe": "Ask the account owner whether a reply came by call, chat or in person",
+   "decisive": true
+  },
+  {
+   "id": "U2",
+   "item": "Calls or messages after October 19",
+   "impact": "May change current status",
+   "probe": "Review calendar and chat history for PwC after October 19",
+   "decisive": true
+  },
+  {
+   "id": "U3",
+   "item": "The August 10 send with the 36, 40 and 24 hour figures",
+   "impact": "The earlier hours rest on the September 23 message and the August 9 design",
+   "probe": "Search sent mail by recipient and date",
+   "decisive": false
+  },
+  {
+   "id": "U4",
+   "item": "The body of the Climate design",
+   "impact": "The contrast with the Climate program rests on its lead and change table",
+   "probe": "Read the full file",
+   "decisive": false
+  },
+  {
+   "id": "U5",
+   "item": "A participant roster",
+   "impact": "The 35 to 43 range is unchecked",
+   "probe": "Ask the client for nominations",
+   "decisive": false
+  },
+  {
+   "id": "U6",
+   "item": "The span from 15:18 to 15:25 of the August 3 transcript, and speaker identity throughout",
+   "impact": "Requirements are attributed to the room, not to a person",
+   "probe": "Obtain the original recording or a speaker-labeled transcript",
+   "decisive": false
+  },
+  {
+   "id": "U7",
+   "item": "A rendered view of the design",
+   "impact": "Module text comes from extracted text",
+   "probe": "Open the file in a browser and compare",
+   "decisive": false
+  },
+  {
+   "id": "U8",
+   "item": "Whether the client expected faculty mentors",
+   "impact": "Their removal on October 29 may be a gap in the client's expectations",
+   "probe": "Ask the account owner",
+   "decisive": false
+  }
+ ],
+ "revisions": [
+  {
+   "version": "1.0",
+   "date": "2026-10-29",
+   "summary": "First two-edition draft built from the engagement files",
+   "evidence": "Design files and logs on disk; mail not yet opened"
+  },
+  {
+   "version": "1.1",
+   "date": "2026-10-30",
+   "summary": "Rebuilt as one article from a structured data file; latest design moved to October 29; separation attributed to the client; false Lead-card defect withdrawn; coverage recounted to 9, 7 and 4; discrepancy register added",
+   "evidence": "Eleven Gmail messages, two design attachments, the client profile, the working folder and change logs"
+  },
+  {
+   "version": "1.2",
+   "date": "2026-10-30",
+   "summary": "Issued in two editions: unabridged (with the evidence section) and normal (written without it); narrative rewritten to the writing doctrine; terms moved out of the evidence section",
+   "evidence": "No new evidence; structure and wording only"
+  },
+  {
+   "version": "1.3",
+   "date": "2026-10-30",
+   "summary": "Narrative rewritten as milestone-level institutional history; correspondence detail and attribution mechanics removed from the narrative; the September restructuring (13 to 22 workflows, role placement), the hours reconciliation and the Climate-comparison basis carried into the narrative",
+   "evidence": "No new evidence; wording and structure only"
+  }
+ ],
+ "checks": [
+  {
+   "name": "Analyst hours",
+   "parts": [
+    6,
+    36,
+    6
+   ],
+   "total": 48
+  },
+  {
+   "name": "Lead hours",
+   "parts": [
+    6,
+    1.5,
+    28.5,
+    6
+   ],
+   "total": 42
+  },
+  {
+   "name": "Principal hours",
+   "parts": [
+    6,
+    1.5,
+    10.5,
+    6
+   ],
+   "total": 24
+  },
+  {
+   "name": "Analyst sessions",
+   "parts": [
+    4,
+    12,
+    2
+   ],
+   "total": 18
+  },
+  {
+   "name": "Lead sessions",
+   "parts": [
+    4,
+    1,
+    10,
+    2
+   ],
+   "total": 17
+  },
+  {
+   "name": "Principal sessions",
+   "parts": [
+    4,
+    1,
+    4,
+    2
+   ],
+   "total": 11
+  },
+  {
+   "name": "Headcount, low estimates",
+   "parts": [
+    10,
+    10,
+    5,
+    4,
+    3,
+    3
+   ],
+   "total": 35
+  },
+  {
+   "name": "Headcount, high estimates",
+   "parts": [
+    15,
+    10,
+    7,
+    4,
+    4,
+    3
+   ],
+   "total": 43
+  },
+  {
+   "name": "Requirements by status",
+   "parts": [
+    9,
+    7,
+    4
+   ],
+   "total": 20
+  },
+  {
+   "name": "Use cases",
+   "parts": [
+    7,
+    9,
+    6
+   ],
+   "total": 22
+  }
+ ],
+ "figures": [
+  {
+   "id": "f-timeline",
+   "kind": "timeline",
+   "caption": "Engagement timeline, August to October 2026",
+   "alt": "Timeline of six milestones from the August 3 discovery to the October 29 revision.",
+   "data": {
+    "events": [
+     {
+      "date": "2026-08-03",
+      "label": "Joint requirements|discussion",
+      "color": "gray",
+      "level": "u1"
+     },
+     {
+      "date": "2026-08-09",
+      "label": "Joint design|36 / 40 / 24 h",
+      "color": "gray",
+      "level": "d1"
+     },
+     {
+      "date": "2026-09-07",
+      "label": "Decarbonization and|Climate separated",
+      "color": "blue",
+      "level": "u1"
+     },
+     {
+      "date": "2026-09-23",
+      "label": "Design with|48 / 42 / 24 h",
+      "color": "blue",
+      "level": "d1"
+     },
+     {
+      "date": "2026-10-19",
+      "label": "Walkthrough: last|round of changes",
+      "color": "orange",
+      "level": "d1"
+     },
+     {
+      "date": "2026-10-29",
+      "label": "Updated design|sent to PwC",
+      "color": "green",
+      "level": "u1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-team",
+   "kind": "range_bars",
+   "caption": "Approximate team structure by grade",
+   "alt": "Range bars of headcount per grade, from 3 to 15 people.",
+   "note": "Solid bar is the low estimate; the faded extension reaches the high estimate. Totals are 35 to 43.",
+   "data": {
+    "items": [
+     {
+      "label": "Associate",
+      "low": 10,
+      "high": 15,
+      "color": "blue"
+     },
+     {
+      "label": "Senior Associate",
+      "low": 10,
+      "high": 10,
+      "color": "blue",
+      "approx": true
+     },
+     {
+      "label": "Manager",
+      "low": 5,
+      "high": 7,
+      "color": "orange"
+     },
+     {
+      "label": "Associate Director",
+      "low": 4,
+      "high": 4,
+      "color": "orange"
+     },
+     {
+      "label": "Director",
+      "low": 3,
+      "high": 4,
+      "color": "purple"
+     },
+     {
+      "label": "Partner",
+      "low": 3,
+      "high": 3,
+      "color": "purple"
+     }
+    ]
+   },
+   "legend": [
+    {
+     "color": "blue",
+     "label": "Analyst track"
+    },
+    {
+     "color": "orange",
+     "label": "Lead track"
+    },
+    {
+     "color": "purple",
+     "label": "Principal track"
+    }
+   ]
+  },
+  {
+   "id": "f-versions",
+   "kind": "paired_bars",
+   "caption": "Hours by design version",
+   "alt": "Paired bars comparing August and September hours for the three levels: 36 to 48, 40 to 42, 24 to 24.",
+   "data": {
+    "unit": "h",
+    "colors": [
+     "gray",
+     "blue"
+    ],
+    "groups": [
+     {
+      "label": "Entry level",
+      "sub": "Industrial Analyst to Analyst",
+      "a": {
+       "value": 36,
+       "note": "Aug 9"
+      },
+      "b": {
+       "value": 48,
+       "note": "Sep 23, same Oct 29"
+      }
+     },
+     {
+      "label": "Middle level",
+      "sub": "Transformation Lead to Lead",
+      "a": {
+       "value": 40,
+       "note": "Aug 9"
+      },
+      "b": {
+       "value": 42,
+       "note": "Sep 23, same Oct 29"
+      }
+     },
+     {
+      "label": "Senior level",
+      "sub": "Portfolio Leader to Principal",
+      "a": {
+       "value": 24,
+       "note": "Aug 9"
+      },
+      "b": {
+       "value": 24,
+       "note": "Sep 23, same Oct 29"
+      }
+     }
+    ]
+   },
+   "legend": [
+    {
+     "color": "gray",
+     "label": "Joint design, August 9"
+    },
+    {
+     "color": "blue",
+     "label": "Decarbonization design, September 23 onward"
+    }
+   ]
+  },
+  {
+   "id": "f-hours",
+   "kind": "stacked_bar",
+   "caption": "Hours by track",
+   "alt": "Stacked bars: Analyst 48 hours, Lead 42 hours, Principal 24 hours, split into core, F5, modules and capstone.",
+   "data": {
+    "unit": "h",
+    "grid": 12,
+    "rows": [
+     {
+      "label": "Analyst",
+      "total": 48,
+      "segments": [
+       {
+        "value": 6,
+        "color": "gray",
+        "name": "Core"
+       },
+       {
+        "value": 36,
+        "color": "blue",
+        "name": "Modules"
+       },
+       {
+        "value": 6,
+        "color": "purple",
+        "name": "Capstone"
+       }
+      ]
+     },
+     {
+      "label": "Lead",
+      "total": 42,
+      "segments": [
+       {
+        "value": 6,
+        "color": "gray",
+        "name": "Core"
+       },
+       {
+        "value": 1.5,
+        "color": "orange",
+        "name": "F5"
+       },
+       {
+        "value": 28.5,
+        "color": "blue",
+        "name": "Modules"
+       },
+       {
+        "value": 6,
+        "color": "purple",
+        "name": "Capstone"
+       }
+      ]
+     },
+     {
+      "label": "Principal",
+      "total": 24,
+      "segments": [
+       {
+        "value": 6,
+        "color": "gray",
+        "name": "Core"
+       },
+       {
+        "value": 1.5,
+        "color": "orange",
+        "name": "F5"
+       },
+       {
+        "value": 10.5,
+        "color": "blue",
+        "name": "Modules"
+       },
+       {
+        "value": 6,
+        "color": "purple",
+        "name": "Capstone"
+       }
+      ]
+     }
+    ]
+   },
+   "legend": [
+    {
+     "color": "gray",
+     "label": "Shared core, 6 h"
+    },
+    {
+     "color": "orange",
+     "label": "F5 masterclass, 1.5 h"
+    },
+    {
+     "color": "blue",
+     "label": "Modules"
+    },
+    {
+     "color": "purple",
+     "label": "Capstone and panel, 6 h"
+    }
+   ]
+  },
+  {
+   "id": "f-path",
+   "kind": "flow",
+   "caption": "Participant pathway",
+   "alt": "Flow from the shared core into one of three tracks, each ending in a capstone and an individual rating.",
+   "note": "Each participant takes the core and exactly one track. Nobody moves from Analyst to Lead to Principal inside the program.",
+   "data": {
+    "source": {
+     "text": "Shared core|F1 to F4, 6 h",
+     "fill": "gray"
+    },
+    "sink": {
+     "text": "Individual|rating",
+     "fill": "green"
+    },
+    "lanes": [
+     {
+      "label": "Analyst track, 48 h",
+      "nodes": [
+       {
+        "text": "Modules M1-M6|36 h",
+        "fill": "blue"
+       },
+       {
+        "text": "Capstone|studio and panel",
+        "fill": "purple"
+       }
+      ]
+     },
+     {
+      "label": "Lead track, 42 h",
+      "nodes": [
+       {
+        "text": "F5|1.5 h",
+        "fill": "orange"
+       },
+       {
+        "text": "Modules M1-M7|28.5 h",
+        "fill": "blue"
+       },
+       {
+        "text": "Capstone|studio and panel",
+        "fill": "purple"
+       }
+      ]
+     },
+     {
+      "label": "Principal track, 24 h",
+      "nodes": [
+       {
+        "text": "F5|1.5 h",
+        "fill": "orange"
+       },
+       {
+        "text": "Modules M1-M4|10.5 h",
+        "fill": "blue"
+       },
+       {
+        "text": "Capstone|studio and panel",
+        "fill": "purple"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-duration",
+   "kind": "gantt",
+   "caption": "Estimated duration by track",
+   "alt": "Bars of about seven to eight weeks for Analyst, six to seven for Lead, four for Principal.",
+   "note": "At 6 to 7 contact hours a week over at most three delivery days. The schedule avoids the client's year-end blackout.",
+   "data": {
+    "unit": "wk",
+    "items": [
+     {
+      "label": "Analyst",
+      "low": 7,
+      "high": 8,
+      "color": "blue"
+     },
+     {
+      "label": "Lead",
+      "low": 6,
+      "high": 7,
+      "color": "blue"
+     },
+     {
+      "label": "Principal",
+      "low": 4,
+      "high": 4,
+      "color": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-owners",
+   "kind": "heat_table",
+   "caption": "Who owns what",
+   "alt": "Table of five responsibilities against three roles.",
+   "note": "Cells marked not specified are not stated in the design.",
+   "data": {
+    "corner": "Responsibility",
+    "cols": [
+     "Analyst",
+     "Lead",
+     "Principal"
+    ],
+    "rows": [
+     "Baseline and data quality",
+     "Method and assumptions",
+     "Abatement plan and MAC curve",
+     "Client recommendation",
+     "Governance and human sign-off"
+    ],
+    "cells": {
+     "0,0": "own",
+     "0,2": "not",
+     "1,0": "not",
+     "1,1": "own",
+     "1,2": "not",
+     "2,0": "not",
+     "2,1": "own",
+     "3,0": "not",
+     "3,1": "not",
+     "3,2": "own",
+     "4,2": "own"
+    }
+   }
+  },
+  {
+   "id": "f-an",
+   "kind": "bars",
+   "caption": "Analyst track hours by module",
+   "alt": "Eight bars of six hours each: core, six modules and the capstone.",
+   "data": {
+    "unit": "h",
+    "items": [
+     {
+      "label": "Core F1 to F4",
+      "value": 6,
+      "color": "gray"
+     },
+     {
+      "label": "M1 Data fundamentals",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M2 Document extraction",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M3 Prompt discipline",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M4 Reconciliation and quality",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M5 Benchmarking",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M6 Responsible AI",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "Capstone studio and panel",
+      "value": 6,
+      "color": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-ld",
+   "kind": "bars",
+   "caption": "Lead track hours by module",
+   "alt": "Bars for core, F5, seven modules and the capstone totaling 42 hours.",
+   "data": {
+    "unit": "h",
+    "items": [
+     {
+      "label": "Core F1 to F4",
+      "value": 6,
+      "color": "gray"
+     },
+     {
+      "label": "F5 Client infrastructure",
+      "value": 1.5,
+      "color": "orange"
+     },
+     {
+      "label": "M1 Cross-source synthesis",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M2 Abatement levers and MAC",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M3 Pathway comparison",
+      "value": 3,
+      "color": "blue"
+     },
+     {
+      "label": "M4 Building optimization",
+      "value": 6,
+      "color": "blue"
+     },
+     {
+      "label": "M5 New-asset options",
+      "value": 3,
+      "color": "blue"
+     },
+     {
+      "label": "M6 Scenarios and assumptions",
+      "value": 3,
+      "color": "blue"
+     },
+     {
+      "label": "M7 Quality assurance",
+      "value": 1.5,
+      "color": "blue"
+     },
+     {
+      "label": "Capstone studio and panel",
+      "value": 6,
+      "color": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-pr",
+   "kind": "bars",
+   "caption": "Principal track hours by module",
+   "alt": "Bars for core, F5, four modules and the capstone totaling 24 hours.",
+   "data": {
+    "unit": "h",
+    "items": [
+     {
+      "label": "Core F1 to F4",
+      "value": 6,
+      "color": "gray"
+     },
+     {
+      "label": "F5 Client infrastructure",
+      "value": 1.5,
+      "color": "orange"
+     },
+     {
+      "label": "M1 Decision framing",
+      "value": 3,
+      "color": "blue"
+     },
+     {
+      "label": "M2 Review of team analysis",
+      "value": 3,
+      "color": "blue"
+     },
+     {
+      "label": "M3 Governance and sign-off",
+      "value": 1.5,
+      "color": "blue"
+     },
+     {
+      "label": "M4 Recommendation and narrative",
+      "value": 3,
+      "color": "blue"
+     },
+     {
+      "label": "Capstone studio and panel",
+      "value": 6,
+      "color": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-prio",
+   "kind": "stacked_bar",
+   "caption": "Use cases by track and priority",
+   "alt": "Stacked bars of priority 1, 2 and 3 use cases: Analyst 4, 2, 1; Lead 4, 5, 0; Principal 3, 2, 1.",
+   "data": {
+    "unit": "use cases",
+    "grid": 2,
+    "rows": [
+     {
+      "label": "Analyst",
+      "total": 7,
+      "segments": [
+       {
+        "value": 4,
+        "color": "blue",
+        "name": "Priority 1"
+       },
+       {
+        "value": 2,
+        "color": "mid",
+        "name": "Priority 2"
+       },
+       {
+        "value": 1,
+        "color": "pale",
+        "name": "Priority 3"
+       }
+      ]
+     },
+     {
+      "label": "Lead",
+      "total": 9,
+      "segments": [
+       {
+        "value": 4,
+        "color": "blue",
+        "name": "Priority 1"
+       },
+       {
+        "value": 5,
+        "color": "mid",
+        "name": "Priority 2"
+       },
+       {
+        "value": 0,
+        "color": "pale",
+        "name": "Priority 3"
+       }
+      ]
+     },
+     {
+      "label": "Principal",
+      "total": 6,
+      "segments": [
+       {
+        "value": 3,
+        "color": "blue",
+        "name": "Priority 1"
+       },
+       {
+        "value": 2,
+        "color": "mid",
+        "name": "Priority 2"
+       },
+       {
+        "value": 1,
+        "color": "pale",
+        "name": "Priority 3"
+       }
+      ]
+     }
+    ]
+   },
+   "legend": [
+    {
+     "color": "blue",
+     "label": "Priority 1: module and capstone"
+    },
+    {
+     "color": "mid",
+     "label": "Priority 2: module"
+    },
+    {
+     "color": "pale",
+     "label": "Priority 3: reference"
+    }
+   ]
+  },
+  {
+   "id": "f-bands",
+   "kind": "ladder",
+   "caption": "Rating bands",
+   "alt": "Four rating bands: Expert, Competent, Developing, Not cleared.",
+   "data": {
+    "items": [
+     {
+      "label": "Expert",
+      "sub": "Needs no follow-up",
+      "color": "green"
+     },
+     {
+      "label": "Competent",
+      "sub": "Meets the standard",
+      "color": "blue"
+     },
+     {
+      "label": "Developing",
+      "sub": "Returned once",
+      "color": "orange"
+     },
+     {
+      "label": "Not cleared",
+      "sub": "Not a completion",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-chips",
+   "kind": "chips",
+   "caption": "Status of each of the 20 original requirements",
+   "alt": "Twenty labeled chips grouped by status: present, narrowed, absent.",
+   "data": {
+    "expect_counts": {
+     "present": 9,
+     "narrowed": 7,
+     "absent": 4
+    },
+    "legend": [
+     {
+      "status": "present",
+      "label": "Present",
+      "color": "green"
+     },
+     {
+      "status": "narrowed",
+      "label": "Narrowed",
+      "color": "orange"
+     },
+     {
+      "status": "absent",
+      "label": "Absent",
+      "color": "red"
+     }
+    ],
+    "items": [
+     {
+      "text": "Messy non-standard data",
+      "status": "present"
+     },
+     {
+      "text": "Multivariate data",
+      "status": "present"
+     },
+     {
+      "text": "Three levels",
+      "status": "present"
+     },
+     {
+      "text": "Capstone as proof",
+      "status": "present"
+     },
+     {
+      "text": "Human check on figures",
+      "status": "present"
+     },
+     {
+      "text": "Built environment",
+      "status": "present"
+     },
+     {
+      "text": "Copilot and Python",
+      "status": "present"
+     },
+     {
+      "text": "IT/OT awareness",
+      "status": "present"
+     },
+     {
+      "text": "Energy and carbon cost outcome",
+      "status": "present"
+     },
+     {
+      "text": "Python for non-coders",
+      "status": "narrowed"
+     },
+     {
+      "text": "Digital twins",
+      "status": "narrowed"
+     },
+     {
+      "text": "Implementation",
+      "status": "narrowed"
+     },
+     {
+      "text": "Sector list",
+      "status": "narrowed"
+     },
+     {
+      "text": "Population figure",
+      "status": "narrowed"
+     },
+     {
+      "text": "ERP and control towers",
+      "status": "narrowed"
+     },
+     {
+      "text": "Statistics",
+      "status": "narrowed"
+     },
+     {
+      "text": "Climate risk",
+      "status": "absent"
+     },
+     {
+      "text": "Carbon markets and credits",
+      "status": "absent"
+     },
+     {
+      "text": "Plant-owner simulation",
+      "status": "absent"
+     },
+     {
+      "text": "Financial-case module",
+      "status": "absent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-donut",
+   "kind": "donut",
+   "caption": "Coverage of the original requirements",
+   "alt": "Donut chart: 9 present, 7 narrowed, 4 absent out of 20.",
+   "data": {
+    "from_chips": "f-chips",
+    "center": "20",
+    "center_sub": "requirements"
+   }
+  },
+  {
+   "id": "f-deps",
+   "kind": "flow",
+   "caption": "How the open decisions gate the next steps",
+   "alt": "Two chains: hours and scope lead to nominations, panel staffing and commercials; case sign-off and Python access lead to the first Python exercise.",
+   "note": "Shaded boxes are decisions that rest with the client.",
+   "data": {
+    "lanes": [
+     {
+      "label": "Scope chain",
+      "nodes": [
+       {
+        "text": "Client confirms|hours and scope",
+        "fill": "amber"
+       },
+       {
+        "text": "Nominations|and headcount",
+        "fill": "light"
+       },
+       {
+        "text": "Panel staffing|and schedule",
+        "fill": "light"
+       },
+       {
+        "text": "Commercials",
+        "fill": "light"
+       }
+      ]
+     },
+     {
+      "label": "Delivery readiness",
+      "nodes": [
+       {
+        "text": "Enterprise case|sign-off",
+        "fill": "amber"
+       },
+       {
+        "text": "Python access|check",
+        "fill": "amber"
+       },
+       {
+        "text": "First Python|exercise",
+        "fill": "light"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "background",
+   "title": "Background: a technical practice that asked for non-generic AI training",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "PwC India's iBT group, an internal business-technology unit, engaged upGrad Enterprise in 2026 to design AI upskilling for several of its practices. Decarbonization consulting is one workstream. The Built Environment Decarbonization team advises clients on commercial buildings, residential developments, corporate campuses, hotels, hospitals and data centers, with the aim of cutting operating cost in energy, water and waste, in both new-asset design and existing-asset optimization.{{s:doc-profile}}"
+    },
+    {
+     "type": "p",
+     "text": "The practice described itself as highly technical and data-driven. Its consultants rely on specialized software and engineering calculation, and the client's brief said training must go beyond generic generative-AI awareness to practical, data-analysis-focused use cases tied to decarbonization work.{{s:doc-profile}} One example offered was AI-enabled occupancy monitoring, using sensors and cameras linked to a building management system (BMS), to adjust heating, ventilation and air conditioning (HVAC) to actual occupancy instead of running at full capacity around the clock.{{s:doc-profile}}"
+    }
+   ]
+  },
+  {
+   "id": "timeline",
+   "title": "Timeline of the engagement",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "{{f:f-timeline}} marks the principal milestones. Hours, level names and scope changed materially at two points: the September separation of the practices and the October 19 walkthrough."
+    },
+    {
+     "type": "timeline_table"
+    }
+   ]
+  },
+  {
+   "id": "requirements",
+   "title": "Requirements",
+   "level": 2,
+   "blocks": []
+  },
+  {
+   "id": "req-aug3",
+   "title": "What the practice asked for at discovery",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The discovery discussion brought together the Decarbonization and Climate practices and established the requirements below.{{s:call-0803}}"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Work profile.** The practice serves private industry, not government policy. It collects equipment and process data, advises on optimizing utilities and process equipment, and sometimes helps implement solutions. Process data arrive as temperature and pressure series over two to three years with multivariate relationships. Carbon accounting and energy-cost reduction were both in scope.",
+      "**Data quality.** Data often arrive in Excel, on paper or in no standard format. The capability sought was to convert, clean and reformat data, then analyze it quickly. Participants said the practice would supply industry knowledge, and the training would supply data handling and the speed with which AI turns data into insight.",
+      "**Level structure.** A three-level structure borrowed from a related PwC policy-analysis program was accepted only in part. Policy analysis was rejected for this practice. A transformation roadmap for managers and above, and governance and AI strategy for directors and above, were acceptable.",
+      "**Depth.** Participants wanted implementation capability, not advice alone, but rejected a full data-science curriculum. The designer limited the offer to prescriptive and inferential analytics and excluded supervised learning. Basic statistics was requested as pre-learning with in-session application, and extract, transform, load (ETL) work was accepted as the foundation.",
+      "**Tools.** Advanced Excel was the main analytical tool, with the firm's AI assistants used for presentations. Some staff and a digital transformation team used Python regularly; one participant estimated that 5 to 10 percent of about 100 associates did. Development environments needed IT permission.",
+      "**Topics requested.** Digital twins in hyperscaler environments; enterprise resource planning (ERP) sustainability modules and control towers; physical and transition climate risk as a short module; carbon markets and credits as strategy; awareness of penalties such as a missed Business Responsibility and Sustainability Report (BRSR) filing or a Carbon Border Adjustment Mechanism (CBAM) charge.",
+      "**Sectors named.** Manufacturing (including steel and automotive), retail and consumer, telecommunications, and the built environment, specifically commercial buildings, hotels and malls.",
+      "**Success measures.** A hands-on capstone, smaller multi-year simulations, and awareness of external penalties. Information technology (IT) and operational technology (OT) diagnostics were requested and declined as a direct outcome; awareness was accepted."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Participants asked for two proposals and judged the overlap between the practices to be large, putting shared analytics, value-chain and ETL content at 70 to 80 percent.{{s:call-0803}} The September separation overrode that estimate."
+    }
+   ]
+  },
+  {
+   "id": "req-profile",
+   "title": "The client's written team profile",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "PwC then supplied a written profile of the team covering inputs that had not been part of discovery. It gave the approximate team structure in {{f:f-team}}, a statement of tool availability (ChatPwC, Microsoft Copilot and Claude-class tools) and three requirements: relevance and customization, a strong data focus, and use cases developed collaboratively.{{s:doc-profile}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-team"
+    },
+    {
+     "type": "table",
+     "caption": "Grade-to-track mapping and headcount estimates",
+     "headers": [
+      "Grade",
+      "Headcount",
+      "Track"
+     ],
+     "rows": [
+      [
+       "Associate",
+       "10 to 15",
+       "Analyst"
+      ],
+      [
+       "Senior Associate",
+       "about 10",
+       "Analyst"
+      ],
+      [
+       "Manager",
+       "5 to 7",
+       "Lead"
+      ],
+      [
+       "Associate Director",
+       "4",
+       "Lead"
+      ],
+      [
+       "Director",
+       "3 to 4",
+       "Principal"
+      ],
+      [
+       "Partner",
+       "3",
+       "Principal"
+      ],
+      {
+       "cells": [
+        "Total",
+        "35 to 43",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The 35 to 43 range is the sum of the lower and upper grade estimates and has not been validated against a nomination list.{{s:doc-profile}} The current design states no headcount; it maps grades to tracks, with numbers confirmed at nomination.{{s:design-1029}}"
+    }
+   ]
+  },
+  {
+   "id": "design-history",
+   "title": "Design history: from one joint design to a Decarbonization-only program",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "{{f:f-versions}} compares the hours across designs. Only the entry level moved much; the changes in level names and scope matter more than the hours alone."
+    },
+    {
+     "type": "figure",
+     "id": "f-versions"
+    }
+   ]
+  },
+  {
+   "id": "joint",
+   "title": "A joint design that did not survive",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The first design, about August 9, covered both practices in one document: a single spine with three gated levels and two tracks. Its levels were Industrial Analyst (36 hours), Transformation Lead (40 hours) and Portfolio Leader (24 hours). Track A, Decarbonization, ended in implementation; Track B, Climate and Sustainability, ended in a risk posture and a strategic response. Learners took one level and one track. The sectors listed included manufacturing, retail and consumer, telecommunications and the built environment.{{s:design-0809}}"
+    }
+   ]
+  },
+  {
+   "id": "separation",
+   "title": "The client separates the two practices",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "PwC's learning-and-development team concluded that Decarbonization and Climate required separate tracks and that a single proposal would not serve both, and continued the Decarbonization work with its own team.{{s:mail-0907}} The separation was therefore the client's decision, not a design choice. Its timing and reasoning have not been documented.[[full: Internally, upGrad treated the area as specialized and moved to begin sourcing delivery resources and to obtain tentative launch timelines.{{s:mail-0907-fwd}}]]"
+    },
+    {
+     "type": "p",
+     "text": "The separation matters because it changed the unit of design. After it, the hours, the level names and the sector scope all changed, which indicates that a practice-specific design replaced the shared one rather than trimming it.{{s:design-0809,mail-0907,design-1029}} The Climate design developed in parallel differs structurally: version 2 has an eight-hour shared foundation followed by lanes by function rather than grade (ESG and business, digital and analytics, leadership review), an enrollment of about 180 or more, and loads of 32 hours for practitioners and 18 for leaders, reviewed by the manager who already reviews the work.{{s:design-climate-v2}} This comparison draws on the Climate design's overview and change summary rather than its full module detail. The Decarbonization design instead uses grade-based tracks for roughly 35 to 43 people and a new assessment panel."
+    }
+   ]
+  },
+  {
+   "id": "hours-rise",
+   "title": "Restructuring around roles, and hours of 48, 42 and 24",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In late September the design was restructured. An earlier version placed learners through a proctored gate and counted thirteen built-environment workflows; the next placed learners by role and counted twenty-two. The reason for the restructuring has not been documented.{{s:log-revisions}}"
+    },
+    {
+     "type": "p",
+     "text": "On September 23 upGrad proposed raising the hours from 36, 40 and 24 to 48, 42 and 24 and asked PwC to confirm them. The proposal recommended the longer tracks to keep labs and the panel defense realistic, and to keep the combined Decarbonization and Climate offering from becoming too long.{{s:mail-0923-out}} PwC's response asked whether the design included the additional Built Environment inputs.{{s:mail-0923-in}} The hours remain a proposal; client confirmation has not been established."
+    }
+   ]
+  },
+  {
+   "id": "to-oct29",
+   "title": "Walkthroughs and the October 29 revision",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In October PwC asked for a walkthrough of the curriculum and delivery approach, and sessions followed.{{s:mail-1007,mail-1008,mail-1012}} The October 19 walkthrough produced the last round of changes: a client-infrastructure masterclass, cloud-consumption sizing, platform awareness, synthetic cases, a group capstone and a panel for the Analyst track. Approval of the design remains the precondition for commercial discussion.{{s:notes-1019}}"
+    },
+    {
+     "type": "p",
+     "text": "The design was revised again in late October, and a version with five further corrections was sent to PwC on October 29, 2026 for feedback. The corrections removed commitments to faculty mentors and subject-matter experts, set panel staffing at the delivery-planning stage, made industrial scope subject to explicit client confirmation, removed any prior-Python requirement, and separated capability demonstrated in the program from results on live engagements.{{s:mail-1029,log-1029}}[[full: The design was circulated as “V3”; internally the same build is tracked as V4.{{s:log-1029}}]]"
+    }
+   ]
+  },
+  {
+   "id": "design-decisions",
+   "title": "Design decisions and their rationale",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "decisions",
+     "filter": "made",
+     "caption": "Decisions already made in the design"
+    }
+   ]
+  },
+  {
+   "id": "program",
+   "title": "Program design",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The program is aimed at architects, engineers, energy modelers, financial specialists and sustainability specialists. Worked examples are buildings, and the practice's own occupancy-to-HVAC case recurs throughout. AI is taught as an aid to engineering calculation and specialist modeling software, not a replacement, and the program contains no generic generative-AI awareness content.{{s:design-1029}}"
+    },
+    {
+     "type": "p",
+     "text": "Each participant takes the six-hour core, then one track ({{f:f-path}}). Participants do not progress from Analyst to Lead to Principal within the program. No session exceeds three hours. The proposed cadence is six to seven hours a week across at most three delivery days, with an 8:30 AM start where possible and a recap at the start of each session. The schedule avoids the client's year-end blackout. Track totals reconcile with their modules: Analyst 6 + 36 + 6 = 48, Lead 6 + 1.5 + 28.5 + 6 = 42 and Principal 6 + 1.5 + 10.5 + 6 = 24 hours, each as core, specialization and capstone.{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-hours"
+    },
+    {
+     "type": "figure",
+     "id": "f-path"
+    },
+    {
+     "type": "figure",
+     "id": "f-duration"
+    }
+   ]
+  },
+  {
+   "id": "core",
+   "title": "The shared core",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The core is four 1.5-hour masterclasses taken by everyone, each producing a working artifact."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**F1, AI and large language model (LLM) fundamentals for consulting.** What models do reliably and where they fail: fabricated figures, stale regulation, wrong units. Artifact: a risk-and-benefit map of the learner's own workflow.",
+      "**F2, tooling within the governed environment.** ChatPwC, Microsoft Copilot and Python in Jupyter or Visual Studio Code, and what data may enter each tool. Artifact: a boundary checklist.",
+      "**F3, responsible AI.** Hallucination, privacy, client confidentiality, India's Digital Personal Data Protection Act (DPDP) and MeitY guidance, and what must never be generated by AI alone. Artifact: a guardrail applied to a draft.",
+      "**F4, deterministic prompting.** Producing outputs that are auditable across engagements. Artifact: a prompt set that reproduces a clean extraction twice."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A fifth masterclass, **F5, understanding a client's technical infrastructure before engaging**, is taken by Lead and Principal participants only, immediately after F1. It supplies a checklist for a first technical conversation: on-premises or cloud, which cloud and why, recent migrations, where the data sit, whether they are copied, forked or accessed directly, Databricks and Fabric on Amazon Web Services (AWS) or Azure, a back-of-envelope consumption estimate from sensor count, data size and frequency, a short IT/OT review, and awareness of enterprise platforms such as ERP sustainability modules and control towers, Ariba, AVEVA and Tulip. No hands-on platform use is included.{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-owners"
+    }
+   ]
+  },
+  {
+   "id": "analyst",
+   "title": "Analyst track: 48 hours, 18 sessions",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Aimed at analysts, senior associates and specialists who produce data and baseline work. Analysts own data integrity and first-pass quality; they do not own the method, the abatement ranking or the client recommendation. Python is not a prerequisite. A short pre-learning outside session hours sets up access, subject to PwC IT permissions, and an environment-readiness check precedes the first Python exercise. Every analyst runs, interprets and validates prepared notebooks with guided support, and Python-proficient learners extend them.{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-an"
+    },
+    {
+     "type": "table",
+     "caption": "Analyst track modules",
+     "headers": [
+      "Module",
+      "Title",
+      "Hours",
+      "Content"
+     ],
+     "sum_col": 2,
+     "sum_expect": 48,
+     "rows": [
+      [
+       "Core",
+       "F1 to F4",
+       "6",
+       "Shared masterclasses"
+      ],
+      [
+       "M1",
+       "Built-environment data fundamentals",
+       "6",
+       "Greenhouse gas (GHG) scopes for buildings; half-hourly meters, BMS and sensors; occupancy, equipment energy, water, waste and utilization; how each arrives broken"
+      ],
+      [
+       "M2",
+       "Document and evidence extraction",
+       "6",
+       "Utility bills, invoices, audit reports and disclosures, with source pointers preserved"
+      ],
+      [
+       "M3",
+       "Prompt discipline",
+       "6",
+       "Hallucination in extraction and the check that catches it; running prepared notebooks"
+      ],
+      [
+       "M4",
+       "Reconciliation and quality",
+       "6",
+       "Reconciling five disagreeing sources; range, unit and completeness checks; sensor drift; an auditable anomaly log"
+      ],
+      [
+       "M5",
+       "Benchmarking",
+       "6",
+       "Rating standards and comparable assets; intensity normalized for occupancy and floor area; multivariate analysis"
+      ],
+      [
+       "M6",
+       "Responsible AI in delivery",
+       "6",
+       "Confidentiality, privacy, DPDP; human sign-off on every client-facing figure"
+      ],
+      [
+       "C1, C2",
+       "Capstone",
+       "6",
+       "3-hour studio and 3-hour panel; group work on an enterprise case, individual rating"
+      ],
+      {
+       "cells": [
+        "Total",
+        "",
+        "48",
+        "6 core + 36 modules + 6 capstone; 4 + 12 + 2 = 18 sessions"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "title": "Lead track: 42 hours, 17 sessions",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Aimed at managers, senior managers and associate directors who orchestrate analysis. Leads own assumptions, comparisons and the method, not the final recommendation. They defend an abatement plan, a marginal abatement cost (MAC) curve, which ranks emission cuts by cost per tonne of carbon dioxide equivalent, and an assumption log.{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-ld"
+    },
+    {
+     "type": "table",
+     "caption": "Lead track modules",
+     "headers": [
+      "Module",
+      "Title",
+      "Hours",
+      "Content"
+     ],
+     "sum_col": 2,
+     "sum_expect": 42,
+     "rows": [
+      [
+       "Core",
+       "F1 to F4",
+       "6",
+       "Shared masterclasses"
+      ],
+      [
+       "F5",
+       "Client infrastructure",
+       "1.5",
+       "Checklist and consumption estimate"
+      ],
+      [
+       "M1",
+       "Cross-source synthesis",
+       "6",
+       "Operational, embodied-carbon and supplier data; conflicts ruled on, not averaged"
+      ],
+      [
+       "M2",
+       "Abatement levers and MAC",
+       "6",
+       "Cost per tonne; where the cut line falls and how it is defended"
+      ],
+      [
+       "M3",
+       "Pathway comparison",
+       "3",
+       "Two pathways ranked against a target and a constraint"
+      ],
+      [
+       "M4",
+       "Building optimization and controls",
+       "6",
+       "The occupancy-to-HVAC case end to end; process models and digital twins at concept level (when one is worth using, not how to build one)"
+      ],
+      [
+       "M5",
+       "New-asset option analysis",
+       "3",
+       "HVAC and system options; embodied versus operational carbon; lifecycle cost"
+      ],
+      [
+       "M6",
+       "Scenarios and assumptions",
+       "3",
+       "Which drivers move the decision"
+      ],
+      [
+       "M7",
+       "Quality assurance",
+       "1.5",
+       "Reviewing a peer's work; shortened from 3 hours so the track could absorb F5 without changing its total"
+      ],
+      [
+       "C",
+       "Capstone",
+       "6",
+       "Group abatement plan on the signed-off case; the panel may question any part"
+      ],
+      {
+       "cells": [
+        "Total",
+        "",
+        "42",
+        "6 + 1.5 + 28.5 + 6; 4 + 1 + 10 + 2 = 17 sessions"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The Lead card's 36 hours of specialization after the core comprise F5, the modules and the capstone (1.5 + 28.5 + 6 = 36), which agrees with the module rows.{{s:design-1029}}"
+    }
+   ]
+  },
+  {
+   "id": "principal",
+   "title": "Principal track: 24 hours, 11 sessions",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Aimed at directors and above. Principals own the recommendation, governance and the human sign-off, not the baseline or the model. For this group the binding constraint is calendar time, not capability.{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-pr"
+    },
+    {
+     "type": "table",
+     "caption": "Principal track modules",
+     "headers": [
+      "Module",
+      "Title",
+      "Hours",
+      "Content"
+     ],
+     "sum_col": 2,
+     "sum_expect": 24,
+     "rows": [
+      [
+       "Core",
+       "F1 to F4",
+       "6",
+       "Shared masterclasses"
+      ],
+      [
+       "F5",
+       "Client infrastructure",
+       "1.5",
+       "As for the Lead track"
+      ],
+      [
+       "M1",
+       "Decision framing",
+       "3",
+       "The decision, the options and the success criteria set before analysis"
+      ],
+      [
+       "M2",
+       "Review of team analysis",
+       "3",
+       "Reviewing a Lead-level deliverable for gaps, overreach and unsupported claims"
+      ],
+      [
+       "M3",
+       "Governance and sign-off",
+       "1.5",
+       "What AI may not decide; escalation when a problem appears late; shortened from 3 hours to hold the total"
+      ],
+      [
+       "M4",
+       "Recommendation and narrative",
+       "3",
+       "Board narrative, C-suite prompt pack, operating-model note"
+      ],
+      [
+       "C",
+       "Capstone",
+       "6",
+       "Decision frame and governance pack against the Lead's plan"
+      ],
+      {
+       "cells": [
+        "Total",
+        "",
+        "24",
+        "6 + 1.5 + 10.5 + 6; 4 + 1 + 4 + 2 = 11 sessions"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usecases",
+   "title": "Use cases",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The design defines twenty-two work steps: seven for Analysts, nine for Leads and six for Principals. Each states the work step, its inputs, what AI does, what the person must still judge and the deliverable. Priority 1 steps are taught in a module and the capstone, priority 2 in a module, and priority 3 as reference ({{f:f-prio}}).{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-prio"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Analyst:** baseline across Scope 1, 2 and 3; fact extraction from bills and reports; dataset quality checking; benchmarking against a standard; one-page summaries; progress against a target; reconciliation of meter, BMS, occupancy, water and waste data.",
+      "**Lead:** consolidation of operational, embodied and supplier datasets; MAC curve and cut line; pathway comparison; assumption challenge; scenarios; reusable workflows; peer review; building optimization from occupancy and BMS data; design options for a new asset.",
+      "**Principal:** framing the decision; stress-testing and choosing; a governance pack naming what AI may not decide; identifying the scenario that would change the decision; a board narrative and C-suite prompt pack; an operating-model note."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "This set is a starting point to be finalized with practice leadership and two or three senior practitioners. That finalization remains open."
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "title": "Assessment: a defended artifact, not attendance",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Each track ends in a group capstone on an enterprise case that PwC signs off, comprising a three-hour studio and a three-hour panel defense. Each participant is rated individually against nine dimensions by a panel that includes senior PwC reviewers, with a partner-level reviewer for the Analyst and Lead tracks where possible. Panel composition, questioning time and staffing depend on confirmed nominations and are set at delivery planning.{{s:design-1029}}"
+    },
+    {
+     "type": "figure",
+     "id": "f-bands"
+    },
+    {
+     "type": "p",
+     "text": "Attendance alone does not complete the program. A Developing rating returns the artifact once, and Not cleared is not a completion."
+    },
+    {
+     "type": "table",
+     "caption": "Expert-band standard by track",
+     "headers": [
+      "Track",
+      "Expert standard",
+      "Not cleared when"
+     ],
+     "rows": [
+      [
+       "Analyst",
+       "Scope-complete, source-traceable, every anomaly flag checked; a reviewer can audit it without asking a question",
+       "AI output is accepted without a source check"
+      ],
+      [
+       "Lead",
+       "The curve holds under questioning, conflicts are ruled on explicitly, the cut line is defended and the log states what would change the ranking",
+       "The ranking cannot be defended or rests on assumptions the learner cannot state"
+      ],
+      [
+       "Principal",
+       "The decision is framed before analysis, the evidence trail is complete, governance names what AI may not decide and who is accountable",
+       "The recommendation rests on unreviewed analysis, or accountability is unassigned"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The program does not promise workplace performance. It lists indicators such as time from a messy dataset to a baseline that passes review, revision cycles before a client sees a plan, workflows reused rather than rebuilt, and recommendations with a named owner, but treats them as influenced rather than owned; performance and adoption on live engagements are not measured inside the program.{{s:design-1029}} Sponsor-side conditions are protected time, panel availability, sign-off of the enterprise case and confirmed tooling."
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "title": "How the design answers the original requirements: nine kept, seven narrowed, four dropped",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The discovery produced twenty distinct requirements. Against the October 29 design, nine are present, seven are narrowed and four are absent ({{f:f-donut}}, {{f:f-chips}}). The classification is an analytical comparison of the initial requirements with the current design; it is not a list agreed with the client.{{s:call-0803,design-1029}}"
+    },
+    {
+     "type": "pair",
+     "blocks": [
+      {
+       "type": "figure",
+       "id": "f-donut"
+      },
+      {
+       "type": "figure",
+       "id": "f-chips"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Requirement status and current treatment",
+     "headers": [
+      "Status",
+      "Requirements and current treatment"
+     ],
+     "rows": [
+      [
+       "**Present** (9)",
+       "Messy, non-standard data (Analyst M1, M2, M4); multivariate data over years (Analyst M5); three levels with manager roadmap and director governance; capstone as proof; a human check before any figure is trusted; built environment as a sector; firm copilot plus Python; IT/OT awareness rather than diagnostics (F5); energy and carbon cost as the worked outcome, without promising savings"
+      ],
+      [
+       "**Narrowed** (7)",
+       "Python for staff who lack it (no prerequisite; every Analyst runs prepared notebooks, fluent learners extend them); digital twins (concept level for Leads, not how to build one); implementation (analysis and recommendation only); sector list (built environment only); population (about 100 associates against 35 to 43 planned; numbers deferred); ERP sustainability modules and control towers (awareness within F5); statistics (named as Analyst level depth, not a standalone module)"
+      ],
+      [
+       "**Absent** (4)",
+       "Climate risk (physical and transition); carbon markets and credits; plant-owner multi-year simulation; a taught financial-case module for Principals, including green finance. Capex, opex, payback, net present value (NPV) and internal rate of return (IRR) appear as work the practice does, not as a session. Climate risk and carbon markets sit outside the program, and whether they belong with the Climate program is for PwC to confirm"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The October 19 changes restored several items the September redesign had dropped, such as the infrastructure checklist and IT/OT awareness, but not the others.{{s:notes-1019}} Of the items raised in the first discussion, ERP and digital twins are addressed only at awareness or concept level, and climate risk and carbon markets are not addressed."
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "title": "Status and open decisions: nothing is approved until the client confirms hours and scope",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Commercial terms and headcount follow PwC's approval of the design.{{s:design-1029}} Approval of the 48, 42 and 24 hour structure is not confirmed; the October 26 revision still listed the hours as unconfirmed.{{s:log-revisions}} {{f:f-deps}} shows how the open decisions gate the next steps."
+    },
+    {
+     "type": "figure",
+     "id": "f-deps"
+    },
+    {
+     "type": "decisions",
+     "filter": "pending",
+     "caption": "Decisions that rest with the client"
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "title": "Terms used",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "glossary"
+    }
+   ],
+   "audit": false
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and its limits",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every claim in this article rests on the sources below, which are rated for authority, completeness, independence, relevance and temporal validity. The discrepancy register records each conflict or gap found while checking earlier drafts against the sources; none currently blocks publication, but two open items (DR5 and DR7) prevent any claim that the hours are agreed or that the final changes were compared."
+    },
+    {
+     "type": "sources"
+    }
+   ],
+   "audit": true
+  },
+  {
+   "id": "versions",
+   "title": "Versions of the design",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "versions"
+    }
+   ],
+   "audit": true
+  },
+  {
+   "id": "claims",
+   "title": "Claims and their evidence",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "claims"
+    }
+   ],
+   "audit": true
+  },
+  {
+   "id": "discrepancies",
+   "title": "Discrepancy register",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "discrepancies"
+    }
+   ],
+   "audit": true
+  },
+  {
+   "id": "gaps",
+   "title": "Known gaps",
+   "level": 3,
+   "blocks": [
+    {
+     "type": "uncertainties"
+    }
+   ],
+   "audit": true
+  },
+  {
+   "id": "revhist",
+   "title": "Revision history",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "revisions"
+    }
+   ],
+   "audit": true
+  }
+ ]
+}

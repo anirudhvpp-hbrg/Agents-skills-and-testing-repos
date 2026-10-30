@@ -80,6 +80,12 @@ python "$SK/scripts/audit_reports.py" census <folder>
 
 ## Pitfalls
 
+- **A timing claim is a number plus a scope, and the scope is where the lie lives.** Re-run any
+  duration in a fresh process before repeating it: the same pipeline here reported 8.9 s once and
+  19.9-69.5 s across nine clean-shell runs, because the figure had been taken in a process that had
+  already paid a fixed 11.5-60.8 s start-up cost. Ask what the timer started before and what it
+  excluded, then report the distribution (best, median, worst) rather than a point. A single
+  flattering run is a sample, not a measurement.
 - **The file's own `mean_wer` is the least trustworthy number in it.** Recompute it; in one folder the headline mean came from six rows of which three scored against a whole-call transcript pasted on a 69-second clip.
 - **A near-1.0 WER can mean a silent model.** Compare hypothesis words to reference words before calling it wrong: a ratio of 0.05 describes a summariser, not a mishearing.
 - **WER above 1.00 is legal** and means the output is longer than the reference, which is a repetition loop, not a threshold bug.

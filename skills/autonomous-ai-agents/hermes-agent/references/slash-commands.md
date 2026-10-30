@@ -24,6 +24,7 @@ it. New commands land often; `/help` in-session is always authoritative.
 /steer <prompt>          Inject a message after the next tool call
 /agents (/tasks)         Show active agents and running tasks
 /goal [text|sub]         Standing goal across turns (status|pause|resume|clear)
+/goal gate add <cmd>     Attach a deterministic verification command/test that must pass before completion
 /subgoal [text]          Add/manage criteria on the active goal
 /branch (/fork) [name]   Branch the session
 /resume [name]           Resume a named session

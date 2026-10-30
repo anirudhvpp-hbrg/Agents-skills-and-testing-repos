@@ -83,8 +83,10 @@ pointers may route, only content may know — so per family either write the met
 the family into one router card. Do neither silently. Find shells by the generator comment, not by
 the overlap score: a specific one-line description scores low against its siblings, so waiting for
 0.45 misses the family. If a real skill already names the capability id, fold the shell into that
-skill. Do not staple orphan shells from different families into one card. Two shells whose names
+skill. If the survivor omits the id, confirm the function exists in the tool, add the id, then retire. Do not retire a shell whose id is in neither the survivor nor the tool. Do not staple orphan shells from different families into one card. Two shells whose names
 differ by one token but whose `capability:` ids differ are a rename, not a merge.
+
+The survivor description stays inside the 60-character index budget and names the call, not the shared family noun. A card described only as memory collides with the skill that already owns that noun. Put the folded trigger words in a body table. The index will not see them.
 
 ## What to do with the output
 
@@ -151,9 +153,10 @@ A vendor skill body that references a relative path outside its own directory (`
   non-interactive runs unless `--yes` is passed — do not pass `--yes` on unvetted skills.
 - **A retire is the owner's decision, not a cleanup.** Merging or removing a skill changes
   procedural memory, so put the evidence in front of Anirudh and let him say yes; description
-  rewrites are small standard edits and can be applied and logged. Retirement never deletes:
+  rewrites are small standard edits and can be applied and logged. A yes applies only to the merge table you asked him to approve. An optional retire named beside that table is not approved.
   `python C:/MITRA/tools/to_delete.py <paths...> --reason "..."` zips to the `to delete` shelf,
-  verifies every entry by sha256, then removes the source — run it with `--dry` first.
+  verifies every entry by sha256, then removes the source. Run it with `--dry` first, and stop if the dry item count is not the approved count.
+  On a synced skills root, a verified zip is not the live count. Re-list the retired directory names before you report the tree or copy it into a snapshot — a sync client can write the shells back within minutes, and the next copy will publish them again. Bind every count to one tree (live or clone).
 - **Parse a command before publishing it.** Writing a CLI call into a decision sheet from memory
   produces flags that do not exist (`to_delete.py` takes positional `paths` plus
   `--reason/--batch/--keep/--dry`; there is no `--paths`). Run `--help` on the tool first; the
@@ -163,9 +166,4 @@ A vendor skill body that references a relative path outside its own directory (`
 
 157 skills (138 before the imports below), 0 lint errors, 0 warnings. `reach --version` = 0.1.0;
 `reach overlap` with no `--skills` path discovers from precedence, but pass the tree explicitly.
-Worst collisions, all pre-existing rather than created by the imports:
-`codex-codex` vs `codex-06-codex-methodology-and-verification` at 0.83 (same generator, different rule extracts — merge the wrapper, keep both lists),
-`codex` vs `claude-code` 0.54, `dbagent` vs `dropbox-maintenance` 0.49,
-`mitra-internalize` vs `internalize-cognitive-protocol` 0.36,
-`evolution-propose` vs `evolve-propose` 0.32 (different capability ids — rename, do not merge). Refresh the numbers with
-`reach overlap --top 20`; do not quote this table as current after the next install.
+That collision list is historical. Re-run `reach overlap --top 20` before acting. Do not merge a pair whose files are no longer in the tree.

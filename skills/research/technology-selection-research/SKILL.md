@@ -39,6 +39,7 @@ Not this skill: citation mechanics — the source ledger and Sources block live 
 8. **Never re-propose what the user already declined in the thread.** If it is genuinely the right answer, say once why and what constraint it would have to clear, then drop it and move on.
 9. **Separate verified from unverified, in writing.** A table with a "not verified" column is trusted; a smooth table is not. Name what you did not check and what would settle it.
 10. **Deliver two artefacts.** The full landscape goes to a file the user can keep; the chat reply is answer-first, compact, plain text (CLI). Do not paste the file into chat.
+11. **A feasibility question gets the arithmetic first.** When the ask is "is X even possible", the first line says possible or impossible and the one number that decides it — installed size, peak RAM, licence class, gate. Then the options that survive it. Hedged prose around a hard budget reads as a refusal, and the deciding number is the answer the user is actually asking for.
 
 ## Procedure
 
@@ -47,6 +48,11 @@ Not this skill: citation mechanics — the source ledger and Sources block live 
 "Will absorbing X make this more capable?" is a selection decision with the same
 standard as a vendor one: verified from the source, with a number, and with a named
 blocker. Judge the artefact, not its announcement.
+
+Open-weight model repos (Hugging Face and mirrors) need their own checklist: gate and licence
+class before capability, whether the tree carries weights at all, and one cheap load-and-run probe
+instead of a multi-gigabyte pull — procedure and the traps in
+`references/open-weight-model-vetting.md`.
 
 ```bash
 # metadata decides whether it can be adopted at all

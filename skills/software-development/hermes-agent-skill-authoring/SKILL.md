@@ -195,6 +195,13 @@ A skill exists to make the agent's process more predictable — the agent reliab
 8. **Skipping the docs generator or pushing its unrelated drift.** Both directions are wrong: no regen = orphan skill with no docs page; blind regen = a ballooned diff full of other skills' drift.
 9. **Expecting the current session to see the new skill.** The loader is initialized at session start.
 10. **Letting skills accumulate sediment.** When adding a rule, remove the old wording it replaces.
+11. **An unquoted date in frontmatter breaks the loader, not the validator.** `adapted: 2026-10-29`
+    parses as a `datetime.date`, and the loader serialises frontmatter to JSON — so `skill_view` and
+    `skills_list` fail with `Object of type date is not JSON serializable` while the file itself looks
+    correct and `yaml.safe_load` accepts it. Quote every date (`adapted: "2026-10-29"`), and keep
+    frontmatter values to JSON-native types (str, int, float, bool, list, dict, null). Verify by
+    loading the skill back with `skill_view` after writing it — a frontmatter that parses is not the
+    same as a frontmatter that loads.
 
 ## Verification Checklist
 

@@ -15,6 +15,9 @@ Rules learned by doing this work and being corrected for it, not rules copied fr
 
 **A5. A survey, a talk or a protocol is not measurement, and the note says so first.** When the source asserts scores, statistics or psychology without running anything, the verdict names that limit and every borrowed figure carries its own label; the note never inherits the source's authority by restating its numbers in a confident voice. The test is whether the note would survive being read next to the source: if the reader cannot tell which sentences are the source's claims and which are verified here, the note is not honest yet.
 
+**A6. A status reconstruction is shallow when it omits the work.** Versions, hour headlines and open approvals are not a start-to-end page. Include the modules, re-add the totals from the rows, and class the first ask as present, narrowed or absent. A change table inside the artifact compares it to its previous draft, not to the original requirement. A level card that does not add to the module rows is a defect; quote the rows.
+*Why:* byte count and a governance spine can both pass while the reader still cannot see what the program teaches.
+
 ## B. Gates and checkers
 
 **B1. Prove a gate fails bad input before you trust a pass.** Three must-fail fixtures and one must-pass, run before use: the discipline in skill `prove-gate-first`. The calibration record for these gates is below. An uncalibrated gate's pass is not evidence.

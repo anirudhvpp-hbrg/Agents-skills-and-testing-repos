@@ -1,7 +1,7 @@
 ---
 name: 3d-print-mesh-preflight
 description: Use when a 3D print must succeed or settings chosen. FDM preflight and supports.
-version: 1.2.0
+version: 1.3.0
 author: mitra
 license: internal
 metadata:
@@ -69,6 +69,11 @@ why it prints wrong". Never answer from a spec sheet or from memory of what the 
 - **edges used by more than 2 faces:** a few dozen out of millions is fine — slicers repair
   it silently. Widespread means self-intersections; say so.
 - **shell count > 1:** floating parts, which print as separate pieces or fail. Report it.
+- **Watertight and printable are two verdicts, not one.** A mesh can close every edge and still be
+  several disconnected solids: a generated image-to-3D mesh measured `is_watertight` true with 9
+  components, and repairing it bridged them into one body and moved volume 1.02 -> 1.61 (export
+  units), inventing a solid the model never produced. Read open edges and component count
+  independently, and keep the pre-repair file as the artefact to judge.
 - **density:** triangles per mm² of surface. Above roughly 200/mm² is over-tessellated for
   FDM — decimate to a few hundred thousand triangles before slicing, or the slicer stalls and
   the gcode bloats.
@@ -77,6 +82,33 @@ why it prints wrong". Never answer from a spec sheet or from memory of what the 
   optional.
 - **volume vs surface area:** a sanity check on filament mass and on whether the file is a
   closed solid.
+
+## Repairing a broken mesh
+
+Repair is only in scope when the measurements call for it — open edges, or a slicer that refuses
+the file. Never repair a file that already measures clean: every repair library rewrites the
+surface, and a clean file gains nothing but risk.
+
+1. **Count the connected components before repairing, and say what each one is.**
+   `pymeshfix` bridges a detached shell into the main body — a mesh measured at 2 shells came
+   back as 1. That deletes the "floating part" finding the user needs, so report the pre-repair
+   components first; the fix otherwise destroys the evidence for the defect.
+2. Repair with the report script rather than by hand:
+   `python scripts/mesh_repair.py "<file.stl>" "<out.stl>"` prints triangles, watertight, volume
+   and components before and after, plus a warning when shells were merged and a check that the
+   exported STL re-reads watertight.
+3. **Verify, do not assume.** Required after repair: `is_watertight` true, volume > 0, volume
+   within ~10% of the pre-repair figure (hole filling moves it a little — a deliberately
+   40-holed sphere came back +2.7%), and the file re-loaded from disk still watertight. A
+   volume jump of tens of percent means a cavity that was meant to be open got sealed.
+4. Report open edges and non-manifold edges as two separate counts. `is_watertight` is one
+   boolean that is False whenever an edge is shared by 3+ faces, so "0 open edges, 482
+   non-manifold of 749,518" is a healthy repaired mesh, not a failure — slicers close those
+   silently.
+
+Any tool that repairs automatically before export must assert those three properties and fail
+loudly, or it is a silent corruptor: the user gets a printable file that is no longer their
+model.
 
 ## Scale and orientation traps
 
@@ -126,6 +158,16 @@ why it prints wrong". Never answer from a spec sheet or from memory of what the 
 - Write previews and caches to the explicit scratch path. `os.environ.get('TMPDIR','.')` inside
   the code kernel falls back to cwd, which is the user's home directory — files land there
   silently.
+- **pymeshfix 0.18 + trimesh 5.x moved the API.** `MeshFix.repair()` takes no `verbose=` kwarg,
+  `return_mesh()` no longer exists, and `MeshFix.mesh` returns a **pyvista** polydata so using it
+  drags in pyvista. Read the arrays instead: `mf = MeshFix(mesh.vertices, mesh.faces);
+  mf.repair(); fixed = trimesh.Trimesh(mf.points, mf.faces, process=True)` then
+  `fixed.merge_vertices()`. `scripts/mesh_repair.py` is that sequence, tested.
+- **Hole filling and part separation need different libraries.** `pymeshfix` closes holes by
+  bridging gaps, which is what an accidental tear wants and what a genuinely separate part does
+  not. Keep `manifold3d` (installs cleanly next to it) for booleans and solidification — part
+  splitting, combining two meshes, making a thin shell thick — and do not reach for it to close
+  holes.
 
 ## Choosing support settings (slicer advisement)
 
@@ -204,6 +246,9 @@ at the end.
 ## Support files
 
 - `scripts/stl_report.py` — the measurement and preview tool described above.
+- `scripts/mesh_repair.py` — repairs a broken mesh with pymeshfix and verifies it (watertight,
+  volume delta, component count, STL round-trip). No arguments runs its own self-check on a
+  deliberately holed mesh.
 - `scripts/prep_for_print.py` — applies the fix: detects the up-axis, rotates to Z-up (+90
   about X for Y-up), scales to a target height, welds, decimates, centres on the bed and
   exports a print-ready STL with a JSON report (height, footprint, volume, faces). Needs
@@ -212,5 +257,9 @@ at the end.
   names per machine; extend it when a new printer arrives.
 - `references/orca-family-support-settings.md` — where an Orca-family slicer keeps its truth
   (profile JSON, `.conf`, `.po`), the support decision table, and FlashForge preset specifics.
+- `references/mesh-generation-models.md` — what each image-to-3D model actually is and what it
+  needs before it can print (SF3D, LGM, shap-e, zero123, CraftsMan, multi-view PixArt), the lean
+  install manifest, the texture/UV cut that removes the compiled submodules, and the measured
+  disk/RAM floors that decide whether the app ships torch or ONNX Runtime.
 - `scripts/resolve_preset_chain.py` — resolves a preset's `inherits` chain (active preset read
   from the app's `.conf`) and prints effective values with the file each came from.

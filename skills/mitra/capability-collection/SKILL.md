@@ -52,11 +52,13 @@ Scan the destination for real token shapes (`ghp_`, `github_pat_`, `sk-` longer 
 
 The repo README is a catalog, not a one-screen summary. Keep it: what the shelf is and is not (snapshot, not the live source; not the product repo), each agent card with its job, each plugin with author and job, each guardrail file, every skill listed by category, what was left out and why, and how a push is proved.
 
-A README-only ask does not recopy the trees. On a refresh, patch counts in place. Do not replace the catalog with a short template. Before commit, the category counts in the README must sum to the `SKILL.md` count, and the listed names must be unique and the same length.
+A README-only ask does not recopy the trees. On a refresh, rebuild the category table from the tree. Patching the count and leaving the old names lists cards that were retired. Do not replace the catalog with a short template. Before commit, the category counts must sum to the `SKILL.md` count, and each row's names must be unique and the same length as its count.
+
+A skills copy also picks up live edits that are not the change you just made. Commit them. Say they are snapshot drift, in a separate clause from the merge. Do not reset them to make the diff pure.
 
 ## Steps
 
 1. `git fetch` the clone. If it is missing, `git clone` into the path above. No `gh` on this host: `GIT_TERMINAL_PROMPT=0` and Git Credential Manager.
-2. Copy the four collections with the excludes. Count `AGENT.md` and `SKILL.md` in source and dest. They must match, and both must be greater than zero, before commit. After the copy, each plugin dest must still contain its `__init__.py`. An ignore that skips every name starting with `_` deletes those files and other real helpers (`_raster.py`, `_hermes_home.py`). If the staged diff deletes them, `git reset --hard HEAD` and recopy. Do not commit that diff.
+2. Copy the four collections with the excludes. If a retire just ran on the live skills root, re-list those directory names first. A verified zip does not mean they stayed gone. Do not copy restored shells into the snapshot. Count `AGENT.md` and `SKILL.md` in source and dest. They must match, and both must be greater than zero, before commit. Say which tree the count belongs to. After the copy, each plugin dest must still contain its `__init__.py`. An ignore that skips every name starting with `_` deletes those files and other real helpers (`_raster.py`, `_hermes_home.py`). If the staged diff deletes them, `git reset --hard HEAD` and recopy. Do not commit that diff.
 3. Commit with the author already on the repo (`git log -1 --format='%an <%ae>'`), not a new identity.
 4. `GIT_TERMINAL_PROMPT=0 git push`. Prove it with the blob check in the `github` skill.

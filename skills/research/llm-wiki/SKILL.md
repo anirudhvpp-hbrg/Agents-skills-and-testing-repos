@@ -490,6 +490,7 @@ vault in Obsidian on your laptop/phone — changes appear within seconds.
   first, then use them.
 - **Keep pages scannable & self-sustaining** — a wiki page should be readable in 30 seconds for executive orienting, but must contain complete first-principles depth (Zero-Assumption Rule). Never substitute bare URLs or citations for core mechanisms: inline essential equations, code blocks, or parameters directly. Pointers route, only content knows. For deep empirical diagnostic deconstruction, apply `eichan`.
 - **Image & Visual Inclusion Doctrine in `raw/assets/`** — images must provide irreplaceable evidentiary proof (vector topologies, continuous spectrograms, physical layouts). Never screenshot code, tables, or terminal text (transcribe as Markdown). Every asset in `raw/assets/` requires a forensic caption, visual callouts, and a text-only operational fallback.
+- **One-file variant.** When the user wants a single document rather than a folder vault, keep the same layers, page headers, stem links and two-way Links lines inside one file and run the lint checks in code on the assembled text; the Anirudh procedure is in the `anirudh-writing-engine` skill (its engagement-wiki reference).
 - **Ask before mass-updating** — if an ingest would touch 10+ existing pages, confirm
   the scope with the user first.
 - **Rotate the log** — when log.md exceeds 500 entries, rename it `log-YYYY.md` and start fresh.

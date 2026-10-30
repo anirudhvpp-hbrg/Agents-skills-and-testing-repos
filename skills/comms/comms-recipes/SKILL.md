@@ -54,6 +54,10 @@ The library consists of 120 recipes. The most high-value recipes (KEEP+TUNE and 
    including short client replies. Skipping it because the draft "reads fine" is the commonest failure.
 6. **Verify:** Perform the "Hostile-Question Test" on all figures.
 
+### Long-form documents (wikis, briefs, handover notes)
+
+When the artefact is a long document that a stranger will read (an engagement wiki, a handover brief), apply the Hygiene Block as a document-wide pass, not per paragraph: write in third person ("the designer", "the practice", "the reader"), strip scaffolding labels, merge duplicate opening paragraphs, rewrite reader instructions in the imperative as "a reader who needs X should take Y", and keep the banned words out of check tables too. See `engagement-wiki` for the full procedure.
+
 ### Adjacent skill
 
 Revising an existing, design-locked client document (a proposal going V2 -> V3 under a change brief) is not a recipe task: load `client-deliverable-revision`. Bring this skill's Certainty Mapping with you — it is the language engine for those edits: unapproved means "proposed, subject to", not "we will", and "needs to be confirmed" is a legitimate sentence in a client document.

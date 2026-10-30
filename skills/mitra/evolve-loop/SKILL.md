@@ -51,7 +51,9 @@ the other reviewed repos: `references/sources.md`.
    the label choice ("take your call"), keep it `owner_reaction_inferred` and say so: a delegated choice is not
    an owner-stated label, and raising it to `owner_explicit` repeats the self-grading breach. Don't log an
    outcome for work he has not reacted to yet; say it is pending. Never label your own work as accepted without
-   a signal from Anirudh.
+   a signal from Anirudh. A go-ahead to run a step ("yes", "go") is approval of the action, not a verdict on
+   the result: when that is all you have, say in `--note` that the label is the go-ahead and not a judgement
+   on the numbers, or leave the outcome pending until he reacts to the output.
 2. **Compare** (MITRA): `compare` refuses a verdict below 10 outcomes per side, and needs all three: Fisher's
    exact p < 0.05, Bayesian P(winner better) >= 0.95 (exact Beta closed form), and a rate gap >= 0.10. (v1.3 used
    z-test + permutation, which test the same null on the same data; replaced after review point B1.) 7/10 vs 3/10
@@ -81,6 +83,10 @@ the other reviewed repos: `references/sources.md`.
 
 ## Rules
 
+- **`outcome` takes the label in `--result`, and there is no `--label` flag.** `--label-source` is not the
+  label — it names WHO applied it (`owner_explicit` / `owner_reaction_inferred` / `downstream_consequence`).
+  Passing a label to `--label-source` fails argparse with "invalid choice", which reads like a wrong flag
+  rather than a swapped one.
 - **Nothing in this loop applies a change.** No config, skill, memory, routing or prompt edit happens from
   `evolve.py`. That is the owner rule against unattended rule-writing, not a missing feature.
 - **Never read or write the held-out probes** (`PROBES-MANIFEST.json`: written by Anirudh, opened only during a

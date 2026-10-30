@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Sample Migration Decision",
+    "subtitle": "Minimal example article showing the builder works for any subject",
+    "subject_type": "decision",
+    "version": "1.0",
+    "last_updated": "2026-01-15",
+    "last_updated_text": "January 15, 2026",
+    "release_class": "Draft reconstruction",
+    "filename": "Sample Migration Decision.html",
+    "status_banner": "**Status: under review.** Fictional example used to test the builder.",
+    "distribution_note": "**Internal.** Review before sharing.",
+    "lead": ["The team chose to move its reporting database to a managed service in January 2026.{{s:memo}} The decision awaits sign-off from the finance owner."],
+    "categories": ["Examples"]
+  },
+  "infobox": [{"section": "Overview", "rows": [["Type", "Technology decision"], ["Status", "Awaiting sign-off"]]}],
+  "glossary": {},
+  "sources": [
+    {"id": "memo", "description": "Decision memo from the platform team, January 10, 2026", "type": "document", "date": "2026-01-10", "authority": "Primary", "completeness": "Full document", "independence": "Platform team", "relevance": "High", "validity": "Current", "access": "read"}
+  ],
+  "versions": [{"name": "Decision memo", "date": "2026-01-10", "size": "unknown", "on_disk": true, "current": true, "note": "Only version"}],
+  "timeline": [
+    {"iso": "2026-01-10", "date_text": "January 10", "text": "Platform team issues the decision memo", "sources": ["memo"]},
+    {"iso": "2026-01-14", "date_text": "January 14", "text": "Memo sent to the finance owner for sign-off", "sources": ["memo"]}
+  ],
+  "claims": [
+    {"id": "C1", "text": "The platform team recommended a managed database service.", "kind": "stated", "by": "platform team", "on": "2026-01-10", "sources": ["memo"], "status": "supported"}
+  ],
+  "decisions": [
+    {"kind": "pending", "decision": "Finance sign-off", "by": "Finance owner", "rationale": "Spending begins only after sign-off.", "position": "Requested January 14", "status": "Open"}
+  ],
+  "discrepancies": [],
+  "uncertainties": [
+    {"id": "U1", "item": "Quoted monthly cost", "impact": "Cost comparison cannot be stated", "probe": "Ask the vendor for a written quote", "decisive": false}
+  ],
+  "revisions": [{"version": "1.0", "date": "2026-01-15", "summary": "First draft", "evidence": "Decision memo"}],
+  "checks": [{"name": "Options considered", "parts": [1, 1], "total": 2}],
+  "figures": [
+    {"id": "f-time", "kind": "timeline", "caption": "Decision timeline", "alt": "Two events, January 10 and January 14.", "data": {"events": [
+      {"date": "2026-01-10", "label": "Memo|issued", "color": "blue", "level": "u1"},
+      {"date": "2026-01-14", "label": "Sent for|sign-off", "color": "green", "level": "d1"}]}}
+  ],
+  "sections": [
+    {"id": "context", "title": "Context", "level": 2, "blocks": [
+      {"type": "p", "text": "The reporting database runs on a self-managed server. The memo proposes a managed service to reduce maintenance work.{{s:memo}}"},
+      {"type": "figure", "id": "f-time"}]},
+    {"id": "status", "title": "Status and open decisions", "level": 2, "blocks": [{"type": "decisions", "filter": "pending", "caption": "Decisions still open"}]},
+    {"id": "evidence", "title": "Evidence", "level": 2, "audit": true, "blocks": [{"type": "sources"}, {"type": "uncertainties"}]},
+    {"id": "revhist", "title": "Revision history", "level": 2, "audit": true, "blocks": [{"type": "revisions"}]}
+  ]
+}

@@ -42,3 +42,7 @@ Same-file duplicates are normal: `name.md` and `name.md` in a sibling topic fold
 ## Verify
 
 Aim to reconcile `files in zips == rows planned == files on disk after`, then re-check each extracted file against its zip entry on size and CRC32 (`zlib.crc32` over the bytes vs `ZipInfo.CRC`) — the container's own `testzip()` passing does not prove your extraction wrote every file. Report empty folders and duplicate groups as their own numbers.
+
+Verify folders as well as files: a Notion export carries no explicit directory entries, so build the implied directory set from every member path and check each one exists on disk — a member whose parent directory was skipped shows up as a missing folder, not a missing file, and a file-only check passes while the tree is wrong.
+
+Loose exports dropped beside the archives arrive with export noise in the name (`<title>.md-<8hex>.txt`). Strip the hash first and the `.md` second (`re.sub(r"-[0-9a-f]{6,10}$", "", stem)` then `re.sub(r"\.md$", "", stem)`); in the other order the hash is no longer at the end and the result keeps a `.md` stranded inside the filename.

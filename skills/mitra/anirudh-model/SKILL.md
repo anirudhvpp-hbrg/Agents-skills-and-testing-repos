@@ -126,7 +126,11 @@ On the Mac the same tree is `~/Library/CloudStorage/Dropbox/1. My Personal/1. An
     has to police. Prefer use-triggered work inside the running app on top of what already runs, and say which
     existing jobs the design retires. When he says he is running in circles, stop refining. Collapse the design
     to one page he can freeze, split brain, transport and deployment into separate concerns, and make further
-    change wait for a measured failure.
+    change wait for a measured failure. A knowledge-system spec is absorbed as a contract on the existing brain
+    and the note skill, not a second store, a second wiki, or a team of agents the spec itself calls logical
+    competencies. Add a type or a schema only when a probe fails without it. When he asks whether an existing
+    note skill already covers the spec, show the overlap on one named engagement as a labelled sample. Do not
+    answer that question with a new monograph or a build.
 
 16. **Modeling Anirudh as a deterministic system.** When asked to extract or formalize his cognitive operating
     model, never produce generic narrative summaries, biographical retrospectives, or chronological meeting logs.

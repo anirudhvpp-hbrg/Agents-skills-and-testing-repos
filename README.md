@@ -8,7 +8,7 @@ It is a snapshot, not the live source. Editing a file here does not change the r
 
 Local clone (not in Dropbox): `C:\Users\aniru\Documents\MitraHermes\Agents-skills-and-testing-repos`
 
-Counts in this snapshot: 9 agent cards, 158 skills, 6 plugins, 8 identity documents plus the estate schema.
+Counts in this snapshot: 9 agent cards, 172 skills, 6 plugins, 8 identity documents plus the estate schema.
 
 ## Layout
 
@@ -76,7 +76,7 @@ Not in this folder, on purpose:
 
 ## Skills
 
-158 SKILL.md files, after the 2026-10-28 merge. A skill is a procedure that loads when the task matches. The category is the folder under skills/.
+172 SKILL.md files, after the 2026-10-28 merge and the 2026-10-30 sync from the live tree. A skill is a procedure that loads when the task matches. The category is the folder under skills/.
 
 | Category | n | Skills |
 |---|---|---|
@@ -86,7 +86,7 @@ Not in this folder, on purpose:
 | cloud | 6 | agent-platform-deploy, agent-platform-eval-flywheel, agent-platform-prompt-management, agent-platform-skill-registry, apigee-agent-gateway-governance, finding-google-skills |
 | comms | 1 | comms-recipes |
 | cow-absorbed | 3 | image-generation, knowledge-wiki, skill-creator |
-| creative | 11 | architecture-diagram, ascii-video, baoyu-infographic, claude-design, design-md, humanizer, image-asset-rendering, manim-video, p5js, popular-web-designs, songwriting-and-ai-music |
+| creative | 12 | architecture-diagram, ascii-video, baoyu-infographic, claude-design, design-md, humanizer, image-asset-rendering, manim-video, p5js, popular-web-designs, songwriting-and-ai-music, ui-ux-pro-max |
 | design | 2 | diagram-design, taste-skill |
 | devops | 3 | mitra-harness-deployment, sdlc-review, skill-security-review |
 | edge-appliance-conversion | 1 | edge-appliance-conversion |
@@ -94,16 +94,16 @@ Not in this folder, on purpose:
 | file-organize | 1 | file-organize |
 | flashforge-ad5x-print-optimizer | 1 | flashforge-ad5x-print-optimizer |
 | infrastructure | 9 | dbagent, dropbox-maintenance, file-highway, laptop-operator, mitra-tooling-standards, network-cache-forensics, windows-python-runtime, windows-system-diagnostics, windows-wsl-file-navigation |
-| maker | 1 | 3d-print-mesh-preflight |
+| maker | 2 | 3d-print-mesh-preflight, img2stl-lean-onnx |
 | mcp | 1 | hermes-mcp-servers |
 | media | 4 | gif-search, social-post-extraction, songsee, youtube-content |
-| mitra | 32 | anirudh-model, anirudh-writing-engine, archive-curation, benchmark-report-audit, brain-retrieval-tuning, capability-collection, codex-standards, context-compile, corpus-ingest, estate-inventory-lookup, evaluation-run, evolution-propose, evolve-loop, execution-run, fav-models, graph-state-at, harness-elevation, harness-senses, internalize-cognitive-protocol, math-engine, mathematical-reasoning, meeting-intelligence-archive, memory, mitra-internalize, mitra-memory-store, mitra-session-export, open-items-triage, patterns-search, portcon, read-file-grep-write-file-summarise-budg, reverse-engineering-analyze, skill-reach |
+| mitra | 36 | anirudh-model, anirudh-writing-engine, archive-curation, avoid-ai-writing, benchmark-report-audit, brain-retrieval-tuning, capability-collection, codex-standards, context-compile, corpus-ingest, estate-inventory-lookup, evaluation-run, evolution-propose, evolve-loop, execution-run, fav-models, graph-state-at, harness-elevation, harness-senses, heuristics-extractor, internalize-cognitive-protocol, math-engine, mathematical-reasoning, meeting-intelligence-archive, memory, mitra-internalize, mitra-memory-store, mitra-session-export, mitrapedia, open-items-triage, patterns-search, portcon, read-file-grep-write-file-summarise-budg, reverse-engineering-analyze, skill-judge, skill-reach |
 | note-taking | 2 | eichan, obsidian |
-| productivity | 25 | adhd-support-skills, airtable, box, client-deck-review, client-deliverable-revision, commercial-proposals, data-explainer-html, document-to-action-items, docx, google-workspace, home-network-diagnosis, learner-cohort-formation, learning-lab-specification, maps, meeting-action-items, notion, pdf, powerpoint, product-price-monitor, teams-meeting-pipeline, tidybot, training-quality-analysis, upgrad-client-html, weekly-review-planning, xlsx |
-| research | 7 | agent-reach-capabilities, arxiv, competitor-news-monitor, grounded-citations, llm-wiki, planning-with-files, technology-selection-research |
-| security | 10 | mantis-critic, mantis-dedupe, mantis-patch, mantis-report, mantis-reproduce, mantis-researcher, mantis-review, mantis-threat-model, secref-security-reference, security-magic-words |
+| productivity | 28 | adhd-support-skills, airtable, box, client-deck-review, client-deliverable-revision, commercial-proposals, curriculum-feedback-triage, data-explainer-html, doc-coauthoring, document-to-action-items, docx, engagement-wiki, google-workspace, home-network-diagnosis, learner-cohort-formation, learning-lab-specification, maps, meeting-action-items, notion, pdf, powerpoint, product-price-monitor, teams-meeting-pipeline, tidybot, training-quality-analysis, upgrad-client-html, weekly-review-planning, xlsx |
+| research | 8 | agent-reach-capabilities, arxiv, competitor-news-monitor, grounded-citations, llm-wiki, market-research-reports, planning-with-files, technology-selection-research |
+| security | 11 | mantis-critic, mantis-dedupe, mantis-patch, mantis-report, mantis-reproduce, mantis-researcher, mantis-review, mantis-threat-model, repo-publication-auditor, secref-security-reference, security-magic-words |
 | social-media | 1 | xurl |
-| software-development | 20 | appdeveloper, codebase-inspection, dogfood, egm-drift-report, egm-review, egm-review-loop, github, hermes-agent-skill-authoring, inspecting-hermes-desktop-dom, node-inspect-debugger, ponytail-code-style, prove-gate-first, python-debugpy, repo-capability-docs, repo-consolidation, requesting-code-review, simplify-code, spike, systematic-debugging, test-driven-development |
+| software-development | 23 | appdeveloper, chrome-extension-mv3, codebase-inspection, dogfood, egm-drift-report, egm-review, egm-review-loop, fastapi-endpoint, github, hermes-agent-skill-authoring, inspecting-hermes-desktop-dom, node-inspect-debugger, ponytail-code-style, prove-gate-first, python-debugpy, repo-capability-docs, repo-consolidation, requesting-code-review, saas-multi-tenant, simplify-code, spike, systematic-debugging, test-driven-development |
 | telegram-gateway | 1 | telegram-gateway |
 | web | 2 | blocked-page-recovery, obscura |
 
