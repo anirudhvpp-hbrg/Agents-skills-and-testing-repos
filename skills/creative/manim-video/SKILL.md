@@ -1,6 +1,6 @@
 ---
 name: manim-video
-description: "Manim CE animations: 3Blue1Brown math/algo videos."
+description: "Use when a Manim CE animation is needed (3Blue1Brown-style math or algorithm video)."
 version: 1.0.0
 author: SHL0MS, Hermes Agent
 license: MIT

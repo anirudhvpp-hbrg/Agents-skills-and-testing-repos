@@ -1,6 +1,6 @@
 ---
 name: imessage
-description: Send and receive iMessages/SMS via the imsg CLI on macOS.
+description: "Use when sending or reading iMessages/SMS on macOS via the imsg CLI."
 version: 1.0.0
 author: Hermes Agent
 license: MIT

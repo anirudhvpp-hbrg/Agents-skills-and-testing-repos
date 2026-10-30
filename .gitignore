@@ -5,3 +5,9 @@ __pycache__/
 auth.json
 credentials.json
 *.pem
+
+# host state, not capability
+skills/.curator_state
+skills/.curator_ledger.jsonl
+skills/.bundled_manifest
+skills/.locks/

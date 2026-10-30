@@ -2,7 +2,7 @@
 name: egm-review
 license: Apache-2.0
 disable-model-invocation: true
-description: "Cold-reader review of a single design document."
+description: "Use when a single design document needs a cold-reader review."
 ---
 
 # Review, Validation & Automated Remediation

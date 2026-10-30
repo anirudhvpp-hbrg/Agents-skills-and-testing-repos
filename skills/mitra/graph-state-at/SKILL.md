@@ -1,6 +1,6 @@
 ---
 name: graph-state-at
-description: "Reconstruct relationship state at a point in time"
+description: "Use when relationship state must be reconstructed at a point in time (graph.state_at)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

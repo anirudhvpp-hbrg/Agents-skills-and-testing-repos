@@ -1,6 +1,6 @@
 ---
 name: windows-wsl-file-navigation
-description: Resolve file paths across Windows, Git Bash, and WSL.
+description: "Use when a file path must be resolved across Windows, Git Bash and WSL."
 version: 0.1.0
 author: CorsenAI
 license: MIT

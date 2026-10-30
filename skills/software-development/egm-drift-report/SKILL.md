@@ -2,7 +2,7 @@
 name: egm-drift-report
 license: Apache-2.0
 disable-model-invocation: true
-description: "Detect drift between specs and shipped code."
+description: "Use when drift between specs and shipped code must be detected."
 ---
 
 # Detect Drift In Designs and Code

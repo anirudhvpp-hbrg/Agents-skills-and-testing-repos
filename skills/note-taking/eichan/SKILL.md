@@ -1,6 +1,6 @@
 ---
 name: eichan
-description: Self-sustaining notes, monographs, depth contract.
+description: "Use when writing self-sustaining notes or monographs under the depth contract."
 version: 3.2.0
 author: Eiichiro Maruo (Baby Steps), Hermes Agent
 license: MIT

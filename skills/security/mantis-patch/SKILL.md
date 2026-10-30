@@ -1,6 +1,6 @@
 ---
 name: mantis-patch
-description: "Write and verify a minimal security patch."
+description: "Use when a minimal security patch must be written and verified."
 ---
 
 # Patcher (/mantis-patch)

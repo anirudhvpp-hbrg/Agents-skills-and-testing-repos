@@ -1,6 +1,6 @@
 ---
 name: knowledge-wiki
-description: Manage the personal knowledge wiki. Use when the user shares articles, documents, or asks to organize knowledge; when a conversation produces insights worth preserving as structured knowledge; or when the user asks about the knowledge base.
+description: "Use when the user shares articles or documents, asks to organize knowledge, or a conversation produces insights worth keeping in the personal knowledge wiki."
 metadata:
   cowagent:
     always: true

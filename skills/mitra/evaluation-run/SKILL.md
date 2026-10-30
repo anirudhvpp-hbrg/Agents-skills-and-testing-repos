@@ -1,6 +1,6 @@
 ---
 name: evaluation-run
-description: "Run the cognitive evaluation suite"
+description: "Use when the cognitive evaluation suite must be run (evaluation.run)."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT

@@ -3,7 +3,7 @@ name: agent-platform-eval-flywheel
 metadata:
   version: "1.0.3"
   category: AiAndMachineLearning
-description: "Evaluate AI agents: scenarios, metrics, failure analysis."
+description: "Use when evaluating an AI agent: scenarios, metrics, failure analysis."
 ---
 
 # Agent Platform Eval Flywheel Skill

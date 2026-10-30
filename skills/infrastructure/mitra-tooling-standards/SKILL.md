@@ -1,6 +1,6 @@
 ---
 name: mitra-tooling-standards
-description: Standards for Mitra tools on Windows/Bash. Fixes paths/IO.
+description: "Use when a Mitra tool on Windows/Bash has path or IO problems; the standards that fix them."
 ---
 
 # Mitra Tooling Standards

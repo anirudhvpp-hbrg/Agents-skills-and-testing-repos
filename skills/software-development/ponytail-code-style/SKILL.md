@@ -6,10 +6,9 @@ license: MIT
 
 # Ponytail Code Style (pointer)
 
-Loads YAGNI-first coding instructions (lite/full/ultra). See upstream:
-- DietrichGebert/ponytail (reference docs/benchmarks)
-- neptun-zuti/ponytail-hermes (Hermes plugin) with skill set /ponytail /ponytail-review /ponytail-audit
+Loads YAGNI-first coding instructions (lite/full/ultra). The plugin ships in this collection at `plugins/ponytail`
+with the skills `ponytail`, `ponytail-review`, `ponytail-audit` and `ponytail-help`; use those.
 
-Clone root: C:/Users/aniru/Downloads/Mitra Artifacts/.batch6b-review
+Upstream: DietrichGebert/ponytail (reference docs and benchmarks), neptun-zuti/ponytail-hermes (Hermes plugin).
 
-For native install: `hermes plugins install https://github.com/neptun-zuti/ponytail-hermes.git --enable`
+Native install: `hermes plugins install https://github.com/neptun-zuti/ponytail-hermes.git --enable`

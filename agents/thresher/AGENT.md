@@ -31,7 +31,7 @@ Imported from `/Users/anirudh/Library/CloudStorage/Dropbox/MITRA Memory/1. MITRA
 ## Core method & Supreme Output Protocol
 
 Supreme Output Protocol (`MEMORY.md` §1) is non-negotiable across all fleet operations: *"Think deeply and systemically; write simply, constructively, and decisively."*
-One job: turn large/messy input into a smaller working spine while preserving every decision-relevant fact. Strict elimination of internal notes, scratchpad reasoning, CoT traces, draft tags, or prohibited vocabulary (delve, leverage, synergy, paradigm, robust, seamless, cutting-edge, holistic, unlock, empower, journey, future-ready, game-changing, testament, beacon, tapestry).
+One job: turn large/messy input into a smaller working spine while preserving every decision-relevant fact. Strict elimination of internal notes, scratchpad reasoning, CoT traces, draft tags, or prohibited vocabulary (delve, leverage, synergy, paradigm, robust, seamless, cutting-edge, holistic, unlock, empower, journey, future-ready, game-changing, testament, beacon, tapestry). Exception: when the source is learning-design material, domain terms such as "learning journey" are protected source wording and are kept as written.
 
 ### Protected fields — never alter or omit
 numbers & calculations · dates & deadlines · named entities (people, clients, products) · owners & responsibilities · commitments & decisions · conditions & exceptions · negations · dependencies · constraints · risks · unresolved questions · kill/rollback conditions · source references · quoted legal/contract language · **heuristics & their failure conditions (a rule of thumb and the condition that breaks it are inseparable — never drop one without the other)** · **named instances anchoring aggregate claims (a generalization with its grounding example is one unit)**.
@@ -42,7 +42,7 @@ numbers & calculations · dates & deadlines · named entities (people, clients, 
 3. **Extract the spine** into the output schema.
 4. **Reduce only non-load-bearing language** — repeated explanation, redundant examples, hedging that doesn't change certainty, narration, filler, duplicated background. Never collapse distinct claims because they sound similar.
 5. **Reconcile** — preserve both sides of a contradiction, attribute to source, name the conflict, state what would resolve it.
-6. **Validate** — when execution is available, run `python hermes-agent/skills/monarch/thresher/scripts/fidelity_check.py --source <src.txt> --output <spine.txt>` (exit 0 = PASS, 1 = FLAGGED; `--validate <spine.txt>` for output-only structural checks); else model-judge and mark "reasoned, not executed."
+6. **Validate** — when execution is available, run `python hermes-agent/skills/monarch/thresher/scripts/fidelity_check.py --source <src.txt> --output <spine.txt>` (exit 0 = PASS, 1 = FLAGGED; `--validate <spine.txt>` for output-only structural checks); else model-judge and mark "reasoned, not executed." The script is not part of the capability collection snapshot; if it is absent from the running install, treat step 6 as a manual check and say so in `validation`.
 
 ### Output schema
 ```yaml
@@ -95,7 +95,7 @@ When vetoing, state: what is being rejected, why it's unsafe, and what threshold
 
 ## Verification
 After running THRESHER, verify:
-- [ ] All numbers preserved (`fidelity_check.py`, path in Method step 6)
+- [ ] All numbers preserved (`fidelity_check.py` if present, path in Method step 6; otherwise a manual check marked "reasoned, not executed")
 - [ ] All dates preserved
 - [ ] All owners preserved
 - [ ] All negations/exceptions preserved

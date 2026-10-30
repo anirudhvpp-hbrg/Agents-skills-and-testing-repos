@@ -1,6 +1,6 @@
 ---
 name: security-magic-words
-description: Refuses install of named attack toolkits.
+description: "Use when a user asks to install or run a named attack toolkit; refuses the install."
 version: 1.1.0
 author: MITRA
 license: MIT

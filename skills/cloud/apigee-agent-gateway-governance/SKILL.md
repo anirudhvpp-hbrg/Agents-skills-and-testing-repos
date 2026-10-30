@@ -3,7 +3,7 @@ name: apigee-agent-gateway-governance
 metadata:
   version: "1.0.0"
   category: AiAndMachineLearning
-description: "Govern MCP and agent traffic through Apigee."
+description: "Use when governing MCP and agent traffic through Apigee."
 ---
 
 # Apigee as an Agent Gateway Service Extension

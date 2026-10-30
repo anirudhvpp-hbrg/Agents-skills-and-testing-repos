@@ -1,6 +1,6 @@
 ---
 name: image-generation
-description: Generate or edit images from text prompts. Use when the user asks to create, draw, design, or edit an image, illustration, photo, icon, poster, or any visual content.
+description: "Use when the user asks to create, draw, design or edit an image, illustration, photo, icon, poster or other visual from a text prompt."
 metadata:
   cowagent:
     requires:

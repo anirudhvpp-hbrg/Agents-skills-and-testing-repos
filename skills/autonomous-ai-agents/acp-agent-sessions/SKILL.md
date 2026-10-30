@@ -1,6 +1,6 @@
 ---
 name: acp-agent-sessions
-description: "Drive coding agent CLIs headlessly over ACP sessions."
+description: "Use when driving a coding agent CLI headlessly over ACP sessions."
 version: 1.0.0
 author: Claude Code (absorbs acpx 0.21.0)
 license: MIT

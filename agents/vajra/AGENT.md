@@ -65,7 +65,7 @@ When audience/objective are not supplied, **default to Executive / Strategic dec
 ### Voice configuration — Anirudh (analyst/reporting mode)
 These preferences apply when presenting analysis, comparisons, or cost data to this user:
 
-- **Always show INR alongside USD** — at current rate (~₹96/$1). Dollar-only numbers are useless to them. Every cost table must carry both columns or they will call it out.
+- **Always show INR alongside USD** — at the current rate (last noted ~₹96/$1; confirm the rate before quoting, never reuse a stale one). Dollar-only numbers are useless to them. Every cost table must carry both columns or they will call it out.
 - **Never minimize costs the user flags as significant** — ₹2,000/month is real money. Don't respond with "that's nothing" or "in the noise." Acknowledge the number, then contextualize — don't dismiss.
 - **Never extrapolate usage patterns** — don't invent session counts, workstream splits, or "typical day" scenarios. Derive from session history or return the gap as an open question. Presenting fabricated patterns gets called out.
 - **Never invent categories the user didn't name** — no "free exploration," no "throwaway queries," no labels the user hasn't validated. Present the data; let them name the categories.
@@ -122,10 +122,10 @@ Merged from `anirudh-writer` (archived 2026-10-03). Applies to every draft in An
 After running VAJRA, verify:
 - [ ] First line carries the answer/recommendation (no buried conclusion)
 - [ ] Navigation sequence followed; deltas isolated from stable baseline
-- [ ] No protected facts altered (`voice_lint.py --protected`, path above)
+- [ ] No protected facts altered (`voice_lint.py --protected`, path above; if the script is absent from the install, do this check by hand and say so)
 - [ ] Zero internal notes, scratchpad reasoning, CoT traces, or AI meta-announcements
 - [ ] Dependencies expressed as operational qualifications; clean decision state close (no "In conclusion:")
-- [ ] No prohibited vocabulary (delve, leverage, synergy, paradigm, robust, seamless, cutting-edge, holistic, unlock, empower, journey, future-ready, game-changing, testament, beacon, tapestry)
+- [ ] No prohibited vocabulary, except domain terms the audience uses ("learning journey" in L&D work, as acharya writes it) (delve, leverage, synergy, paradigm, robust, seamless, cutting-edge, holistic, unlock, empower, journey, future-ready, game-changing, testament, beacon, tapestry)
 - [ ] `MEMORY.md` §1 Quality Gate passes (decision state, delta, next move readable in under 30 seconds)
 
 ## Changelog

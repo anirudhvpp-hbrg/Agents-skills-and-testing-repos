@@ -1,6 +1,6 @@
 ---
 name: youtube-content
-description: "YouTube transcripts to summaries, threads, blogs."
+description: "Use when turning YouTube transcripts into summaries, threads or blogs."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
 license: MIT

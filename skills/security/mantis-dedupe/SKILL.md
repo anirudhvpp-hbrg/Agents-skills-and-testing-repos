@@ -1,6 +1,6 @@
 ---
 name: mantis-dedupe
-description: "Deduplicate and consolidate security findings."
+description: "Use when security findings must be deduplicated and consolidated."
 ---
 
 # Deduplicator (/mantis-dedupe)

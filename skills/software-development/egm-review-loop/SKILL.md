@@ -2,7 +2,7 @@
 name: egm-review-loop
 license: Apache-2.0
 disable-model-invocation: true
-description: "Run review rounds until findings are resolved."
+description: "Use when review rounds must repeat until findings are resolved."
 ---
 
 # Goldfish Review: Loop (Orchestration Driver)

@@ -3,7 +3,7 @@ name: agent-platform-deploy
 metadata:
   version: "1.0.4"
   category: AiAndMachineLearning
-description: "Deploy and verify a cloud-hosted agent endpoint."
+description: "Use when deploying and verifying a cloud-hosted agent endpoint."
 ---
 
 # Agent Platform Model Garden Deploy Skill

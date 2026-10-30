@@ -1,6 +1,6 @@
 ---
 name: corpus-ingest
-description: "Ingest a markdown corpus into evidence, atoms and entities"
+description: "Use when a markdown corpus must be ingested into evidence, atoms and entities."
 version: 1.1.0
 author: Mitra Hermes
 license: MIT

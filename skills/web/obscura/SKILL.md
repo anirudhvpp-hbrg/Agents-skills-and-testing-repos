@@ -1,6 +1,6 @@
 ---
 name: obscura
-description: Headless fetch, render and CDP when a page needs JS.
+description: "Use when a page needs JS: headless fetch, render and CDP."
 version: 1.0.0
 author: Mitra Hermes
 license: MIT
